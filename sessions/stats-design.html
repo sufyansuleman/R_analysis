@@ -142,6 +142,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <a href="https://github.com/sufyansuleman/R_analysis" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
@@ -379,7 +380,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#checklist-before-you-start-an-experiment" id="toc-checklist-before-you-start-an-experiment" class="nav-link" data-scroll-target="#checklist-before-you-start-an-experiment"><span class="header-section-number">5.9</span> Checklist before You Start an Experiment</a></li>
   <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">5.10</span> Summary &amp; Self-Check</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -422,8 +423,66 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Explain what a p-value does and doesn’t tell you.</li>
 <li>Calculate how many samples you need.</li>
 </ul>
+<p><strong>Data.</strong> You need <a href="../data/mouse_cells.csv">mouse_cells.csv</a>. The code below downloads it.</p>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/paper-plots.html">Plots for Papers</a>.</p>
 <p><strong>Self-paced tip.</strong> There is little code here and a lot to think about. Read it before you plan your next experiment, not after.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sample()</code></td>
+<td>Puts values in random order</td>
+</tr>
+<tr class="even">
+<td><code>set.seed()</code></td>
+<td>Gives the same random result each time</td>
+</tr>
+<tr class="odd">
+<td><code>ungroup()</code></td>
+<td>Removes the groups after <code>group_by()</code></td>
+</tr>
+<tr class="even">
+<td><code>t.test()</code></td>
+<td>Compares two means</td>
+</tr>
+<tr class="odd">
+<td><code>rnorm()</code></td>
+<td>Makes random numbers from a normal distribution</td>
+</tr>
+<tr class="even">
+<td><code>replicate()</code></td>
+<td>Does the same thing several times</td>
+</tr>
+<tr class="odd">
+<td><code>power.t.test()</code></td>
+<td>Calculates how many samples you need</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="cell">
@@ -777,7 +836,7 @@ Important
 <li>Randomise 20 patients, 10 women and 10 men, to <code>drug</code> or <code>placebo</code>, with the same number of each sex in both groups.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -786,7 +845,7 @@ Important
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Part A</strong></p>
 <ol type="1">
@@ -873,7 +932,7 @@ Important
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
 <script>
   // Footer visitor count: homepage visits to this course.
@@ -1600,7 +1659,7 @@ window.onload = function() {
 </a>
   </li>  
 </ul>
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p><span id="visitor-count"></span></p>
 </div>

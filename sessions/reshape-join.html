@@ -146,6 +146,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <a href="https://github.com/sufyansuleman/R_analysis" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
@@ -384,7 +385,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#exercise-2" id="toc-exercise-2" class="nav-link" data-scroll-target="#exercise-2"><span class="header-section-number">2.6</span> Exercise 2</a></li>
   <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">2.7</span> Summary &amp; Self-Check</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -426,8 +427,74 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Tell wide data from long data, and change one into the other.</li>
 <li>Turn a plate layout into a table you can analyse.</li>
 </ul>
+<p><strong>Data.</strong> You need <a href="../data/seedlings.xlsx">seedlings.xlsx</a>, <a href="../data/seedlings_clean.csv">seedlings_clean.csv</a>, <a href="../data/leaves_clean.csv">leaves_clean.csv</a>, <a href="../data/growth_wide.csv">growth_wide.csv</a>, and for the exercise <a href="../data/plate_values.csv">plate_values.csv</a>, <a href="../data/plate_layout.csv">plate_layout.csv</a>. If you skipped the last session, download the first three here and save them in your <code>data</code> folder.</p>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/research-data.html">Organising Research Data</a>. You need the files <code>seedlings.xlsx</code>, <code>seedlings_clean.csv</code> and <code>leaves_clean.csv</code> in your <code>data</code> folder.</p>
 <p><strong>Self-paced tip.</strong> Before you run a join or a pivot, write down how many rows you expect. Then check if you were right.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>left_join()</code></td>
+<td>Adds columns from another table</td>
+</tr>
+<tr class="even">
+<td><code>anti_join()</code></td>
+<td>Shows the rows with no match in the other table</td>
+</tr>
+<tr class="odd">
+<td><code>pivot_longer()</code></td>
+<td>Makes wide data long</td>
+</tr>
+<tr class="even">
+<td><code>pivot_wider()</code></td>
+<td>Makes long data wide</td>
+</tr>
+<tr class="odd">
+<td><code>bind_rows()</code></td>
+<td>Puts tables on top of each other</td>
+</tr>
+<tr class="even">
+<td><code>tibble()</code></td>
+<td>Makes a small table by hand</td>
+</tr>
+<tr class="odd">
+<td><code>add_row()</code></td>
+<td>Adds one row to a table</td>
+</tr>
+<tr class="even">
+<td><code>pull()</code></td>
+<td>Takes one column out as a vector</td>
+</tr>
+<tr class="odd">
+<td><code>paste0()</code></td>
+<td>Puts pieces of text together</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <p>In research, the data you need is rarely in one table. The measurements are in one file, and the information about the samples is in another. Instruments and Excel sheets often have a shape that suits people but not R. In this session you learn to fix both.</p>
@@ -872,7 +939,7 @@ Tip
 <li>Calculate the number of wells, the mean and the standard deviation for each treatment, without the blanks.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -881,14 +948,14 @@ Tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Use <code>cols = -row</code> to gather all the columns except <code>row</code>. To join by two columns, write <code>by = c("row", "column")</code>.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -897,7 +964,7 @@ Tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
@@ -1014,7 +1081,7 @@ Tip
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
 <script>
   // Footer visitor count: homepage visits to this course.
@@ -1741,7 +1808,7 @@ window.onload = function() {
 </a>
   </li>  
 </ul>
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p><span id="visitor-count"></span></p>
 </div>

@@ -142,6 +142,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <a href="https://github.com/sufyansuleman/R_analysis" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
@@ -375,7 +376,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#checklist-for-a-figure" id="toc-checklist-for-a-figure" class="nav-link" data-scroll-target="#checklist-for-a-figure"><span class="header-section-number">4.8</span> Checklist for a Figure</a></li>
   <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">4.9</span> Summary &amp; Self-Check</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -418,8 +419,70 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Put several plots together in one figure.</li>
 <li>Save a figure in the size and format a journal asks for.</li>
 </ul>
+<p><strong>Data.</strong> Nothing to download. The data comes with R.</p>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/reshape-join.html">Reshaping and Joining Data</a>. You also need the package <code>patchwork</code>.</p>
 <p><strong>Self-paced tip.</strong> Find a paper you like in your own field and keep it open. Compare its figures with what you learn here.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>geom_pointrange()</code></td>
+<td>Draws a point with a line, good for a mean and its interval</td>
+</tr>
+<tr class="even">
+<td><code>position_nudge()</code> and <code>position_dodge()</code></td>
+<td>Move points a little, so they don’t cover each other</td>
+</tr>
+<tr class="odd">
+<td><code>stat_ecdf()</code></td>
+<td>Shows how many of the values are below a given value</td>
+</tr>
+<tr class="even">
+<td><code>scale_color_manual()</code></td>
+<td>Lets you choose the colors</td>
+</tr>
+<tr class="odd">
+<td><code>scale_x_discrete()</code></td>
+<td>Changes the names of the groups on the x axis</td>
+</tr>
+<tr class="even">
+<td><code>theme_classic()</code> and <code>theme()</code></td>
+<td>Change how the plot looks</td>
+</tr>
+<tr class="odd">
+<td><code>plot_annotation()</code></td>
+<td>Adds the letters A and B to a figure</td>
+</tr>
+<tr class="even">
+<td><code>qt()</code></td>
+<td>Gives the number you need for a 95% confidence interval</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="cell">
@@ -727,7 +790,7 @@ Tip
 <li>Write the legend.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -736,7 +799,7 @@ Tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
@@ -833,7 +896,7 @@ Tip
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
 <script>
   // Footer visitor count: homepage visits to this course.
@@ -1560,7 +1623,7 @@ window.onload = function() {
 </a>
   </li>  
 </ul>
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p><span id="visitor-count"></span></p>
 </div>

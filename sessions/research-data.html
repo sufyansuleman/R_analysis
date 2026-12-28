@@ -142,6 +142,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+    <a href="https://github.com/sufyansuleman/R_analysis" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
@@ -380,7 +381,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#checklist-for-your-own-data" id="toc-checklist-for-your-own-data" class="nav-link" data-scroll-target="#checklist-for-your-own-data"><span class="header-section-number">1.7</span> Checklist for Your Own Data</a></li>
   <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">1.8</span> Summary &amp; Self-Check</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -423,8 +424,74 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Check your data for mistakes before you analyse it.</li>
 <li>Organise the files in a research project.</li>
 </ul>
+<p><strong>Data.</strong> You need <a href="../data/seedlings.xlsx">seedlings.xlsx</a>. The code below downloads it.</p>
 <p><strong>Before you start.</strong> Read <a href="../programme/before-you-start.html">Before You Start</a>. It shows you which packages to install and how to make a project for the course.</p>
 <p><strong>Self-paced tip.</strong> Think of a data file from your own work while you read. At the end, use the checklist on it.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>excel_sheets()</code></td>
+<td>Shows the names of the sheets in an Excel file</td>
+</tr>
+<tr class="even">
+<td><code>clean_names()</code></td>
+<td>Gives the columns simple names</td>
+</tr>
+<tr class="odd">
+<td><code>get_dupes()</code></td>
+<td>Finds rows with the same ID</td>
+</tr>
+<tr class="even">
+<td><code>distinct()</code></td>
+<td>Removes rows that are there twice</td>
+</tr>
+<tr class="odd">
+<td><code>str_to_lower()</code> and <code>str_to_upper()</code></td>
+<td>Change text to small or capital letters</td>
+</tr>
+<tr class="even">
+<td><code>dmy()</code></td>
+<td>Reads a date written as day, month, year</td>
+</tr>
+<tr class="odd">
+<td><code>parse_number()</code></td>
+<td>Takes the number out of a text</td>
+</tr>
+<tr class="even">
+<td><code>n_distinct()</code></td>
+<td>Counts how many different values there are</td>
+</tr>
+<tr class="odd">
+<td><code>stopifnot()</code></td>
+<td>Stops with an error if something is not true</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <p>Most of the time in a data analysis is spent on getting the data ready. A few good habits when you collect the data will save you many hours later.</p>
@@ -451,7 +518,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr><th>14</th><td>P09</td><td>Drought</td><td>15/05/2024</td><td style="background:#ff0;color:#000">82</td></tr>
 </tbody></table></div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -460,7 +527,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>Three lines come before the column names.</li>
@@ -839,7 +906,7 @@ Important
 <li>Save the result as <code>data/leaves_clean.csv</code>.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -848,7 +915,7 @@ Important
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
@@ -959,7 +1026,7 @@ Important
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script data-goatcounter="https://easy-r.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
 <script>
   // Footer visitor count: homepage visits to this course.
@@ -1686,7 +1753,7 @@ window.onload = function() {
 </a>
   </li>  
 </ul>
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p><span id="visitor-count"></span></p>
 </div>
