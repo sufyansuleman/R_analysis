@@ -1769,7 +1769,7 @@
     "href": "appendix/license.html",
     "title": "Appendix A — License",
     "section": "",
-    "text": "This course is free to use under the Creative Commons Attribution 4.0 International License (CC BY 4.0).\nYou may share it, change it and use it in your own teaching. You must give credit to the authors, link to the license, and say if you made changes.\nThis is how you can cite it.\n\nSuleman, S., & Ullah, A. (2026). Data Analysis with R. https://sufyansuleman.github.io/R_analysis/\n\n\n\n\n Back to top",
+    "text": "This course is free to use under the Creative Commons Attribution 4.0 International License (CC BY 4.0).\nYou may share it, change it and use it in your own teaching. You must give credit to the authors, link to the license, and say if you made changes.\nThis is how you can cite it.\n\nSuleman, S., & Ullah, A. (2026). Data Analysis with R: From your first spreadsheet to a published paper. Zenodo. https://doi.org/10.5281/zenodo.25729738\n\n\n\n\n Back to top",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>License</span>"
