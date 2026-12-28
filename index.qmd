@@ -49,15 +49,16 @@ There are also three pages that you can open while you work.
 -   [Cheat Sheet](reference/cheat-sheet.qmd) has the most useful code on one page.
 -   [Write Up Your Results](reference/writing-results.qmd) has sentences and rules for your thesis or paper.
 
-## Three Courses {.unnumbered}
+## Four Courses {.unnumbered}
 
-This is course 2 of three. Each one works on its own, and together they take you from zero to your own research.
+This is course 2 of four. Each one works on its own, and together they take you from zero to your own research.
 
 | Course | For you if |
 |---|---|
 | [1. Getting Started with R](https://sufyansuleman.github.io/R_basic/) | You have never used R |
 | [2. Data Analysis with R](https://sufyansuleman.github.io/R_analysis/) | You know the basics and want to analyse your own data |
 | [3. Research with R](https://sufyansuleman.github.io/R_research/) | You want to see whole projects with real data in your field |
+| [4. Statistics with R](https://sufyansuleman.github.io/R_statistics/) | You want to understand the statistics behind your analysis, from p-values to survival analysis |
 
 : {tbl-colwidths="[40,60]"}
 

@@ -9,13 +9,14 @@ basics of R. It has 12 sessions and 3 reference pages, and takes about 17 hours.
 
 **Live site** https://sufyansuleman.github.io/R_analysis/
 
-## Three Courses
+## Four Courses
 
 | Course | Website | Repository |
 | --- | --- | --- |
 | 1. Getting Started with R | [Open](https://sufyansuleman.github.io/R_basic/) | R_basic |
 | 2. Data Analysis with R | [Open](https://sufyansuleman.github.io/R_analysis/) | R_analysis |
 | 3. Research with R | [Open](https://sufyansuleman.github.io/R_research/) | R_research |
+| 4. Statistics with R | [Open](https://sufyansuleman.github.io/R_statistics/) | R_statistics |
 
 ## Content
 
