@@ -1,0 +1,310 @@
+# Final Project {#sec-final-project}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time.** About 3 hours. Take it in two or three parts.
+
+**By the end of this session you'll be able to**
+
+-   Take a study from the raw file to a finished report on your own.
+-   Choose the plots and tests yourself and explain why.
+-   Write a methods text, a results text and a figure legend.
+
+**Before you start.** Complete the other sessions, or at least [Organising Research Data](research-data.qmd), [Reshaping and Joining Data](reshape-join.qmd), [Choosing and
+Running Tests](stats-tests.qmd) and [Repeated Measurements](repeated-measurements.qmd).
+
+**Self-paced tip.** Work for at least 20 minutes on each part before you open the solution. Your code may look different and still be right.
+:::
+
+Now you do everything yourself. There is one study, one messy file and one report.
+
+## The Study
+
+We made up this study, but it looks like a real one. Forty mice, 20 females and 20 males, got a control diet or a high-fat diet for 8 weeks. Chance decided the diet, within each sex. Each
+mouse lived **alone in its cage**. The mice were weighed every second week, and the blood glucose was measured after 8 weeks.
+
+**The main question.** Does the high-fat diet change the blood glucose after 8 weeks?
+
+**The second question.** Do mice on the high-fat diet gain weight faster?
+
+The file has three sheets.
+
+| Sheet | What it has |
+|---|---|
+| `Animals` | ID, sex, diet and birth date of each mouse |
+| `Weights` | The body weight in g, with one column for each week |
+| `Glucose` | The blood glucose in mmol/L in week 8. `n.d.` means not done |
+
+The lab book says these things.
+
+-   `HFD` means high-fat diet.
+-   Mouse M07 died in week 7, and mouse M29 died in week 5.
+-   The weight of M16 in week 4 was 24.2 g.
+
+## Set Up
+
+1.  Make a new project called `mouse-diet` with the folders `data_raw`, `data` and `results`.
+2.  Make a Quarto document called `analysis.qmd`.
+3.  Download the file. Type this in the console.
+
+```{r}
+#| eval: false
+url <- "https://sufyansuleman.github.io/R_analysis/data/mouse_diet.xlsx"
+download.file(url, "data_raw/mouse_diet.xlsx", mode = "wb")
+```
+
+## Part 1, Plan
+
+Before you open the data, write down the answers to these questions in your document.
+
+1.  What is the experimental unit, and what is `n`?
+2.  Which test will you use for the main question?
+3.  Which method will you use for the second question?
+4.  What will you do with the mice that died?
+
+::: {.callout-tip collapse="true" title="Part 1, click to see one solution"}
+1.  The mouse. It got the diet, and it lived alone. So `n` is 20 mice in each group. If the mice had lived together and shared the food, the cage would be the unit.
+2.  Two separate groups and a number, so Welch's t-test. You can also use a linear model with diet and sex. The mice were randomised within each sex, so this is even
+    better, because it takes away the difference between females and males.
+3.  Each mouse is weighed five times. Use the slope of each mouse and a t-test, or a mixed model.
+4.  They have no glucose value, so they are not in the main analysis. Say how many died in each group. They can still be in the mixed model with the weights they have.
+:::
+
+## Part 2, Clean and Join
+
+1.  Read the three sheets. How many lines must you skip in each?
+2.  Clean the names, the diets, the IDs and the numbers.
+3.  Is a mouse there twice?
+4.  Look for weights that can't be right, and correct them from the lab book.
+5.  Join everything into two tables, `mice` with one row for each mouse, and `weights` with one row for each measurement.
+6.  Test your data with `stopifnot()`.
+
+::: {.callout-tip collapse="true" title="Part 2, click to see one solution"}
+In your project the file is in `data_raw`. On this page it is in `data`.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(readxl)
+library(janitor)
+library(broom)
+library(lmerTest)
+library(broom.mixed)
+
+file <- "data/mouse_diet.xlsx"
+
+animals <- read_excel(file, sheet = "Animals", skip = 2) %>%
+  clean_names()
+
+animals %>%
+  count(diet)
+
+animals %>%
+  get_dupes(mouse_id)
+```
+
+`HFD` and `high-fat` are the same as `high fat`, and some have a capital letter. One mouse is there twice with the same information.
+
+```{r}
+animals <- animals %>%
+  distinct() %>%
+  mutate(
+    diet = str_to_lower(diet),
+    diet = if_else(diet %in% c("hfd", "high-fat"), "high fat", diet),
+    diet = factor(diet, levels = c("control", "high fat")),
+    birth_date = dmy(birth_date)
+  )
+
+glucose <- read_excel(file, sheet = "Glucose", na = c("", "n.d.")) %>%
+  clean_names() %>%
+  mutate(
+    mouse_id = str_to_upper(id),
+    glucose = parse_number(glucose_week_8)
+  ) %>%
+  select(mouse_id, glucose)
+
+weights <- read_excel(file, sheet = "Weights", skip = 2) %>%
+  clean_names() %>%
+  pivot_longer(starts_with("week_"), names_to = "week", values_to = "weight") %>%
+  mutate(week = parse_number(week))
+
+weights %>%
+  arrange(desc(weight)) %>%
+  head(3)
+```
+
+No mouse weighs 242 g. The lab book says 24.2.
+
+```{r}
+weights <- weights %>%
+  # M16 was typed as 242 in week 4. The lab book says 24.2
+  mutate(weight = if_else(mouse_id == "M16" & week == 4, 24.2, weight)) %>%
+  left_join(animals, by = "mouse_id", relationship = "many-to-one")
+
+mice <- animals %>%
+  left_join(glucose, by = "mouse_id", relationship = "one-to-one")
+
+stopifnot(
+  "There should be 40 mice" = nrow(mice) == 40,
+  "IDs must be unique" = n_distinct(mice$mouse_id) == 40,
+  "Unknown diet" = !is.na(mice$diet),
+  "Weight out of range" = between(range(weights$weight, na.rm = TRUE), 10, 50)
+)
+
+mice %>%
+  count(sex, diet, no_glucose = is.na(glucose))
+```
+
+There are 10 mice of each sex on each diet. One mouse died in each diet group, so 19 in each group have a glucose value.
+:::
+
+## Part 3, Plot
+
+1.  Plot the glucose of each mouse, with the mean of each group.
+2.  Plot the weight over time, with one line for each mouse.
+3.  Put the two plots together in one figure.
+
+::: {.callout-tip collapse="true" title="Part 3, click to see one solution"}
+```{r}
+#| warning: false
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "A figure with two panels. Panel A shows the body weight of each mouse over 8 weeks, where mice on the high-fat diet gain more. Panel B shows the glucose of each mouse, which is higher on average on the high-fat diet"
+library(patchwork)
+
+diet_colors <- c("control" = "#000000", "high fat" = "#D55E00")
+
+plot_weight <- ggplot(weights, aes(x = week, y = weight, group = mouse_id, color = diet)) +
+  geom_line(alpha = 0.5) +
+  scale_color_manual(values = diet_colors) +
+  labs(x = "Week", y = "Body weight (g)", color = "Diet") +
+  theme_classic()
+
+plot_glucose <- ggplot(mice, aes(x = diet, y = glucose, color = diet)) +
+  geom_jitter(aes(shape = sex), width = 0.1, height = 0) +
+  stat_summary(fun = mean, geom = "crossbar", width = 0.4) +
+  scale_color_manual(values = diet_colors, guide = "none") +
+  labs(x = "Diet", y = "Glucose (mmol/L)", shape = "Sex") +
+  theme_classic()
+
+plot_weight + plot_glucose +
+  plot_annotation(tag_levels = "A")
+```
+:::
+
+## Part 4, Test
+
+1.  Answer the main question. Give the difference, the 95% confidence interval and `n`.
+2.  Check the model with a plot.
+3.  Answer the second question.
+
+::: {.callout-tip collapse="true" title="Part 4, click to see one solution"}
+```{r}
+glucose_model <- lm(glucose ~ diet + sex, data = mice)
+
+tidy(glucose_model, conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
+
+nobs(glucose_model)
+```
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "Two diagnostic plots for the glucose model. The residuals are spread evenly around zero, and the points of the Q-Q plot are close to the line"
+par(mfrow = c(1, 2))
+plot(glucose_model, which = 1:2)
+```
+
+There is no strong pattern, so the model is suitable. A simple t-test gives almost the same answer.
+
+```{r}
+t.test(glucose ~ diet, data = mice)$conf.int
+```
+
+The interval is negative because it is control minus high fat.
+
+For the weight, we want to know if the lines are steeper on the high-fat diet. This is the interaction between week and diet.
+
+```{r}
+weight_model <- lmer(weight ~ week * diet + sex + (week | mouse_id), data = weights)
+
+tidy(weight_model, effects = "fixed", conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
+```
+:::
+
+## Part 5, Write
+
+Write four short texts.
+
+1.  **Methods.** What you did, so that others can repeat it.
+2.  **Results.** The answers to the two questions.
+3.  **Figure legend.** For your figure with two panels.
+4.  **What you can't say.** Two or three sentences.
+
+Use [Write Up Your Results](../reference/writing-results.qmd) while you work.
+
+::: {.callout-tip collapse="true" title="Part 5, click to see one solution"}
+**Methods**
+
+> Forty mice (20 females and 20 males), each housed alone, were randomised within each sex to a control diet or a high-fat diet for 8 weeks. The mouse was the experimental unit. Glucose in week 8 was compared
+> with a linear model adjusted for sex. Weight gain was compared with a linear mixed model with week, diet, their interaction and sex as fixed effects, and a random intercept and slope for each mouse. Models were
+> checked with plots of the residuals. One typing mistake was corrected from the lab book. The analysis was done in R with the packages tidyverse and lmerTest.
+
+**Results**
+
+> One mouse in each group died before week 8, so the glucose was compared in 19 mice in each group. It was 0.85 mmol/L higher on the high-fat diet (95% CI 0.28 to 1.41, p = 0.004, linear model
+> adjusted for sex, Figure 1B). Mice on the high-fat diet gained 0.43 g per week more than controls (95% CI 0.33 to 0.52, p < 0.001, linear mixed model, 40 mice, Figure 1A).
+
+**Figure legend**
+
+> **Figure 1. Weight and glucose of mice on two diets.** (A) Body weight during 8 weeks. Each line is one mouse. (B) Blood glucose in week 8. Each point is one mouse, and lines show the means (n = 19 in each group).
+
+**What you can't say**
+
+The glucose was measured only once, so we don't know when it began to rise. Two mice died and have no glucose value, and we don't know if the diet played a role. The study says nothing about humans.
+:::
+
+## Part 6, Share
+
+1.  Restart R and render the document. Does it work from the beginning?
+2.  Write a `README.md`.
+3.  Send the project to a friend or a colleague, and ask them to render it.
+
+## Check Your Own Work
+
+Give yourself one point for each.
+
+-   [ ] The raw file is unchanged, and all the corrections are in the code with a reason.
+-   [ ] I counted the rows after each join.
+-   [ ] `n` is the number of mice and not the number of measurements.
+-   [ ] The figure shows every mouse, and the axes have units.
+-   [ ] Both results have an estimate, a confidence interval and `n`.
+-   [ ] I said what happened to the mice that died.
+-   [ ] I wrote "increased" only because the diet was randomised.
+-   [ ] I checked the model with a plot.
+-   [ ] The document renders after I restart R.
+-   [ ] Another person could run it.
+
+**9 or 10 points.** You are ready to analyse your own data.
+
+**6 to 8 points.** Look again at the sessions about the points you missed.
+
+**Below 6 points.** Read the solutions, close them, and do the project again next week. Most people need to do it twice.
+
+## What's Next
+
+You have finished the course. The best next step is to use the same six parts on **your own data**.
+
+If you want to see how others do it, go to the third course, [Research with R](https://sufyansuleman.github.io/R_research/). It has 12 case studies with real data, from clinical trials to genetics.

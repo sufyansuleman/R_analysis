@@ -1,0 +1,77 @@
+---
+description: "A free, self-paced course in data analysis with R for master's students, PhD students and researchers in biology and health. From your first spreadsheet to a published paper."
+---
+
+# Course Overview {.unnumbered}
+
+You have data from your own project, and you know a little R. This course takes you the rest of the way. You learn to clean
+messy files, make figures for a paper, choose the right statistical test and share your work.
+
+**New to R?** Take the first course, [Getting Started with R](https://sufyansuleman.github.io/R_basic/), before this one.
+
+[Start here](programme/before-you-start.qmd){.btn .btn-primary role="button"}
+[See all the sessions](programme/roadmap.qmd){.btn .btn-outline-primary role="button"}
+
+## Where Should You Start? {.unnumbered}
+
+| If this is you | Start here |
+|---|---|
+| I have never used R | [Getting Started with R](https://sufyansuleman.github.io/R_basic/), the first course |
+| I'm not sure if I know enough R | [Before You Start](programme/before-you-start.qmd), with a short self-test |
+| I have my own data in Excel | [Session 1, Organising Research Data](sessions/research-data.qmd) |
+| I have missing values, dates or free text | [Session 3, Dates, Text and Missing Values](sessions/dates-text-missing.qmd) |
+| I am planning an experiment | [Session 5, Design and Estimates](sessions/stats-design.qmd) |
+| I have data and need to choose a test | [Session 6, Choosing and Running Tests](sessions/stats-tests.qmd) |
+| I want to adjust for age, sex or other variables | [Session 7, Regression](sessions/regression.qmd) |
+| I measured the same people or animals several times | [Session 8, Repeated Measurements](sessions/repeated-measurements.qmd) |
+| I have hundreds of variables, such as genes | [Session 9, Many Variables at Once](sessions/many-variables.qmd) |
+| I have many files or repeat the same code | [Session 10, Functions and Repeated Work](sessions/functions-loops.qmd) |
+| I am getting ready to publish | [Session 11, Reproducible Research](sessions/reproducible.qmd) |
+| I need to write up my results | [Write Up Your Results](reference/writing-results.qmd) |
+
+## What You Learn {.unnumbered}
+
+The course has 12 sessions and follows a research project from the first spreadsheet to the published paper. It takes about
+**17 hours**. The last session is a project that you do on your own.
+
+| Topic | What you do |
+|---|---|
+| **Your data** | Set up good spreadsheets, clean messy files, join and reshape tables, and handle dates and missing values. |
+| **Your figures** | Choose the right error bars, combine plots and save figures for a journal. |
+| **Your statistics** | Plan a fair experiment, count replicates correctly, choose a test, and use regression. Analyse repeated measurements and data with many variables. |
+| **Your workflow** | Write your own functions, analyse many files at once, keep the history with Git and share your work. |
+
+: {tbl-colwidths="[30,70]"}
+
+There are also three pages that you can open while you work.
+
+-   [Which Test Should I Use?](reference/which-test.qmd) helps you find a test for your question.
+-   [Cheat Sheet](reference/cheat-sheet.qmd) has the most useful code on one page.
+-   [Write Up Your Results](reference/writing-results.qmd) has sentences and rules for your thesis or paper.
+
+## Three Courses {.unnumbered}
+
+This is course 2 of three. Each one works on its own, and together they take you from zero to your own research.
+
+| Course | For you if |
+|---|---|
+| [1. Getting Started with R](https://sufyansuleman.github.io/R_basic/) | You have never used R |
+| [2. Data Analysis with R](https://sufyansuleman.github.io/R_analysis/) | You know the basics and want to analyse your own data |
+| [3. Research with R](https://sufyansuleman.github.io/R_research/) | You want to see whole projects with real data in your field |
+
+: {tbl-colwidths="[40,60]"}
+
+## What a Session Looks Like {.unnumbered}
+
+1.  **Session Overview.** How long it takes, what you will learn and what you need to know first.
+2.  **Lesson.** Short explanations with code that you run yourself in RStudio.
+3.  **Exercise.** A task with a solution that you can open when you have tried.
+4.  **Summary & Self-Check.** The main points and a short quiz that gives you the answer at once.
+
+There is no teacher, no schedule and no deadline. Type the code yourself, and use your own data as soon as you can. If you get an
+error, look in [Troubleshooting & FAQ](appendix/troubleshooting.qmd). New words are in the [Glossary](appendix/glossary.qmd).
+
+## What This Course Is Not {.unnumbered}
+
+The course teaches the statistics that many research projects need, but it doesn't replace a full course in statistics or advice
+from a statistician. Ask for that advice when you plan your study, before you collect the data.

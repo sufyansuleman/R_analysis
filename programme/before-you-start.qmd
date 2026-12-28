@@ -1,0 +1,92 @@
+# Before You Start {.unnumbered}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+This page takes about 15 minutes. You check if you know enough R, install the packages and make a project.
+
+## What You Need to Know
+
+You need the basics of R. All of it is in the first course, [Getting Started with R](https://sufyansuleman.github.io/R_basic/).
+
+-   A project and a Quarto document ([Projects and Quarto](https://sufyansuleman.github.io/R_basic/sessions/projects-quarto.html))
+-   Vectors and data frames ([Data Frames and Lists](https://sufyansuleman.github.io/R_basic/sessions/df-lists.html))
+-   Reading a CSV file ([Basic Data Import](https://sufyansuleman.github.io/R_basic/sessions/basic-import.html))
+-   `filter()`, `mutate()`, `group_by()` and `summarise()` ([Data Wrangling with dplyr](https://sufyansuleman.github.io/R_basic/sessions/data-wrangling.html))
+-   A simple plot with `ggplot2` ([Basic Data Visualization](https://sufyansuleman.github.io/R_basic/sessions/basic-visualization.html))
+
+## Test Yourself
+
+Look at this code and answer the questions.
+
+```{r}
+#| eval: false
+library(tidyverse)
+
+plants <- read_csv("data/plants.csv")
+
+plants %>%
+  filter(!is.na(height)) %>%
+  group_by(treatment) %>%
+  summarise(mean_height = mean(height))
+```
+
+1. What does `filter(!is.na(height))` do?
+`r mcq(c("Keeps only the plants without a height", answer = "Keeps only the plants with a height", "Changes missing heights to 0"))`
+
+2. There are three treatments. How many rows does the result have?
+`r fitb(c("3", "three"), ignore_case = TRUE)`
+
+3. Does this code change the object `plants`?
+`r mcq(c("Yes", answer = "No, because the result is not saved with an arrow"))`
+
+4. Which function adds a new column to a table?
+`r mcq(c("select()", answer = "mutate()", "arrange()"))`
+
+5. True or false? In `ggplot2` you add layers with `+`.
+`r torf(TRUE)`
+
+**Four or five correct.** You are ready.
+
+**Two or three correct.** Read the sessions about the questions you missed, and come back.
+
+**None or one correct.** Take [Getting Started with R](https://sufyansuleman.github.io/R_basic/) first. It is free and takes 8 to 11 hours.
+
+## Install the Packages
+
+You need R and RStudio on your computer. If you don't have them, follow [Overview of R and RStudio](https://sufyansuleman.github.io/R_basic/sessions/introduction.html).
+
+Then run this once in the console.
+
+```{r}
+#| eval: false
+install.packages(c(
+  "tidyverse", "readxl", "janitor", "patchwork", "broom",
+  "lmerTest", "broom.mixed", "pheatmap"
+))
+```
+
+The last three are for sessions 8, 9 and 12.
+
+## Make a Project
+
+Make one project for the whole course, so all your files are in the same place.
+
+1.  In RStudio, choose **File**, **New Project**, **New Directory** and **New Project**.
+2.  Give it the name `r-analysis` and choose where to save it.
+3.  Run these lines in the console. They make one folder for the data files and one for your figures.
+
+```{r}
+#| eval: false
+dir.create("data")
+dir.create("results")
+```
+
+4.  Make a Quarto document for each session and type the code there.
+
+Now go to [Organising Research Data](../sessions/research-data.qmd).

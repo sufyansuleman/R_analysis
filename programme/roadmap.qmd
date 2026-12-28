@@ -1,0 +1,85 @@
+# Course Roadmap {.unnumbered}
+
+This course is **self-paced**, so there is no fixed timetable. Here is the suggested order, how long each session takes, and what
+you can do when you finish it.
+
+```{mermaid}
+%%{init: {"flowchart": {"wrappingWidth": 400, "subGraphTitleMargin": {"top": 4, "bottom": 22}}}}%%
+flowchart TD
+    Start(["Before You Start"]) --> M1
+
+    subgraph M1["Data and Figures"]
+        direction LR
+        S1["1. Organising Research Data"] --> S2["2. Reshaping & Joining"] --> S3["3. Dates, Text & Missing Values"] --> S4["4. Plots for Papers"]
+    end
+
+    M1 --> M2
+
+    subgraph M2["Statistics"]
+        direction LR
+        S5["5. Design & Estimates"] --> S6["6. Choosing & Running Tests"] --> S7["7. Regression"]
+    end
+
+    M2 --> M3
+
+    subgraph M3["More Statistics"]
+        direction LR
+        S8["8. Repeated Measurements"] --> S9["9. Many Variables at Once"]
+    end
+
+    M3 --> M4
+
+    subgraph M4["Workflow and Project"]
+        direction LR
+        S10["10. Functions & Repeated Work"] --> S11["11. Reproducible Research"] --> S12["12. Final Project"]
+    end
+
+    M4 --> M5(["Next course, Research with R"])
+```
+
+## Data and Figures
+
+| # | Session | Estimated time | What you'll be able to do |
+|---|---------|:---:|---|
+| 1 | [Organising Research Data](../sessions/research-data.qmd) | ~60 min | Set up good spreadsheets, clean a messy Excel file with code, and check your data. |
+| 2 | [Reshaping and Joining Data](../sessions/reshape-join.qmd) | ~60 min | Join tables by ID, change between wide and long data, and analyse a plate layout. |
+| 3 | [Dates, Text and Missing Values](../sessions/dates-text-missing.qmd) | ~75 min | Calculate with dates, take information out of text, and handle missing values honestly. |
+| 4 | [Plots for Papers](../sessions/paper-plots.qmd) | ~75 min | Choose the right error bars, combine plots, and save figures for a journal. |
+
+## Statistics
+
+| # | Session | Estimated time | What you'll be able to do |
+|---|---------|:---:|---|
+| 5 | [Statistics 1, Design and Estimates](../sessions/stats-design.qmd) | ~75 min | Plan a fair experiment, count replicates correctly, and estimate an effect with a confidence interval. |
+| 6 | [Statistics 2, Choosing and Running Tests](../sessions/stats-tests.qmd) | ~90 min | Choose a test that fits your data, check it, correct for many tests, and report the result. |
+| 7 | [Regression](../sessions/regression.qmd) | ~90 min | Fit and check linear and logistic models, adjust for other variables, and explain the result. |
+| 8 | [Repeated Measurements](../sessions/repeated-measurements.qmd) | ~90 min | Analyse several measurements of the same person or animal, with a simple method and a mixed model. |
+| 9 | [Many Variables at Once](../sessions/many-variables.qmd) | ~75 min | Get an overview of large data with PCA and heatmaps, and find bad samples and batch effects. |
+
+## Workflow and Project
+
+| # | Session | Estimated time | What you'll be able to do |
+|---|---------|:---:|---|
+| 10 | [Functions and Repeated Work](../sessions/functions-loops.qmd) | ~75 min | Write your own functions, and read and analyse a whole folder of files at once. |
+| 11 | [Reproducible Research](../sessions/reproducible.qmd) | ~75 min | Save package versions, write a README, use Git, and share your code and data. |
+| 12 | [Final Project](../sessions/final-project.qmd) | ~3 hours | Take a study from the messy file to a finished report on your own. |
+
+## Reference Pages
+
+Open these while you work with your own data.
+
+| Page | Use it when |
+|---|---|
+| [Which Test Should I Use?](../reference/which-test.qmd) | You have data and need to find a test. |
+| [Cheat Sheet](../reference/cheat-sheet.qmd) | You have forgotten how to write something. |
+| [Write Up Your Results](../reference/writing-results.qmd) | You write your thesis or paper. |
+
+## Choose a Pace
+
+-   **One session per week.** The course takes three months. This is a good pace next to your own research.
+-   **Two sessions per week.** You finish in six weeks.
+-   **Only what you need.** Take [Design and Estimates](../sessions/stats-design.qmd) before you plan an experiment, and the others later.
+
+The sessions build on each other. If you jump in, look at "Before you start" at the top of the session.
+
+When you finish, continue to [Research with R](https://sufyansuleman.github.io/R_research/). It has 12 case studies from different fields.

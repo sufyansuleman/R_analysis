@@ -1,0 +1,350 @@
+# Repeated Measurements {#sec-repeated}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time.** About 90 minutes
+
+**By the end of this session you'll be able to**
+
+-   See when your measurements are not independent.
+-   Turn many measurements into one number for each person or animal, and test it.
+-   Fit a mixed model with `lmer()` and read the result.
+-   Compare how two groups change over time.
+
+**Before you start.** Complete [Regression](regression.qmd). You also need the packages `lmerTest` and `broom.mixed`.
+
+**Self-paced tip.** The first half shows a simple method that is enough for many studies. Learn it well before you go on to
+the mixed model.
+:::
+
+You measure the same patient at four visits, or 20 cells from each mouse, or five plants in each pot. This is very common in
+biology. The measurements that belong together are alike, so they are **not independent**. The tests in the last sessions don't
+know this.
+
+There are two good ways to handle it.
+
+1.  **Make one number for each person or animal**, and use a test you already know.
+2.  **Use a mixed model**, which can use all the measurements.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(broom)
+library(lmerTest)
+library(broom.mixed)
+```
+
+`lmerTest` has the function `lmer()` for mixed models, and `broom.mixed` makes a table from the result.
+
+## The Data
+
+The data comes with R. A dentist measured a distance in the face of 27 children at the ages of 8, 10, 12 and 14 years. The distance
+is in mm and shows how the face grows.
+
+```{r}
+growth <- nlme::Orthodont %>%
+  as_tibble() %>%
+  mutate(
+    child = as.character(Subject),
+    sex = if_else(Sex == "Male", "Boy", "Girl"),
+    sex = factor(sex, levels = c("Girl", "Boy")),
+    years = age - 8
+  ) %>%
+  select(child, sex, age, years, distance)
+
+head(growth)
+
+growth %>%
+  distinct(child, sex) %>%
+  count(sex)
+```
+
+`as_tibble()` turns the data into the kind of table that you know from the tidyverse. `years` is the time since the first visit. We use it, so that the intercept is the distance at age 8 and not at birth.
+
+There are 108 measurements but only **27 children**.
+
+```{r}
+#| fig-width: 7
+#| fig-height: 3.8
+#| fig-alt: "Distance in the face against age, with one line for each of 27 children, in one plot for girls and one for boys. The lines go up in most of the children. They start at different levels and boys grow faster"
+ggplot(growth, aes(x = age, y = distance, group = child)) +
+  geom_line(color = "grey60") +
+  geom_point(color = "#0072B2", size = 1) +
+  facet_wrap(~sex) +
+  scale_x_continuous(breaks = c(8, 10, 12, 14)) +
+  labs(x = "Age (years)", y = "Distance (mm)") +
+  theme_classic()
+```
+
+**Always draw one line for each person.** A child who starts high also ends high. This is what "not independent" looks like.
+
+## Way 1, One Number for Each Child
+
+What do you want to know? Choose one number that answers it.
+
+| Your question | The number |
+|---|---|
+| Is the level different? | The mean of all the measurements |
+| How much did it change? | The last value minus the first |
+| How fast did it change? | The slope |
+| How high did it go? | The highest value |
+
+Do boys grow faster than girls? The slope of each child answers this.
+
+```{r}
+slopes <- growth %>%
+  group_by(child, sex) %>%
+  summarise(slope = coef(lm(distance ~ years))[2], .groups = "drop")
+
+head(slopes)
+```
+
+`lm()` fits one line for each child, and `[2]` takes the second coefficient, which is the slope. Now there is one row for each child, so the rows are
+independent and you can use a normal t-test.
+
+```{r}
+slopes %>%
+  group_by(sex) %>%
+  summarise(children = n(), mean_slope = mean(slope), sd = sd(slope))
+
+t.test(slope ~ sex, data = slopes)
+```
+
+> The distance grew by 0.78 mm per year in boys and 0.48 mm in girls, a difference of 0.30 mm per year (95% CI 0.05 to 0.56, p = 0.019, Welch's
+> t-test on the slopes, n = 16 boys and 11 girls).
+
+This method is simple, easy to explain and correct. Use it when everybody has about the same number of measurements.
+
+## Way 2, a Mixed Model
+
+A mixed model does both steps at once. It uses all the measurements and knows which ones belong together. You need it in these cases.
+
+-   Some people have fewer measurements than others.
+-   You want to adjust for something that changes from visit to visit.
+-   There are several levels, such as cells in mice and mice in cages.
+
+### What Is New?
+
+In a normal regression everybody shares one line. In a mixed model **each child gets its own line**. The lines are spread around a common
+line, and that is the one we want to know.
+
+-   **Fixed effects** are what you study, such as time, sex or treatment.
+-   **Random effects** are the groups of measurements that belong together, such as child, mouse or field.
+
+```{r}
+#| eval: false
+lmer(distance ~ years + (1 | child), data = growth)
+```
+
+The part before the `(` is the same as in `lm()`. The new part is `(1 | child)`. Read it as "each child has its own starting level".
+
+| You write | It means |
+|---|---|
+| `(1 | child)` | Each child has its own level |
+| `(years | child)` | Each child has its own level **and** its own slope |
+| `(1 | cage) + (1 | mouse)` | Mice in the same cage are alike, and so are measurements of the same mouse |
+
+: {tbl-colwidths="[35,65]"}
+
+### Fit the Model
+
+We want to compare the slopes of boys and girls, so we use the interaction `years * sex`, as in the [Regression](regression.qmd) session. Children may
+also grow at different speeds, so we use `(years | child)`.
+
+```{r}
+model <- lmer(distance ~ years * sex + (years | child), data = growth)
+
+tidy(model, effects = "fixed", conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
+```
+
+Read it as a normal regression. Girls are the reference.
+
+-   **`(Intercept)`** is the distance of girls at age 8, which is 21.2 mm.
+-   **`years`** is the growth of girls, 0.48 mm per year.
+-   **`sexBoy`** is the difference between boys and girls at age 8.
+-   **`years:sexBoy`** is how much **faster** boys grow, 0.30 mm per year (95% CI 0.03 to 0.58).
+
+The answer is almost the same as with way 1. This is what you should expect when nothing is missing.
+
+### How Different Are the Children?
+
+```{r}
+tidy(model, effects = "ran_pars") %>%
+  select(group, term, estimate)
+```
+
+`sd__(Intercept)` is the SD between children at the start, about 1.8 mm. `sd__Observation` is the variation that is left inside each child, about 1.3 mm. The
+children differ more from each other than one child differs from its own line.
+
+## What If You Ignore It?
+
+This is the wrong model. It thinks that there are 108 children.
+
+```{r}
+lm(distance ~ years * sex, data = growth) %>%
+  tidy(conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high)
+```
+
+The estimates are the same but the intervals are wrong. For the difference in growth, the interval is too **wide** here and contains 0, because the model
+mixes the large differences between children with the growth inside each child.
+
+In other studies the interval is too **narrow**. Look again at the 120 cells from 6 mice in [Design and Estimates](stats-design.qmd).
+
+```{r}
+cells <- read_csv("data/mouse_cells.csv", show_col_types = FALSE)
+
+cell_model <- lmer(area_um2 ~ treatment + (1 | mouse), data = cells)
+
+tidy(cell_model, effects = "fixed", conf.int = TRUE) %>%
+  select(term, estimate, df, conf.low, conf.high, p.value)
+```
+
+The model uses all 120 cells, but it knows that there are only 6 mice. It gives p = 0.33, the same as a test on one mean for each mouse. The wrong
+analysis gave p = 0.003. **A mixed model doesn't give you more animals.**
+
+## Check the Model
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.6
+#| fig-alt: "Two diagnostic plots for the mixed model. On the left, the residuals are spread around zero, with a few larger ones. On the right, most points of the Q-Q plot follow the line, and a few at both ends are away from it"
+par(mfrow = c(1, 2))
+plot(fitted(model), residuals(model), xlab = "Fitted values", ylab = "Residuals")
+abline(h = 0)
+qqnorm(residuals(model))
+qqline(residuals(model))
+```
+
+You look for the same things as in a normal regression. Most points are fine, but a few measurements are far from the line of their child. Look at these rows in the
+data, as you would with any extreme value.
+
+### Messages You May See
+
+| Message | What it means | What to do |
+|---|---|---|
+| `boundary (singular) fit` | The model is too complicated for your data | Use `(1 | child)` in place of `(years | child)`, and check that you have enough groups |
+| `Model failed to converge` | R didn't find a stable answer | Use a simpler random part, or start the time at 0 as we did |
+
+: {tbl-colwidths="[30,35,35]"}
+
+You need enough groups to estimate how different they are. With only a few mice, use way 1.
+
+::: callout-note
+**Yes or no at each visit.** If the result is a category, such as sick or not sick, use `glmer()` with `family = binomial`. It is more difficult, so ask for
+help the first time.
+:::
+
+## How to Report It
+
+Say what the fixed effects are, what the random effects are, and how many people **and** measurements you have.
+
+> The growth of boys and girls was compared with a linear mixed model. It had time, sex and their interaction as fixed effects and a random
+> intercept and slope for each child. Boys grew 0.30 mm per year faster than girls (95% CI 0.03 to 0.58, p = 0.03, 27 children with 108 measurements).
+
+::: {.callout-warning title="Common Mistakes"}
+-   **One t-test for each time point.** You do many tests, and none of them answers if the groups **change** differently.
+-   **Comparing the change only inside each group.** "The drug group improved (p = 0.02) and the control group didn't (p = 0.10)" doesn't show that the
+    drug works. Test the difference between the changes.
+-   **Using the same ID in two groups.** If mouse 1 is found both in the control and in the drug group, R thinks it is the same mouse. Give each animal
+    its own ID.
+-   **Putting the treatment in the random part.** What you study is a fixed effect.
+-   **Writing only the number of measurements.** The reader needs the number of people or animals.
+:::
+
+## Exercise 8
+
+Use `ChickWeight`, which comes with R. It has the weight of chicks on four diets, measured from day 0 to 21.
+
+```{r}
+chicks <- ChickWeight %>%
+  as_tibble() %>%
+  mutate(chick = as.character(Chick), diet = Diet, day = Time) %>%
+  filter(diet %in% c(1, 3)) %>%
+  select(chick, diet, day, weight)
+```
+
+1.  How many chicks are there on each diet, and how many measurements does each chick have? Is anything missing?
+2.  Plot one line for each chick.
+3.  Use way 1. Keep only the chicks that have a weight on day 21, and compare this weight between the two diets.
+4.  Some chicks have no weight on day 21. What could be the reason, and why does it matter?
+
+::: {.callout-tip collapse="true" title="Exercise 8, click to see solution"}
+```{r}
+# 1
+chicks %>%
+  count(diet, chick, name = "measurements") %>%
+  count(diet, measurements)
+```
+
+There are 20 chicks on diet 1 and 10 on diet 3. Most have 12 measurements, but four chicks on diet 1 have fewer.
+
+```{r}
+#| fig-width: 7
+#| fig-height: 3.6
+#| fig-alt: "Weight of chicks over 21 days, with one line for each chick, in one plot for diet 1 and one for diet 3. The chicks become more different with time, and those on diet 3 are heavier at the end"
+# 2
+ggplot(chicks, aes(x = day, y = weight, group = chick)) +
+  geom_line(color = "#009E73") +
+  facet_wrap(~diet, labeller = label_both) +
+  labs(x = "Day", y = "Weight (g)") +
+  theme_classic()
+```
+
+```{r}
+# 3
+day_21 <- chicks %>%
+  filter(day == 21)
+
+day_21 %>%
+  group_by(diet) %>%
+  summarise(chicks = n(), mean = mean(weight), sd = sd(weight))
+
+t.test(weight ~ droplevels(diet), data = day_21)
+```
+
+Diets 2 and 4 are no longer in the table, but R still remembers their names. `droplevels()` removes them, so that `t.test()` sees only two groups.
+
+Chicks on diet 3 weighed 92.6 g more on day 21 (95% CI 35.5 to 149.6, p = 0.003, n = 16 and 10 chicks).
+
+4.  They may have died. Weak chicks weigh less, so the mean of diet 1 on day 21 is probably too high, and the real difference is even larger. This is
+    the problem with missing values from [Dates, Text and Missing Values](dates-text-missing.qmd). Look also at the lines. They bend and spread out, so a
+    straight line for each chick would not fit well.
+:::
+
+## Summary & Self-Check
+
+**Main points**
+
+-   Measurements from the same person, animal or field are not independent.
+-   Draw one line for each person.
+-   The simple way is one number for each person, and then a normal test.
+-   A mixed model uses all the measurements. `(1 | child)` tells it which ones belong together.
+-   To compare changes between groups, look at the interaction with time.
+-   Report the number of people and the number of measurements.
+
+**Check your understanding**
+
+You measure 8 rats every week for 10 weeks. How many independent units do you have? `r fitb(c("8", "eight"), ignore_case = TRUE)`
+
+What does `(1 | patient)` do?
+`r mcq(c("Uses only the first patient", answer = "Gives each patient its own level", "Removes the differences between patients from the data"))`
+
+You study if a drug changes how fast blood sugar falls. Which part of `sugar ~ week * drug + (1 | patient)` answers this?
+`r mcq(c("week", "drug", answer = "week:drug", "(1 | patient)"))`
+
+True or false? With a mixed model, 100 cells from each of 3 mice give you 300 independent samples.
+`r torf(FALSE)`
+
+**What's next.** Continue to [Many Variables at Once](many-variables.qmd), where you look for patterns in data with many columns.

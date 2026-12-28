@@ -1,0 +1,378 @@
+# Dates, Text and Missing Values {#sec-dates-missing}
+
+```{r setup}
+#| include: false
+#| eval: true
+source(here::here("R/functions.R"))
+source(here::here("R/load-packages.R"))
+knitr::opts_knit$set(root.dir = here::here())
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time.** About 75 minutes
+
+**By the end of this session you'll be able to**
+
+-   Calculate ages and the time between two dates.
+-   Take information out of text, such as an ID or a blood pressure.
+-   Turn free text into clear groups.
+-   Find missing values that look like real numbers.
+-   Explain why missing values can change your result, and report them.
+
+**Before you start.** Complete [Reshaping and Joining Data](reshape-join.qmd).
+
+**Self-paced tip.** The last part, about missing values, has little code but matters the most.
+Read it twice.
+:::
+
+Dates, text and missing values cause many of the problems in real data. In this session you
+clean a file from a clinic that has all three.
+
+## Get the File
+
+In this made-up study, 60 patients followed a programme to lose weight. They came to the clinic at the start
+and again after 12 weeks. Download the file. Type this in the console.
+
+```{r}
+#| eval: false
+url <- "https://sufyansuleman.github.io/R_analysis/data/visits.csv"
+download.file(url, "data/visits.csv")
+```
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+
+visits <- read_csv("data/visits.csv", show_col_types = FALSE)
+
+glimpse(visits)
+```
+
+Look at the type of each column. `start_date` is already a date (`<date>`), but `birth_date` is text
+(`<chr>`). So are `blood_pressure` and `crp`, although they look like numbers.
+
+## Dates
+
+R stores a date as a number of days, so you can calculate with it. First R must know that it is a date.
+
+`read_csv()` understands dates written as year-month-day. The birth dates have the day first, so use `dmy()`.
+
+```{r}
+visits <- visits %>%
+  mutate(birth_date = dmy(birth_date))
+
+visits %>%
+  select(patient, birth_date, start_date) %>%
+  head(3)
+```
+
+### The Time between Two Dates
+
+When you subtract two dates you get the number of days. `as.numeric()` turns it into a normal number.
+
+```{r}
+visits <- visits %>%
+  mutate(
+    days = as.numeric(end_date - start_date),
+    age = as.numeric(start_date - birth_date) / 365.25
+  )
+
+visits %>%
+  summarise(youngest = min(age), oldest = max(age),
+            shortest = min(days, na.rm = TRUE), longest = max(days, na.rm = TRUE))
+```
+
+A year has 365.25 days on average, because of leap years. The ages go from 25 to 77 years and the visits were 79 to
+93 days apart. Both make sense. **Always look at the smallest and the largest value.** A negative number of days or an
+age of 124 shows you a typing mistake.
+
+### Parts of a Date
+
+```{r}
+visits %>%
+  mutate(month = month(start_date, label = TRUE)) %>%
+  count(month)
+```
+
+| Function | What you get |
+|---|---|
+| `year()` | The year |
+| `month(label = TRUE)` | The name of the month |
+| `wday(label = TRUE)` | The day of the week |
+| `floor_date(x, "month")` | The first day of the month, good for plots |
+| `ymd_hms()` | Reads a date with a time |
+
+::: callout-important
+**Excel and dates.** Excel can change text to a date without asking. The gene names `SEPT2` and `MARCH1` became dates in
+so many papers that the genes got new names. If a date turns up as a number such as 45365, Excel has given you
+the number of days since 1900. Use `janitor::excel_numeric_to_date()`.
+:::
+
+## Text
+
+The functions for text come from the `stringr` package, which is a part of the tidyverse. They begin with `str_`.
+
+### Split One Column into Several
+
+The ID `AAR-001-M` has three parts, the clinic, a number and the sex. The blood pressure `142/86` has two.
+
+```{r}
+visits <- visits %>%
+  separate_wider_delim(patient, delim = "-",
+                       names = c("clinic", "number", "sex"),
+                       cols_remove = FALSE) %>%
+  separate_wider_delim(blood_pressure, delim = "/",
+                       names = c("systolic", "diastolic")) %>%
+  mutate(
+    systolic = as.numeric(systolic),
+    diastolic = as.numeric(diastolic)
+  )
+
+visits %>%
+  select(patient, clinic, sex, systolic, diastolic) %>%
+  head(3)
+```
+
+`delim` is the sign between the parts. `cols_remove = FALSE` keeps the old column too, because we still need the ID.
+
+### Free Text into Groups
+
+Nobody told the nurses how to write the answer about smoking.
+
+```{r}
+visits %>%
+  count(smoking)
+```
+
+`str_detect()` asks if a text contains a word. Use it inside `case_when()`, which takes the first condition that is true. Make
+all letters small first, so `Yes` and `yes` are the same. `|` means "or".
+
+```{r}
+visits <- visits %>%
+  mutate(
+    smoking_text = str_to_lower(smoking),
+    smoking_group = case_when(
+      str_detect(smoking_text, "never|no") ~ "Never",
+      str_detect(smoking_text, "former|ex|stopped") ~ "Former",
+      str_detect(smoking_text, "yes|current") ~ "Current"
+    )
+  )
+
+visits %>%
+  count(smoking_group, smoking)
+```
+
+**Always compare the old and the new column like this.** You see at once if a text ended up in the wrong group. If a text fits
+none of the conditions, the group is `NA`.
+
+::: callout-warning
+Be careful with short words. "no" is also found in "not any more" and "unknown". Here it works, because we have seen
+all the answers.
+:::
+
+### Useful Functions for Text
+
+| Function | What it does | Example |
+|---|---|---|
+| `str_detect(x, "ab")` | Is it there? | `TRUE` for `"cab"` |
+| `str_replace(x, "a", "b")` | Changes the first one | `"cat"` becomes `"cbt"` |
+| `str_remove(x, "ID_")` | Takes it away | `"ID_7"` becomes `"7"` |
+| `str_squish(x)` | Removes extra spaces | `" a  b "` becomes `"a b"` |
+| `str_sub(x, 1, 3)` | Takes the first three signs | `"CPH-001"` becomes `"CPH"` |
+| `str_pad(x, 3, pad = "0")` | Adds zeros in front | `"7"` becomes `"007"` |
+
+## Find the Hidden Missing Values
+
+CRP is a blood test for inflammation. It should be a number, so why is it text? Show the values that are not
+numbers, and the lowest ones.
+
+```{r}
+visits %>%
+  filter(is.na(suppressWarnings(as.numeric(crp))) | crp == "-99") %>%
+  count(crp)
+```
+
+`as.numeric()` turns text into numbers. If it can't, it gives `NA` and a warning. Here we are looking for those values, so
+`suppressWarnings()` hides the warning.
+
+There are two problems.
+
+-   **`-99` means missing.** If you don't change it, R uses it as a real number and your mean will be too low.
+-   **`<0.8` is not missing.** The value is lower than the machine can measure. This is called the **limit of detection**.
+
+Use `na_if()` for the first one. For the second, a common and simple choice is to use half of the limit.
+
+```{r}
+visits <- visits %>%
+  mutate(
+    below_limit = str_detect(crp, "<"),
+    crp = if_else(crp == "<0.8", "0.4", crp),
+    crp = as.numeric(crp),
+    crp = na_if(crp, -99)
+  )
+
+visits %>%
+  summarise(
+    measured = sum(!is.na(crp)),
+    below_limit = sum(below_limit),
+    median_crp = median(crp, na.rm = TRUE)
+  )
+```
+
+Never remove the values below the limit. They are the lowest ones, so the rest would look too high. Write in your paper how many there
+were and what you did. If more than about 1 in 5 is below the limit, ask a statistician for a better method.
+
+## Count What Is Missing
+
+```{r}
+visits %>%
+  summarise(across(c(systolic, crp, weight_start, weight_end), ~ sum(is.na(.x))))
+```
+
+`across()` does the same thing to several columns. `~ sum(is.na(.x))` is a short way to write a function, and `.x` is the
+column.
+
+24 of the 60 patients have no weight at the end. That is 40%.
+
+## Why Is It Missing?
+
+This is the most important question. There are three kinds of reasons.
+
+| Why | Example | Can you ignore it? |
+|---|---|---|
+| **By accident** | A tube broke in the lab | Yes, but you have fewer samples |
+| **Because of something you know** | Older patients come back less often, and you have their age | Often, if you adjust for it |
+| **Because of the value itself** | People who didn't lose weight stay at home | No, the result is wrong |
+
+The third kind is the dangerous one, and you can't see it in the data. You must think about how the data was collected.
+
+### What Happens to the Result
+
+How much weight did the patients lose?
+
+```{r}
+visits <- visits %>%
+  mutate(loss = weight_start - weight_end)
+
+t.test(visits$loss)
+```
+
+The mean loss is 4.3 kg (95% CI 3.3 to 5.3). This is a narrow interval, and it looks like a good result. But it is about the 36 patients who came
+back.
+
+We made this data on the computer, so we know the truth. The mean loss of **all 60** patients was 3.0 kg. The true answer is outside the
+interval, because those who lost less came back less often. A confidence interval doesn't tell you about this problem.
+
+### What Can You Do?
+
+1.  **Prevent it.** Call the patients who don't come. This is better than any statistics.
+2.  **Compare those with and without a value.**
+
+```{r}
+visits %>%
+  mutate(came_back = if_else(is.na(weight_end), "No", "Yes")) %>%
+  group_by(came_back) %>%
+  summarise(patients = n(), mean_age = mean(age), mean_start_weight = mean(weight_start))
+```
+
+If the two groups are very different, you have a warning. If they are alike, as here, it is a good sign, but it is **not** proof. In our data
+the reason for the missing values is hidden in the weight we never measured.
+
+3.  **Try the worst case.** What if everyone who stayed away lost nothing?
+
+```{r}
+visits %>%
+  mutate(loss_worst = replace_na(loss, 0)) %>%
+  summarise(mean_loss = mean(loss_worst))
+```
+
+Now the mean is 2.6 kg. If your conclusion is the same in the worst case, it is strong. This is called a **sensitivity analysis**.
+
+4.  **Say it.** Write how many values are missing, in which group, and why you think they are.
+
+> Of 60 patients, 36 (60%) came to the visit after 12 weeks. They had lost 4.3 kg on average (95% CI 3.3 to 5.3). If all the
+> others had lost nothing, the mean would be 2.6 kg.
+
+::: callout-note
+**Multiple imputation** fills in the missing values several times with likely numbers and shows how uncertain they are. It works well when the
+reason is something you know. The package is called `mice`. Read about it or ask for help before you use it.
+:::
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Replacing missing values with the mean.** The data looks more certain than it is.
+-   **Replacing missing values with 0.** Do this only if 0 is the truth, such as no colonies on a plate.
+-   **Using `drop_na()` on the whole table.** You lose every patient who misses anything, also in columns you don't use. Write
+    the names of the columns, as in `drop_na(weight_end)`.
+-   **Using `na.rm = TRUE` without counting.** Always show how many values are behind the mean.
+-   **Reading 03/04/2024 without knowing the country.** Ask the person who typed it.
+:::
+
+## Exercise 3
+
+Continue with `visits`.
+
+1.  On which day of the week did most patients start? Use `wday(start_date, label = TRUE)`.
+2.  Make a column `clinic_name` with `Copenhagen` for `CPH` and `Aarhus` for `AAR`.
+3.  Blood pressure is high if the systolic value is 140 or more **or** the diastolic is 90 or more. Make a column `high_bp` with
+    `Yes` and `No`. How many patients have it, and for how many don't you know?
+4.  What percentage of the patients came back in each clinic?
+5.  Someone suggests to replace the missing weights with the mean of the others. What is wrong with this?
+
+::: {.callout-tip collapse="true" title="Exercise 3, click to see solution"}
+```{r}
+# 1
+visits %>%
+  count(day = wday(start_date, label = TRUE)) %>%
+  arrange(desc(n))
+
+# 2 and 3
+visits <- visits %>%
+  mutate(
+    clinic_name = if_else(clinic == "CPH", "Copenhagen", "Aarhus"),
+    high_bp = if_else(systolic >= 140 | diastolic >= 90, "Yes", "No")
+  )
+
+visits %>%
+  count(high_bp)
+
+# 4
+visits %>%
+  group_by(clinic_name) %>%
+  summarise(patients = n(), came_back = 100 * mean(!is.na(weight_end)))
+```
+
+Two patients have no blood pressure, so we don't know. `if_else()` gives `NA` for them, which is right.
+
+5.  All the patients who stayed away would get a loss close to 4.3 kg, but we think they lost less. The mean would still be too high. The data
+    would also look as if we had 60 measurements, so the confidence interval would be too narrow.
+:::
+
+## Summary & Self-Check
+
+**Main points**
+
+-   Turn dates into real dates with `ymd()`, `dmy()` or `mdy()`. Then you can subtract them.
+-   Split a column with `separate_wider_delim()` and sort free text into groups with `str_detect()` and `case_when()`.
+-   Compare the old and the new column with `count()`.
+-   Look for missing values that are written as -99, 999 or text.
+-   Ask why a value is missing. If the reason is the value itself, the result is wrong.
+-   Report how many values are missing.
+
+**Check your understanding**
+
+Which function reads the date `21/03/1958`?
+`r mcq(c("ymd()", "mdy()", answer = "dmy()"))`
+
+A concentration is written as `<0.5`. What does it mean?
+`r mcq(c("The value is missing", answer = "The value is too low to measure", "The value is 0"))`
+
+In a study of a new pain medicine, patients with strong side effects stop coming. What happens if you look only at those who stay?
+`r mcq(c("Nothing, the result is still correct", answer = "The medicine looks better than it is", "The medicine looks worse than it is"))`
+
+True or false? A narrow confidence interval shows that missing values are not a problem.
+`r torf(FALSE)`
+
+**What's next.** Continue to [Plots for Papers](paper-plots.qmd), where you make figures that are ready for a journal.
