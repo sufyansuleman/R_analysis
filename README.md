@@ -71,8 +71,8 @@ This work is licensed under a
 
 ## Authors
 
-- **Sufyan Suleman** - Novo Nordisk Foundation Center for Basic
-  Metabolic Research, University of Copenhagen, Denmark
+- **Sufyan Suleman** - Department of Biomedicine, Faculty of Health,
+  Aarhus University, Denmark
 - **Asmat Ullah** - Department of Biomedicine, Faculty of Health,
   Aarhus University, Denmark
 

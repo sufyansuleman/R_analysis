@@ -1,0 +1,36 @@
+{
+  "title": "Data Analysis with R: From your first spreadsheet to a published paper",
+  "description": "A free, self-paced course in data analysis with R for master's students, PhD students and researchers in biology and health who know the basics of R. It has 12 sessions with exercises, solutions and quizzes, and 3 reference pages. It covers organising and cleaning research data, joining and reshaping tables, dates, text and missing values, figures for papers, study design, statistical tests, linear and logistic regression, repeated measurements and mixed models, PCA and heatmaps, functions and loops, reproducible research, and a final project. The code uses the tidyverse. Read it at https://sufyansuleman.github.io/R_analysis/. Data from other sources keep their own terms.",
+  "upload_type": "lesson",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Suleman, Sufyan",
+      "orcid": "0000-0001-6612-6915",
+      "affiliation": "Department of Biomedicine, Faculty of Health, Aarhus University, Denmark"
+    },
+    {
+      "name": "Ullah, Asmat",
+      "affiliation": "Department of Biomedicine, Faculty of Health, Aarhus University, Denmark"
+    }
+  ],
+  "keywords": [
+    "R programming",
+    "data analysis",
+    "tidyverse",
+    "ggplot2",
+    "data cleaning",
+    "data visualization",
+    "biostatistics",
+    "study design",
+    "regression",
+    "mixed models",
+    "principal component analysis",
+    "reproducible research",
+    "Quarto",
+    "open educational resource"
+  ]
+}

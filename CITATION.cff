@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Data Analysis with R: From your first spreadsheet to a published paper"
+message: "If you use this course, please cite it using the metadata below."
+type: dataset
+authors:
+  - family-names: Suleman
+    given-names: Sufyan
+    orcid: "https://orcid.org/0000-0001-6612-6915"
+    affiliation: "Department of Biomedicine, Faculty of Health, Aarhus University, Denmark"
+  - family-names: Ullah
+    given-names: Asmat
+    affiliation: "Department of Biomedicine, Faculty of Health, Aarhus University, Denmark"
+repository-code: "https://github.com/sufyansuleman/R_analysis"
+url: "https://sufyansuleman.github.io/R_analysis/"
+abstract: >-
+  A free, self-paced course in data analysis with R for master's students, PhD
+  students and researchers in biology and health who know the basics of R. It
+  goes from the first spreadsheet to a published paper, with 12 sessions and 3
+  reference pages.
+keywords:
+  - R
+  - data analysis
+  - tidyverse
+  - biostatistics
+  - reproducible research
+  - open educational resource
+license: CC-BY-4.0
+version: 1.0.0
+date-released: "2026-12-28"
