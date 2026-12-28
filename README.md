@@ -1,5 +1,7 @@
 # Data Analysis with R
 
+[![DOI](https://zenodo.org/badge/github/1515576471.svg)](https://doi.org/10.5281/zenodo.25729738)
+
 **From your first spreadsheet to a published paper**
 
 A free, self-paced Quarto book for master's students, PhD students and other researchers in biology and health who know the
@@ -78,13 +80,16 @@ This work is licensed under a
 
 ## Citation
 
-> Suleman, S., & Ullah, A. (2026). *Data Analysis with R*. <https://sufyansuleman.github.io/R_analysis/>
+> Suleman, S., & Ullah, A. (2026). *Data Analysis with R: From your first spreadsheet to a published paper*. Zenodo.
+> <https://doi.org/10.5281/zenodo.25729738>
 
 ```bibtex
 @misc{suleman_data_analysis_with_r,
   author = {Suleman, Sufyan and Ullah, Asmat},
-  title  = {Data Analysis with R},
+  title  = {Data Analysis with R: From your first spreadsheet to a published paper},
   year   = {2026},
-  url    = {https://sufyansuleman.github.io/R_analysis/}
+  publisher = {Zenodo},
+  doi    = {10.5281/zenodo.25729738},
+  url    = {https://doi.org/10.5281/zenodo.25729738}
 }
 ```

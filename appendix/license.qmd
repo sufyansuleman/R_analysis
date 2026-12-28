@@ -6,4 +6,5 @@ You may share it, change it and use it in your own teaching. You must give credi
 
 This is how you can cite it.
 
-> Suleman, S., & Ullah, A. (2026). *Data Analysis with R*. <https://sufyansuleman.github.io/R_analysis/>
+> Suleman, S., & Ullah, A. (2026). *Data Analysis with R: From your first spreadsheet to a published paper*. Zenodo.
+> <https://doi.org/10.5281/zenodo.25729738>
