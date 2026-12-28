@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -509,7 +509,7 @@ body_mass_g        0.55 -0.08  0.60  0.58</code></pre>
 </section>
 <section id="pca-for-many-genes" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="pca-for-many-genes"><span class="header-section-number">9.3</span> PCA for Many Genes</h2>
-<p>Here is a real data set with 8 samples and 500 genes. Muscle cells from the airways of four people (P1 to P4) were studied with and without a steroid. The values are on a log scale. These are the 500 genes that vary the most between the samples.</p>
+<p>Here is a real data set with 8 samples and 500 genes. Muscle cells from the airways of four people (P1 to P4) were studied with and without a steroid. The values are on a log scale. These are the 500 genes that vary the most between the samples. The data comes from <a href="https://doi.org/10.1371/journal.pone.0099625">Himes and others (2014)</a> and is stored in GEO as <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778">GSE52778</a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://sufyansuleman.github.io/R_analysis/data/expression.csv"</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(url, <span class="st">"data/expression.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -624,9 +624,9 @@ body_mass_g        0.55 -0.08  0.60  0.58</code></pre>
 <p>Two patterns stand out.</p>
 <ol type="1">
 <li><strong>A group of genes is orange in the treated samples.</strong> <code>FKBP5</code>, <code>KLF15</code> and <code>ZBTB16</code> are examples. They are known to react to steroids.</li>
-<li><strong>Nine genes at the top are blue in both samples from P4.</strong> Genes such as <code>UTY</code>, <code>DDX3Y</code> and <code>KDM5D</code> are on the Y chromosome, and <code>XIST</code>, near the bottom, is active only in cells with two X chromosomes. So the cells from P4 came from a woman and the others from men.</li>
+<li><strong>Nine genes at the top are blue in both samples from P4.</strong> Genes such as <code>UTY</code>, <code>DDX3Y</code> and <code>KDM5D</code> are on the Y chromosome, and <code>XIST</code>, near the bottom, is active only in cells with two X chromosomes. So the cells from P4 look like they came from a woman, and the others from men.</li>
 </ol>
-<p>The second pattern has nothing to do with the treatment, but it is very useful. Compare it with the sex in your sample list. If they don’t agree, two samples may have been switched.</p>
+<p>The second pattern has nothing to do with the treatment, but it is very useful. Compare it with the sex in your sample list. Here they don’t agree. The description of the study in GEO says that all four donors were male. We can’t tell from the data why. The cells may have been mixed up, or the description may be wrong. In your own study, stop and find the reason before you go on.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

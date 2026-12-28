@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -804,7 +804,7 @@ Warning
 <tr class="odd">
 <td><strong>Because of the value itself</strong></td>
 <td>People who didn’t lose weight stay at home</td>
-<td>No, the result is wrong</td>
+<td>No, the result can be wrong</td>
 </tr>
 </tbody>
 </table>
@@ -855,12 +855,12 @@ mean of x
 </div>
 <p>If the two groups are very different, you have a warning. If they are alike, as here, it is a good sign, but it is <strong>not</strong> proof. In our data the reason for the missing values is hidden in the weight we never measured.</p>
 <ol start="3" type="1">
-<li><strong>Try the worst case.</strong> What if everyone who stayed away lost nothing?</li>
+<li><strong>Try a more cautious case.</strong> What if everyone who stayed away lost nothing?</li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">loss_worst =</span> <span class="fu">replace_na</span>(loss, <span class="dv">0</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_loss =</span> <span class="fu">mean</span>(loss_worst))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">loss_cautious =</span> <span class="fu">replace_na</span>(loss, <span class="dv">0</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_loss =</span> <span class="fu">mean</span>(loss_cautious))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 1
   mean_loss
@@ -868,7 +868,7 @@ mean of x
 1      2.60</code></pre>
 </div>
 </div>
-<p>Now the mean is 2.6 kg. If your conclusion is the same in the worst case, it is strong. This is called a <strong>sensitivity analysis</strong>.</p>
+<p>Now the mean is 2.6 kg. If your conclusion stays the same, you can trust it more. This is called a <strong>sensitivity analysis</strong>. It is not the worst case, because some patients may have gained weight. You can try that too.</p>
 <ol start="4" type="1">
 <li><strong>Say it.</strong> Write how many values are missing, in which group, and why you think they are.</li>
 </ol>
@@ -993,7 +993,7 @@ Note
 <li>Split a column with <code>separate_wider_delim()</code> and sort free text into groups with <code>str_detect()</code> and <code>case_when()</code>.</li>
 <li>Compare the old and the new column with <code>count()</code>.</li>
 <li>Look for missing values that are written as -99, 999 or text.</li>
-<li>Ask why a value is missing. If the reason is the value itself, the result is wrong.</li>
+<li>Ask why a value is missing. If the reason is the value itself, the result can be wrong.</li>
 <li>Report how many values are missing.</li>
 </ul>
 <p><strong>Check your understanding</strong></p>
