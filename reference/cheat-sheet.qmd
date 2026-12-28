@@ -11,7 +11,7 @@ To save the page as a PDF, press **Ctrl + P** (**Cmd + P** on a Mac) in your bro
 #| eval: false
 library(tidyverse)
 
-url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
+url <- "https://sufyansuleman.github.io/R_analysis/data/penguins.csv"
 penguins <- read_csv(url)
 ```
 
@@ -217,8 +217,13 @@ model <- lm(body_mass_g ~ flipper_length_mm + species, data = penguins)
 broom::tidy(model, conf.int = TRUE)
 
 # check the model
-par(mfrow = c(1, 2))
-plot(model, which = 1:2)
+model_check <- broom::augment(model)
+ggplot(model_check, aes(x = .fitted, y = .resid)) +
+  geom_point() +
+  geom_hline(yintercept = 0)
+ggplot(model_check, aes(sample = .resid)) +
+  geom_qq() +
+  geom_qq_line()
 
 # the same person measured several times
 library(lmerTest)

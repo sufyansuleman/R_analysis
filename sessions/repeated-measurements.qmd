@@ -20,10 +20,22 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Fit a mixed model with `lmer()` and read the result.
 -   Compare how two groups change over time.
 
-**Before you start.** Complete [Regression](regression.qmd). You also need the packages `lmerTest` and `broom.mixed`.
+**Data.** You need [mouse_cells.csv](../data/mouse_cells.csv). The code below downloads it. The other data comes with R.
+
+**Before you start.** Complete [Regression](regression.qmd). You also need the packages `lmerTest`, `broom.mixed` and `patchwork`.
 
 **Self-paced tip.** The first half shows a simple method that is enough for many studies. Learn it well before you go on to
 the mixed model.
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `as_tibble()` | Turns data into a tidyverse table |
+| `coef()` | Takes the coefficients out of a model |
+| `lmer()` | Fits a mixed model |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 You measure the same patient at four visits, or 20 cells from each mouse, or five plants in each pot. This is very common in
@@ -42,6 +54,7 @@ library(tidyverse)
 library(broom)
 library(lmerTest)
 library(broom.mixed)
+library(patchwork)
 ```
 
 `lmerTest` has the function `lmer()` for mixed models, and `broom.mixed` makes a table from the result.
@@ -227,11 +240,21 @@ analysis gave p = 0.003. **A mixed model doesn't give you more animals.**
 #| fig-width: 8
 #| fig-height: 3.6
 #| fig-alt: "Two diagnostic plots for the mixed model. On the left, the residuals are spread around zero, with a few larger ones. On the right, most points of the Q-Q plot follow the line, and a few at both ends are away from it"
-par(mfrow = c(1, 2))
-plot(fitted(model), residuals(model), xlab = "Fitted values", ylab = "Residuals")
-abline(h = 0)
-qqnorm(residuals(model))
-qqline(residuals(model))
+growth_check <- augment(model)
+
+fitted_plot <- ggplot(growth_check, aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.5) +
+  geom_hline(yintercept = 0) +
+  labs(x = "Fitted value", y = "Residual") +
+  theme_classic()
+
+qq_plot <- ggplot(growth_check, aes(sample = .resid)) +
+  geom_qq(alpha = 0.5) +
+  geom_qq_line() +
+  labs(x = "Expected if normal", y = "Residual") +
+  theme_classic()
+
+fitted_plot + qq_plot
 ```
 
 You look for the same things as in a normal regression. Most points are fine, but a few measurements are far from the line of their child. Look at these rows in the

@@ -21,11 +21,29 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Read and analyse a whole folder of files at once.
 -   Keep your functions in one file and use them in every analysis.
 
+**Data.** You need four plate files. The code below downloads them with a loop.
+
 **Before you start.** Complete [Reshaping and Joining Data](reshape-join.qmd). The
 statistics sessions are useful but not necessary.
 
 **Self-paced tip.** Write each function yourself and test it with a few numbers before you
 use it on real data.
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `function()` | Makes your own function |
+| `stop()` | Stops with a message that you write |
+| `for` | Repeats code for each value |
+| `list.files()` | Finds the names of the files in a folder |
+| `str_extract()` | Takes a part out of a text |
+| `as.Date()` | Turns text such as 2026-03-02 into a date |
+| `map()` | Runs a function on each file |
+| `list_rbind()` | Puts a list of tables together in one table |
+| `source()` | Runs a script, for example with your functions |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ```{r}

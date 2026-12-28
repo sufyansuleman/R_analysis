@@ -20,12 +20,31 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Tell wide data from long data, and change one into the other.
 -   Turn a plate layout into a table you can analyse.
 
+**Data.** You need [seedlings.xlsx](../data/seedlings.xlsx), [seedlings_clean.csv](../data/seedlings_clean.csv), [leaves_clean.csv](../data/leaves_clean.csv), [growth_wide.csv](../data/growth_wide.csv), and for the exercise [plate_values.csv](../data/plate_values.csv), [plate_layout.csv](../data/plate_layout.csv).
+If you skipped the last session, download the first three here and save them in your `data` folder.
+
 **Before you start.** Complete [Organising Research Data](research-data.qmd).
 You need the files `seedlings.xlsx`, `seedlings_clean.csv` and
 `leaves_clean.csv` in your `data` folder.
 
 **Self-paced tip.** Before you run a join or a pivot, write down how many rows
 you expect. Then check if you were right.
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `left_join()` | Adds columns from another table |
+| `anti_join()` | Shows the rows with no match in the other table |
+| `pivot_longer()` | Makes wide data long |
+| `pivot_wider()` | Makes long data wide |
+| `bind_rows()` | Puts tables on top of each other |
+| `tibble()` | Makes a small table by hand |
+| `add_row()` | Adds one row to a table |
+| `pull()` | Takes one column out as a vector |
+| `paste0()` | Puts pieces of text together |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 In research, the data you need is rarely in one table. The measurements are in

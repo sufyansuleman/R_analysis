@@ -21,11 +21,28 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Check if a model fits your data.
 -   Use logistic regression when the result is yes or no.
 
+**Data.** You need [penguins.csv](../data/penguins.csv), [cohort.csv](../data/cohort.csv). The code below downloads them.
+
 **Before you start.** Complete [Statistics 2, Choosing and Running
 Tests](stats-tests.qmd).
 
 **Self-paced tip.** This is a long session. Take a break after the
 section about adjusting, and do the rest another day.
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `lm()` | Fits a straight line |
+| `glm()` | Fits a logistic regression, with `family = binomial` |
+| `tidy()` | Puts the coefficients in a table |
+| `glance()` | Gives one row about the whole model |
+| `augment()` | Adds the fitted values and the residuals to your data |
+| `predict()` | Calculates what the model expects for new data |
+| `relevel()` | Chooses the reference group |
+| `nobs()` | Shows how many rows the model used |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ```{r}
@@ -41,11 +58,16 @@ installed together with the tidyverse.
 ## A Straight Line through Your Data
 
 Do penguins with longer flippers weigh more? We begin with one species, the Gentoo
-penguins.
+penguins. Download the file. Type this in the console.
 
 ```{r}
-url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
-penguins <- read_csv(url, show_col_types = FALSE)
+#| eval: false
+url <- "https://sufyansuleman.github.io/R_analysis/data/penguins.csv"
+download.file(url, "data/penguins.csv")
+```
+
+```{r}
+penguins <- read_csv("data/penguins.csv", show_col_types = FALSE)
 
 gentoo <- penguins %>%
   filter(species == "Gentoo") %>%
@@ -289,19 +311,43 @@ the distance from a point to the line.
 #| fig-width: 8
 #| fig-height: 4
 #| fig-alt: "Two diagnostic plots for the blood pressure model. On the left, the residuals are spread evenly around zero with no pattern. On the right, the points of the Q-Q plot follow the straight line"
-par(mfrow = c(1, 2))
-plot(adjusted, which = 1:2)
+adjusted_check <- augment(adjusted)
+
+fitted_plot <- ggplot(adjusted_check, aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.5) +
+  geom_hline(yintercept = 0) +
+  labs(x = "Fitted value", y = "Residual") +
+  theme_classic()
+
+qq_plot <- ggplot(adjusted_check, aes(sample = .resid)) +
+  geom_qq(alpha = 0.5) +
+  geom_qq_line() +
+  labs(x = "Expected if normal", y = "Residual") +
+  theme_classic()
+
+fitted_plot + qq_plot
 ```
 
-`par(mfrow = c(1, 2))` puts two plots side by side.
+`augment()` from `broom` adds the fitted values (`.fitted`) and the residuals (`.resid`) to
+your data. The fitted value is what the model expects for that person. You can use the same
+code for all your models.
 
 | Plot | What you want to see | If you don't see it |
 |---|---|---|
-| Residuals vs Fitted | A cloud with no pattern and a red line that is almost flat | A curve means that a straight line doesn't fit. A funnel means that the variation grows with the value. Try `log()` of the result. |
-| Q-Q Residuals | Points close to the line | Look for extreme values and mistakes in the data. |
+| Residuals and fitted values | A cloud with no pattern around the line at 0 | A curve means that a straight line doesn't fit. A funnel means that the variation grows with the value. Try `log()` of the result. |
+| Q-Q plot | Points close to the line | Look for extreme values and mistakes in the data. |
 
-Both look fine here. The numbers in the plots are the rows with the largest residuals. Look
-at those rows, but don't delete them just because they are far away.
+Both look fine here. Also look at the rows with the largest residuals, but don't delete them
+just because they are far away.
+
+```{r}
+adjusted_check %>%
+  arrange(desc(abs(.resid))) %>%
+  select(sbp, smoker, age, .fitted, .resid) %>%
+  head(3)
+```
+
+`abs()` removes the minus sign, so you get the largest residuals in both directions.
 
 The most important condition can't be seen in a plot. **The samples must be independent.**
 If you measured the same person several times, or many cells from each mouse, use the mean
@@ -443,8 +489,21 @@ longer flippers. So a part of the first slope was a difference between males and
 #| fig-height: 4
 #| fig-alt: "Two diagnostic plots for the Adelie model. The residuals show no strong pattern, and the points of the Q-Q plot are close to the straight line"
 # 4
-par(mfrow = c(1, 2))
-plot(adelie_model, which = 1:2)
+adelie_check <- augment(adelie_model)
+
+fitted_plot <- ggplot(adelie_check, aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.5) +
+  geom_hline(yintercept = 0) +
+  labs(x = "Fitted value", y = "Residual") +
+  theme_classic()
+
+qq_plot <- ggplot(adelie_check, aes(sample = .resid)) +
+  geom_qq(alpha = 0.5) +
+  geom_qq_line() +
+  labs(x = "Expected if normal", y = "Residual") +
+  theme_classic()
+
+fitted_plot + qq_plot
 ```
 
 The points form two clouds because females and males have different body mass. Inside each

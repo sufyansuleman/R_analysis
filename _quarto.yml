@@ -12,12 +12,16 @@ project:
     - data/plate_layout.csv
     - data/mouse_cells.csv
     - data/cohort.csv
+    - data/penguins.csv
     - data/plates/*.csv
 
 book:
   title: "Data Analysis with R"
   subtitle: "From your first spreadsheet to a published paper"
   site-url: "https://sufyansuleman.github.io/R_analysis/"
+  repo-url: "https://github.com/sufyansuleman/R_analysis"
+  repo-actions: [issue]
+  back-to-top-navigation: true
   navbar:
     title: false
     left:

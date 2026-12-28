@@ -21,10 +21,26 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Find missing values that look like real numbers.
 -   Explain why missing values can change your result, and report them.
 
+**Data.** You need [visits.csv](../data/visits.csv). The code below downloads it.
+
 **Before you start.** Complete [Reshaping and Joining Data](reshape-join.qmd).
 
 **Self-paced tip.** The last part, about missing values, has little code but matters the most.
 Read it twice.
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `month()` and `wday()` | Take the month or the day of the week from a date |
+| `separate_wider_delim()` | Splits one column into several |
+| `str_detect()` | Asks if a text contains a word |
+| `case_when()` | Makes groups from several conditions |
+| `na_if()` | Changes a value, such as -99, to missing |
+| `replace_na()` | Changes missing values to another value |
+| `across()` | Does the same thing to several columns |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 Dates, text and missing values cause many of the problems in real data. In this session you

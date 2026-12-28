@@ -21,9 +21,24 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Use these plots to find mistakes in your data.
 -   Know what these methods can't tell you.
 
+**Data.** You need [penguins.csv](../data/penguins.csv), [expression.csv](../data/expression.csv). The code below downloads them.
+
 **Before you start.** Complete [Regression](regression.qmd). You also need the package `pheatmap`.
 
 **Self-paced tip.** Don't worry about the mathematics. Look at the plots and ask what they tell you about the samples.
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `cor()` | Calculates correlations |
+| `prcomp()` | Runs a PCA |
+| `column_to_rownames()` | Turns a column into row names |
+| `as.matrix()` | Turns a table of numbers into a matrix |
+| `t()` | Turns a table around, so rows become columns |
+| `pheatmap()` | Draws a heatmap with clustering |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 Until now you studied one or a few variables. But many experiments measure a lot at the same time, such as thousands of genes, 200
@@ -39,12 +54,16 @@ library(pheatmap)
 
 ## Which Variables Follow Each Other?
 
-We begin with the penguins. They have four measurements.
+We begin with the penguins. They have four measurements. If you don't have the file, download it first. Type this in the console.
 
 ```{r}
-url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
+#| eval: false
+url <- "https://sufyansuleman.github.io/R_analysis/data/penguins.csv"
+download.file(url, "data/penguins.csv")
+```
 
-penguins <- read_csv(url, show_col_types = FALSE) %>%
+```{r}
+penguins <- read_csv("data/penguins.csv", show_col_types = FALSE) %>%
   drop_na(bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g)
 
 measures <- penguins %>%

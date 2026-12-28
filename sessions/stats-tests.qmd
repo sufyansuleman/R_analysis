@@ -21,12 +21,29 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Check if the test is suitable for your data.
 -   Correct the p-values when you do many tests.
 
+**Data.** Nothing to download. The data comes with R.
+
 **Before you start.** Complete [Statistics 1, Design and
 Estimates](stats-design.qmd). You need to know what `n`, a confidence interval and
 a p-value are.
 
 **Self-paced tip.** You don't need to remember all the tests. Learn how to choose
 one, and come back to this page when you need it.
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `aov()` | Runs an ANOVA |
+| `TukeyHSD()` | Compares all pairs of groups after ANOVA |
+| `residuals()` | Gives the distance from each value to its group mean |
+| `geom_qq()` and `geom_qq_line()` | Draw a Q-Q plot |
+| `kruskal.test()` and `wilcox.test()` | Tests based on ranks |
+| `table()` and `prop.table()` | Count categories and turn the counts into proportions |
+| `chisq.test()`, `prop.test()` and `fisher.test()` | Compare counts |
+| `p.adjust()` | Corrects the p-values when you do many tests |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ```{r}
@@ -206,9 +223,15 @@ You check this with a plot. In a Q-Q plot the points should be close to the line
 #| fig-width: 5
 #| fig-height: 4
 #| fig-alt: "Q-Q plot of the residuals from the plant growth model. Most of the points are close to the straight line, and the largest values lie a little above it"
-qqnorm(residuals(model))
-qqline(residuals(model))
+tibble(residual = residuals(model)) %>%
+  ggplot(aes(sample = residual)) +
+  geom_qq() +
+  geom_qq_line() +
+  labs(x = "Expected if normal", y = "Residual") +
+  theme_classic()
 ```
+
+`residuals()` gives the residuals, and `tibble()` puts them in a table for `ggplot()`.
 
 Most points follow the line, but the largest values lie a little above it. With 30
 plants this is not a serious problem. If you are in doubt, also run a test based on
@@ -432,8 +455,12 @@ is too small to print. Write p < 0.001, never p = 0.
 #| fig-height: 4
 #| fig-alt: "Q-Q plot of the residuals from the vitamin C model. The points are close to the straight line"
 # 9
-qqnorm(residuals(dose_model))
-qqline(residuals(dose_model))
+tibble(residual = residuals(dose_model)) %>%
+  ggplot(aes(sample = residual)) +
+  geom_qq() +
+  geom_qq_line() +
+  labs(x = "Expected if normal", y = "Residual") +
+  theme_classic()
 ```
 
 The points are close to the line, so ANOVA is suitable.

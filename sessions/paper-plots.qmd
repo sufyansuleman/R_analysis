@@ -21,11 +21,28 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Put several plots together in one figure.
 -   Save a figure in the size and format a journal asks for.
 
+**Data.** Nothing to download. The data comes with R.
+
 **Before you start.** Complete [Reshaping and Joining
 Data](reshape-join.qmd). You also need the package `patchwork`.
 
 **Self-paced tip.** Find a paper you like in your own field and keep it open.
 Compare its figures with what you learn here.
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `geom_pointrange()` | Draws a point with a line, good for a mean and its interval |
+| `position_nudge()` and `position_dodge()` | Move points a little, so they don't cover each other |
+| `stat_ecdf()` | Shows how many of the values are below a given value |
+| `scale_color_manual()` | Lets you choose the colors |
+| `scale_x_discrete()` | Changes the names of the groups on the x axis |
+| `theme_classic()` and `theme()` | Change how the plot looks |
+| `plot_annotation()` | Adds the letters A and B to a figure |
+| `qt()` | Gives the number you need for a 95% confidence interval |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ```{r}

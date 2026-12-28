@@ -87,7 +87,14 @@ put the numbers in the text for you.
 First save the result.
 
 ```{r}
-result <- t.test(len ~ supp, data = subset(ToothGrowth, dose == 0.5))
+#| message: false
+#| warning: false
+library(tidyverse)
+
+low_dose <- ToothGrowth %>%
+  filter(dose == 0.5)
+
+result <- t.test(len ~ supp, data = low_dose)
 
 difference <- result$estimate[1] - result$estimate[2]
 ci <- result$conf.int

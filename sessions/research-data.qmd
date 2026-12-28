@@ -21,11 +21,29 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Check your data for mistakes before you analyse it.
 -   Organise the files in a research project.
 
+**Data.** You need [seedlings.xlsx](../data/seedlings.xlsx). The code below downloads it.
+
 **Before you start.** Read [Before You Start](../programme/before-you-start.qmd). It shows you
 which packages to install and how to make a project for the course.
 
 **Self-paced tip.** Think of a data file from your own work while you read. At
 the end, use the checklist on it.
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `excel_sheets()` | Shows the names of the sheets in an Excel file |
+| `clean_names()` | Gives the columns simple names |
+| `get_dupes()` | Finds rows with the same ID |
+| `distinct()` | Removes rows that are there twice |
+| `str_to_lower()` and `str_to_upper()` | Change text to small or capital letters |
+| `dmy()` | Reads a date written as day, month, year |
+| `parse_number()` | Takes the number out of a text |
+| `n_distinct()` | Counts how many different values there are |
+| `stopifnot()` | Stops with an error if something is not true |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 Most of the time in a data analysis is spent on getting the data ready. A few

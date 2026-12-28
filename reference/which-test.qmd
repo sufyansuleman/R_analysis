@@ -94,13 +94,14 @@ variables first, see [Many Variables at Once](../sessions/many-variables.qmd).
 A **correlation** tells you how closely two numbers follow a straight line. It goes from -1 to 1 and has no unit.
 **Regression** tells you how much one changes when the other changes, with a unit. Regression is usually more useful.
 
+The example uses [penguins.csv](../data/penguins.csv). Save it in your `data` folder.
+
 ```{r}
 #| message: false
 #| warning: false
 library(tidyverse)
 
-url <- "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/master/inst/extdata/penguins.csv"
-gentoo <- read_csv(url, show_col_types = FALSE) %>%
+gentoo <- read_csv("data/penguins.csv", show_col_types = FALSE) %>%
   filter(species == "Gentoo")
 
 cor.test(gentoo$flipper_length_mm, gentoo$body_mass_g)

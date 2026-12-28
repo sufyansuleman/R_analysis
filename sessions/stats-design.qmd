@@ -21,10 +21,26 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Explain what a p-value does and doesn't tell you.
 -   Calculate how many samples you need.
 
+**Data.** You need [mouse_cells.csv](../data/mouse_cells.csv). The code below downloads it.
+
 **Before you start.** Complete [Plots for Papers](paper-plots.qmd).
 
 **Self-paced tip.** There is little code here and a lot to think about. Read it
 before you plan your next experiment, not after.
+:::
+
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `sample()` | Puts values in random order |
+| `set.seed()` | Gives the same random result each time |
+| `ungroup()` | Removes the groups after `group_by()` |
+| `t.test()` | Compares two means |
+| `rnorm()` | Makes random numbers from a normal distribution |
+| `replicate()` | Does the same thing several times |
+| `power.t.test()` | Calculates how many samples you need |
+
+: {tbl-colwidths="[40,60]"}
 :::
 
 ```{r}

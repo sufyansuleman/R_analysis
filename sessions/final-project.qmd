@@ -19,6 +19,8 @@ knitr::opts_knit$set(root.dir = here::here())
 -   Choose the plots and tests yourself and explain why.
 -   Write a methods text, a results text and a figure legend.
 
+**Data.** You need [mouse_diet.xlsx](../data/mouse_diet.xlsx). The code below downloads it.
+
 **Before you start.** Complete the other sessions, or at least [Organising Research Data](research-data.qmd), [Reshaping and Joining Data](reshape-join.qmd), [Choosing and
 Running Tests](stats-tests.qmd) and [Repeated Measurements](repeated-measurements.qmd).
 
@@ -222,8 +224,21 @@ nobs(glucose_model)
 #| fig-width: 8
 #| fig-height: 3.8
 #| fig-alt: "Two diagnostic plots for the glucose model. The residuals are spread evenly around zero, and the points of the Q-Q plot are close to the line"
-par(mfrow = c(1, 2))
-plot(glucose_model, which = 1:2)
+glucose_check <- augment(glucose_model)
+
+fitted_plot <- ggplot(glucose_check, aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.5) +
+  geom_hline(yintercept = 0) +
+  labs(x = "Fitted value", y = "Residual") +
+  theme_classic()
+
+qq_plot <- ggplot(glucose_check, aes(sample = .resid)) +
+  geom_qq(alpha = 0.5) +
+  geom_qq_line() +
+  labs(x = "Expected if normal", y = "Residual") +
+  theme_classic()
+
+fitted_plot + qq_plot
 ```
 
 There is no strong pattern, so the model is suitable. A simple t-test gives almost the same answer.
