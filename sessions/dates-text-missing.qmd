@@ -245,7 +245,7 @@ This is the most important question. There are three kinds of reasons.
 |---|---|---|
 | **By accident** | A tube broke in the lab | Yes, but you have fewer samples |
 | **Because of something you know** | Older patients come back less often, and you have their age | Often, if you adjust for it |
-| **Because of the value itself** | People who didn't lose weight stay at home | No, the result is wrong |
+| **Because of the value itself** | People who didn't lose weight stay at home | No, the result can be wrong |
 
 The third kind is the dangerous one, and you can't see it in the data. You must think about how the data was collected.
 
@@ -281,15 +281,16 @@ visits %>%
 If the two groups are very different, you have a warning. If they are alike, as here, it is a good sign, but it is **not** proof. In our data
 the reason for the missing values is hidden in the weight we never measured.
 
-3.  **Try the worst case.** What if everyone who stayed away lost nothing?
+3.  **Try a more cautious case.** What if everyone who stayed away lost nothing?
 
 ```{r}
 visits %>%
-  mutate(loss_worst = replace_na(loss, 0)) %>%
-  summarise(mean_loss = mean(loss_worst))
+  mutate(loss_cautious = replace_na(loss, 0)) %>%
+  summarise(mean_loss = mean(loss_cautious))
 ```
 
-Now the mean is 2.6 kg. If your conclusion is the same in the worst case, it is strong. This is called a **sensitivity analysis**.
+Now the mean is 2.6 kg. If your conclusion stays the same, you can trust it more. This is called a **sensitivity analysis**.
+It is not the worst case, because some patients may have gained weight. You can try that too.
 
 4.  **Say it.** Write how many values are missing, in which group, and why you think they are.
 
@@ -358,7 +359,7 @@ Two patients have no blood pressure, so we don't know. `if_else()` gives `NA` fo
 -   Split a column with `separate_wider_delim()` and sort free text into groups with `str_detect()` and `case_when()`.
 -   Compare the old and the new column with `count()`.
 -   Look for missing values that are written as -99, 999 or text.
--   Ask why a value is missing. If the reason is the value itself, the result is wrong.
+-   Ask why a value is missing. If the reason is the value itself, the result can be wrong.
 -   Report how many values are missing.
 
 **Check your understanding**

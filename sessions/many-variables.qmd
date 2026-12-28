@@ -113,7 +113,8 @@ turned around.
 ## PCA for Many Genes
 
 Here is a real data set with 8 samples and 500 genes. Muscle cells from the airways of four people (P1 to P4) were studied with and without a steroid. The
-values are on a log scale. These are the 500 genes that vary the most between the samples.
+values are on a log scale. These are the 500 genes that vary the most between the samples. The data comes from [Himes and others
+(2014)](https://doi.org/10.1371/journal.pone.0099625) and is stored in GEO as [GSE52778](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778).
 
 ```{r}
 #| eval: false
@@ -204,9 +205,11 @@ Two patterns stand out.
 
 1.  **A group of genes is orange in the treated samples.** `FKBP5`, `KLF15` and `ZBTB16` are examples. They are known to react to steroids.
 2.  **Nine genes at the top are blue in both samples from P4.** Genes such as `UTY`, `DDX3Y` and `KDM5D` are on the Y chromosome, and `XIST`, near the bottom, is
-    active only in cells with two X chromosomes. So the cells from P4 came from a woman and the others from men.
+    active only in cells with two X chromosomes. So the cells from P4 look like they came from a woman, and the others from men.
 
-The second pattern has nothing to do with the treatment, but it is very useful. Compare it with the sex in your sample list. If they don't agree, two samples may have been switched.
+The second pattern has nothing to do with the treatment, but it is very useful. Compare it with the sex in your sample list. Here they don't agree. The
+description of the study in GEO says that all four donors were male. We can't tell from the data why. The cells may have been mixed up, or the description may
+be wrong. In your own study, stop and find the reason before you go on.
 
 ::: callout-important
 **Be careful with circles.** If you first choose the genes with the largest difference between treated and control, the heatmap will always show two nice groups. You

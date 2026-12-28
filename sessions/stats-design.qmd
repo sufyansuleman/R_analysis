@@ -365,7 +365,7 @@ because this gives many false results.
 4.  Blood pressure is measured in 20 patients before and after a treatment.
 
 **Part B.** You plan a study of a drug for high blood pressure. A difference of 10
-mmHg matters, and the SD is 8 mmHg.
+mmHg matters, and the SD between patients is 15 mmHg.
 
 5.  How many patients do you need in each group for a power of 90%?
 6.  You expect that 20% of the patients will leave the study. How many should you
@@ -388,17 +388,17 @@ mmHg matters, and the SD is 8 mmHg.
 
 ```{r}
 # 5
-power.t.test(delta = 10, sd = 8, power = 0.9)$n
+power.t.test(delta = 10, sd = 15, power = 0.9)$n
 ```
 
-Round up to 15 patients in each group.
+Round up to 49 patients in each group.
 
 ```{r}
 # 6
-15 / 0.8
+49 / 0.8
 ```
 
-Invite 19 patients to each group.
+Round up again and invite 62 patients to each group.
 
 ```{r}
 # 7

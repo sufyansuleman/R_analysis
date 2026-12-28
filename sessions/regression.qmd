@@ -249,6 +249,10 @@ Decide this before you fit the model, and write the reason in your paper. A mode
 adjust for what you measured. A regression in an observational study shows an
 **association**. It doesn't prove a cause.
 
+Some variables are hard to place. BMI affects blood pressure, but smoking may also change BMI.
+If it does, you should leave BMI out when you want the total effect of smoking. Here the choice
+matters little. Without BMI the difference is 4.8 mmHg and not 4.9.
+
 ::: callout-tip
 Interpret only the variable you chose to study. The model was built to estimate the
 effect of smoking. The other coefficients are there to help, and they may need other

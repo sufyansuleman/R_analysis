@@ -44,3 +44,10 @@
 13. **Broman, K. W., & Woo, K. H.** (2018). *Data Organization in
     Spreadsheets*. The American Statistician, 72(1), 2-10.
     <https://doi.org/10.1080/00031305.2017.1375989>.
+
+14. **Himes, B. E., Jiang, X., Wagner, P., et al.** (2014). *RNA-Seq
+    transcriptome profiling identifies CRISPLD2 as a glucocorticoid
+    responsive gene that modulates cytokine function in airway smooth
+    muscle cells*. PLoS ONE, 9(6), e99625.
+    <https://doi.org/10.1371/journal.pone.0099625>. (Source of the gene
+    expression data).

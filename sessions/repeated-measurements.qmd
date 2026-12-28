@@ -201,6 +201,13 @@ The estimates are the same but the intervals are wrong. For the difference in gr
 mixes the large differences between children with the growth inside each child.
 
 In other studies the interval is too **narrow**. Look again at the 120 cells from 6 mice in [Design and Estimates](stats-design.qmd).
+If you don't have the file, download it first. Type this in the console.
+
+```{r}
+#| eval: false
+url <- "https://sufyansuleman.github.io/R_analysis/data/mouse_cells.csv"
+download.file(url, "data/mouse_cells.csv")
+```
 
 ```{r}
 cells <- read_csv("data/mouse_cells.csv", show_col_types = FALSE)
@@ -311,10 +318,8 @@ day_21 %>%
   group_by(diet) %>%
   summarise(chicks = n(), mean = mean(weight), sd = sd(weight))
 
-t.test(weight ~ droplevels(diet), data = day_21)
+t.test(weight ~ diet, data = day_21)
 ```
-
-Diets 2 and 4 are no longer in the table, but R still remembers their names. `droplevels()` removes them, so that `t.test()` sees only two groups.
 
 Chicks on diet 3 weighed 92.6 g more on day 21 (95% CI 35.5 to 149.6, p = 0.003, n = 16 and 10 chicks).
 
