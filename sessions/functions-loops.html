@@ -522,6 +522,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="your-first-function" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="your-first-function"><span class="header-section-number">10.2</span> Your First Function</h2>
+<p>Look at the two lines for the plates again. What is the same in both, and what changes? The calculation is the same, and only the plate changes. So we write the calculation once and leave an open place for the plate. We call that place <code>x</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>percent_of_first <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> x <span class="sc">/</span> x[<span class="dv">1</span>]</span>
@@ -536,7 +537,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 100.00000  90.00000  53.33333</code></pre>
 </div>
 </div>
-<p>A function has four parts.</p>
+<p>Now both controls are 100, and the mistake is gone. You can’t divide by the wrong plate any more, because the function only sees the plate you give it.</p>
+<p>Let’s take it apart. A function has four parts.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -578,7 +580,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="arguments-with-default-values" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="arguments-with-default-values"><span class="header-section-number">10.3</span> Arguments with Default Values</h2>
-<p>Real plates also have blank wells without cells. You subtract the blank before you compare with the control. This function takes the measurements and the name of the group for each one.</p>
+<p>Real plates also have blank wells without cells, and the plate reader gives a small number for them too. So you subtract the blank before you compare with the control. This time the function needs to know two things, the measurements and which group each one belongs to.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>get_viability <span class="ot">&lt;-</span> <span class="cf">function</span>(value, group, <span class="at">control =</span> <span class="st">"control"</span>, <span class="at">blank =</span> <span class="st">"blank"</span>) {</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  blank_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(value[group <span class="sc">==</span> blank])</span>
@@ -587,7 +589,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> (value <span class="sc">-</span> blank_mean) <span class="sc">/</span> (control_mean <span class="sc">-</span> blank_mean)</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>control = "control"</code> is a <strong>default value</strong>. R uses it if you don’t write anything else.</p>
+<p>Look at the first line. Why does it say <code>control = "control"</code>? This is a <strong>default value</strong>. R uses it if you don’t write anything else. In the first call below we can leave it out. In the second one the control is called DMSO, so we have to say so.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>value <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">1.1</span>, <span class="fl">0.6</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -600,7 +602,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1]   0 100  50</code></pre>
 </div>
 </div>
-<p>Check the answer by hand. The control is 1.1 - 0.1 = 1.0 above the blank, and the drug is 0.6 - 0.1 = 0.5 above it. So the drug is 50% of the control, which is correct.</p>
+<p>The drug gives 50 both times. Can we trust that? Check it by hand. The control is 1.1 - 0.1 = 1.0 above the blank, and the drug is 0.6 - 0.1 = 0.5 above it. So the drug is 50% of the control, which is correct.</p>
 <p><strong>Always test a new function with numbers where you know the answer.</strong></p>
 </section>
 <section id="stop-when-something-is-wrong" class="level2" data-number="10.4">
@@ -726,8 +728,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>half_width)</span>
 <span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The new thing is <code>{ }</code>. Put it around an argument that is the <strong>name of a column</strong>. Without it, <code>dplyr</code> looks for a column that is called <code>group</code>.</p>
-<p>Now you can use the same function on different data.</p>
+<p>You know everything here except the double brackets, <code>{ }</code>. Put them around an argument that is the <strong>name of a column</strong>. Without them, <code>dplyr</code> looks for a column that is called <code>group</code>.</p>
+<p>Now you can use the same function on different data. <code>PlantGrowth</code> has three groups and <code>ToothGrowth</code> has two kinds of supplement. How many rows do you expect from each line?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summarise_groups</span>(PlantGrowth, <span class="at">group =</span> group, <span class="at">value =</span> weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -747,10 +749,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 2 VC       30  17.0  8.27   13.9    20.0</code></pre>
 </div>
 </div>
+<p>You get one row for each group, so three and then two. You wrote the calculation once and used it on two datasets that have nothing to do with each other.</p>
 </section>
 <section id="repeat-with-a-loop" class="level2" data-number="10.7">
 <h2 data-number="10.7" class="anchored" data-anchor-id="repeat-with-a-loop"><span class="header-section-number">10.7</span> Repeat with a Loop</h2>
-<p>A <code>for</code> loop does the same thing for each value in a vector.</p>
+<p>The guinea pigs in <code>ToothGrowth</code> got three doses, and you want the mean length for each one. You could write the same line three times. But what if there were 30 doses? A <code>for</code> loop does the same thing for each value in a vector.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (this_dose <span class="cf">in</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>)) {</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  animals <span class="ot">&lt;-</span> <span class="fu">filter</span>(ToothGrowth, dose <span class="sc">==</span> this_dose)</span>
@@ -762,8 +765,8 @@ Dose 1 has a mean length of 19.735
 Dose 2 has a mean length of 26.1 </code></pre>
 </div>
 </div>
-<p><code>this_dose</code> is 0.5 the first time, then 1 and then 2. <code>cat()</code> prints text, and <code>"\n"</code> starts a new line.</p>
-<p>Don’t give the loop value the same name as a column. With <code>dose == dose</code>, <code>filter()</code> compares the column with itself and keeps all the rows.</p>
+<p>Read it as “for each dose in this list, do what is between the brackets”. <code>this_dose</code> is 0.5 the first time, then 1 and then 2. <code>cat()</code> prints text, and <code>"\n"</code> starts a new line.</p>
+<p>Why didn’t we just call it <code>dose</code>? Because the table has a column with that name. With <code>dose == dose</code>, <code>filter()</code> compares the column with itself and keeps all the rows. You would get the same mean three times, and no error.</p>
 <section id="download-several-files" class="level3" data-number="10.7.1">
 <h3 data-number="10.7.1" class="anchored" data-anchor-id="download-several-files"><span class="header-section-number">10.7.1</span> Download Several Files</h3>
 <p>A cell experiment was done on four days, with one plate each day. There are four files with similar names, so a loop can download them. Type this in the console.</p>
@@ -785,7 +788,7 @@ Dose 2 has a mean length of 26.1 </code></pre>
 </section>
 <section id="read-a-whole-folder" class="level2" data-number="10.8">
 <h2 data-number="10.8" class="anchored" data-anchor-id="read-a-whole-folder"><span class="header-section-number">10.8</span> Read a Whole Folder</h2>
-<p>Never write the name of each file by hand. Let R find them.</p>
+<p>You have four files today, and next month you may have ten. So never write the name of each file by hand. Let R find them.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>files <span class="ot">&lt;-</span> <span class="fu">list.files</span>(<span class="st">"data/plates"</span>, <span class="at">pattern =</span> <span class="st">"</span><span class="sc">\\</span><span class="st">.csv$"</span>, <span class="at">full.names =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -811,7 +814,7 @@ Dose 2 has a mean length of 26.1 </code></pre>
 4 data/plates/plate_2026-03-23.csv    12</code></pre>
 </div>
 </div>
-<p>The file name contains the date. Take it out and make it a real date.</p>
+<p>There are four files, and all of them are now in one table. But on which day was each plate measured? The answer is hidden in the file name. Let’s take it out and make it a real date.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>plates <span class="ot">&lt;-</span> plates <span class="sc">%&gt;%</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">day =</span> <span class="fu">as.Date</span>(<span class="fu">str_extract</span>(file, <span class="st">"</span><span class="sc">\\</span><span class="st">d{4}-</span><span class="sc">\\</span><span class="st">d{2}-</span><span class="sc">\\</span><span class="st">d{2}"</span>))) <span class="sc">%&gt;%</span></span>
@@ -830,7 +833,7 @@ Dose 2 has a mean length of 26.1 </code></pre>
 <p><code>\\d{4}</code> means four digits, so the pattern finds text such as 2026-03-02.</p>
 <section id="use-your-function-on-each-plate" class="level3" data-number="10.8.1">
 <h3 data-number="10.8.1" class="anchored" data-anchor-id="use-your-function-on-each-plate"><span class="header-section-number">10.8.1</span> Use Your Function on Each Plate</h3>
-<p>Each plate has its own blank and control. Use <code>group_by()</code>, so the function runs once for each day.</p>
+<p>Which control should you use for the plate from 9 March? Its own, of course. Each plate has its own blank and control. Use <code>group_by()</code>, so the function runs once for each day.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>plates <span class="ot">&lt;-</span> plates <span class="sc">%&gt;%</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(day) <span class="sc">%&gt;%</span></span>
@@ -965,7 +968,7 @@ Dose 2 has a mean length of 26.1 </code></pre>
 </table>
 <section id="save-many-plots" class="level3" data-number="10.9.1">
 <h3 data-number="10.9.1" class="anchored" data-anchor-id="save-many-plots"><span class="header-section-number">10.9.1</span> Save Many Plots</h3>
-<p>This saves one plot for each day in the folder <code>results</code>.</p>
+<p>Do you remember the loop that downloaded the files? You can use the same idea to save plots. This saves one plot for each day in the folder <code>results</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (this_day <span class="cf">in</span> <span class="fu">unique</span>(<span class="fu">as.character</span>(plates<span class="sc">$</span>day))) {</span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  one_plot <span class="ot">&lt;-</span> plates <span class="sc">%&gt;%</span></span>
@@ -983,6 +986,7 @@ Dose 2 has a mean length of 26.1 </code></pre>
 </section>
 <section id="keep-your-functions-in-one-file" class="level2" data-number="10.10">
 <h2 data-number="10.10" class="anchored" data-anchor-id="keep-your-functions-in-one-file"><span class="header-section-number">10.10</span> Keep Your Functions in One File</h2>
+<p>You will need <code>summarise_groups()</code> in your next project too. Should you copy it into every document? Then you are back where we started, with many copies of the same code. Do this instead.</p>
 <p>Make a folder called <code>R</code> in your project and a script called <code>functions.R</code> inside it. Put your functions there and nothing else. Then write this at the top of your Quarto document.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>

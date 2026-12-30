@@ -498,11 +498,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 29 92 45</code></pre>
+<pre><code>[1] 60 71 95</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 23 50  9</code></pre>
+<pre><code>[1] 61 81 71</code></pre>
 </div>
 </div>
 <p>With <code>set.seed()</code> you get the same answer each time.</p>
@@ -621,8 +621,8 @@ A BibTeX entry for LaTeX users is
 </div>
 <section id="use-renv-for-a-larger-project" class="level3" data-number="11.4.1">
 <h3 data-number="11.4.1" class="anchored" data-anchor-id="use-renv-for-a-larger-project"><span class="header-section-number">11.4.1</span> Use <code>renv</code> for a Larger Project</h3>
-<p><code>sessionInfo()</code> only <strong>tells</strong> others what you used. The <code>renv</code> package helps them <strong>install</strong> the same versions. It gives your project its own packages, so an update in one project doesn’t break another.</p>
-<p>Install it once with <code>install.packages("renv")</code>. Then you need three commands, which you type in the console.</p>
+<p>Think of the reviewer who writes after eight months. You have probably updated some packages since then. Will the figure still look the same? <code>sessionInfo()</code> only <strong>tells</strong> you what you used. The <code>renv</code> package helps you, and others, <strong>install</strong> the same versions. It gives your project its own packages, so an update in one project doesn’t break another.</p>
+<p>You don’t need it for a small analysis. It is worth it when a project lasts for years, or when others will run your code. Install it once with <code>install.packages("renv")</code>. Then you only need three commands, which you type in the console.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -724,6 +724,7 @@ analysis_final2_REALLY_final.qmd</code></pre>
 <p><strong>Git</strong> runs on your computer. <strong>GitHub</strong> is a website where you can keep a copy and work with others. You can use Git without GitHub.</p>
 <section id="set-up-git-once" class="level3" data-number="11.6.1">
 <h3 data-number="11.6.1" class="anchored" data-anchor-id="set-up-git-once"><span class="header-section-number">11.6.1</span> Set Up Git Once</h3>
+<p>There is a little work before you can begin, but you only do it once on each computer. Take it one step at a time.</p>
 <ol type="1">
 <li>Install Git from <a href="https://git-scm.com/downloads" class="uri">https://git-scm.com/downloads</a>. On Windows you can keep all the default choices. Restart RStudio when it is done.</li>
 <li>Install the <code>usethis</code> package, and tell Git who you are. This name is written on all your commits.</li>
@@ -739,7 +740,7 @@ analysis_final2_REALLY_final.qmd</code></pre>
 </section>
 <section id="start-using-git-in-a-project" class="level3" data-number="11.6.2">
 <h3 data-number="11.6.2" class="anchored" data-anchor-id="start-using-git-in-a-project"><span class="header-section-number">11.6.2</span> Start Using Git in a Project</h3>
-<p>Before you begin, tell Git which files it must <strong>not</strong> follow. This matters most for data about people. Open your project and type this in the console.</p>
+<p>Which files in your project should never leave your computer? Think about it now, because Git remembers everything you give it. Before you begin, tell Git which files it must <strong>not</strong> follow. This matters most for data about people. Open your project and type this in the console.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_git_ignore</span>(<span class="fu">c</span>(<span class="st">"data_raw/"</span>, <span class="st">"*.xlsx"</span>))</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_git</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -748,6 +749,7 @@ analysis_final2_REALLY_final.qmd</code></pre>
 </section>
 <section id="your-daily-work" class="level3" data-number="11.6.3">
 <h3 data-number="11.6.3" class="anchored" data-anchor-id="your-daily-work"><span class="header-section-number">11.6.3</span> Your Daily Work</h3>
+<p>Git is ready, and the rest is a habit. Think of a commit as a note in your lab notebook. You write down what you did while you still remember it.</p>
 <ol type="1">
 <li>Change your files and save them. They appear in the <strong>Git</strong> pane.</li>
 <li>Put a tick in the box <strong>Staged</strong> for each file you want to save.</li>
@@ -776,6 +778,7 @@ analysis_final2_REALLY_final.qmd</code></pre>
 </section>
 <section id="copy-it-to-github" class="level3" data-number="11.6.4">
 <h3 data-number="11.6.4" class="anchored" data-anchor-id="copy-it-to-github"><span class="header-section-number">11.6.4</span> Copy It to GitHub</h3>
+<p>Until now, everything is on your own computer. What happens if you lose it? A copy on GitHub keeps your code safe, and others can work on it with you. But the files in <code>.gitignore</code> are not copied, so your raw data still needs its own backup.</p>
 <p>First make a free account at <a href="https://github.com" class="uri">https://github.com</a>. GitHub doesn’t accept your normal password from R. You need a <strong>token</strong>, which is a long password made for one computer.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">create_github_token</span>()</span>
