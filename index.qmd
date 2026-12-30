@@ -66,11 +66,12 @@ This is course 2 of four. Each one works on its own, and together they take you 
 
 1.  **Session Overview.** How long it takes, what you will learn and what you need to know first.
 2.  **Lesson.** Short explanations with code that you run yourself in RStudio.
-3.  **Exercises.** One in the middle and one at the end. Open the solution when you have tried.
-4.  **Summary & Self-Check.** The main points and a short quiz. You get the answer at once, and you can read why.
+3.  **Common Mistakes.** What often goes wrong, and how to avoid it.
+4.  **Exercises.** One in the middle and one at the end. Open the solution when you have tried.
+5.  **Summary & Self-Check.** The main points and a short quiz. You get the answer at once, and you can read why.
 
-There is no teacher, no schedule and no deadline. Type the code yourself, and use your own data as soon as you can. If you get an
-error, look in [Troubleshooting & FAQ](appendix/troubleshooting.qmd). New words are in the [Glossary](appendix/glossary.qmd).
+You decide when to study and how fast, and there is no deadline. But you are not on your own. We go through every session
+together, one step at a time. Type the code yourself, and use your own data as soon as you can. If you get an error, look in [Troubleshooting & FAQ](appendix/troubleshooting.qmd). New words are in the [Glossary](appendix/glossary.qmd).
 
 ## What This Course Is Not {.unnumbered}
 

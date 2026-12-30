@@ -75,4 +75,4 @@ Open these while you work with your own data.
 
 The sessions build on each other. If you jump in, look at "Before you start" at the top of the session.
 
-When you finish, continue to [Research with R](https://sufyansuleman.github.io/R_research/). It has 12 case studies from different fields.
+When you finish, continue to [Research with R](https://sufyansuleman.github.io/R_research/). It has 13 case studies from different fields.

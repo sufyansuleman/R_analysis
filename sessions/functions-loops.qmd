@@ -77,6 +77,10 @@ twice**, write a function.
 
 ## Your First Function
 
+Look at the two lines for the plates again. What is the same in both, and what changes? The
+calculation is the same, and only the plate changes. So we write the calculation once and leave
+an open place for the plate. We call that place `x`.
+
 ```{r}
 percent_of_first <- function(x) {
   100 * x / x[1]
@@ -86,7 +90,10 @@ percent_of_first(plate_1)
 percent_of_first(plate_2)
 ```
 
-A function has four parts.
+Now both controls are 100, and the mistake is gone. You can't divide by the wrong plate any more,
+because the function only sees the plate you give it.
+
+Let's take it apart. A function has four parts.
 
 | Part | Here | What it does |
 |---|---|---|
@@ -103,8 +110,9 @@ runs, so it doesn't change an `x` that you already have.
 
 ## Arguments with Default Values
 
-Real plates also have blank wells without cells. You subtract the blank before you compare
-with the control. This function takes the measurements and the name of the group for each one.
+Real plates also have blank wells without cells, and the plate reader gives a small number for
+them too. So you subtract the blank before you compare with the control. This time the function
+needs to know two things, the measurements and which group each one belongs to.
 
 ```{r}
 get_viability <- function(value, group, control = "control", blank = "blank") {
@@ -115,7 +123,9 @@ get_viability <- function(value, group, control = "control", blank = "blank") {
 }
 ```
 
-`control = "control"` is a **default value**. R uses it if you don't write anything else.
+Look at the first line. Why does it say `control = "control"`? This is a **default value**. R uses
+it if you don't write anything else. In the first call below we can leave it out. In the second
+one the control is called DMSO, so we have to say so.
 
 ```{r}
 value <- c(0.1, 1.1, 0.6)
@@ -124,7 +134,7 @@ get_viability(value, group = c("blank", "control", "drug"))
 get_viability(value, group = c("blank", "DMSO", "drug"), control = "DMSO")
 ```
 
-Check the answer by hand. The control is 1.1 - 0.1 = 1.0 above the blank, and the drug is 0.6
+The drug gives 50 both times. Can we trust that? Check it by hand. The control is 1.1 - 0.1 = 1.0 above the blank, and the drug is 0.6
 - 0.1 = 0.5 above it. So the drug is 50% of the control, which is correct.
 
 **Always test a new function with numbers where you know the answer.**
@@ -242,19 +252,25 @@ summarise_groups <- function(data, group, value) {
 }
 ```
 
-The new thing is `{{ }}`. Put it around an argument that is the **name of a column**. Without
-it, `dplyr` looks for a column that is called `group`.
+You know everything here except the double brackets, `{{ }}`. Put them around an argument that is
+the **name of a column**. Without them, `dplyr` looks for a column that is called `group`.
 
-Now you can use the same function on different data.
+Now you can use the same function on different data. `PlantGrowth` has three groups and
+`ToothGrowth` has two kinds of supplement. How many rows do you expect from each line?
 
 ```{r}
 summarise_groups(PlantGrowth, group = group, value = weight)
 summarise_groups(ToothGrowth, group = supp, value = len)
 ```
 
+You get one row for each group, so three and then two. You wrote the calculation once and used it
+on two datasets that have nothing to do with each other.
+
 ## Repeat with a Loop
 
-A `for` loop does the same thing for each value in a vector.
+The guinea pigs in `ToothGrowth` got three doses, and you want the mean length for each one. You could
+write the same line three times. But what if there were 30 doses? A `for` loop does the same thing
+for each value in a vector.
 
 ```{r}
 for (this_dose in c(0.5, 1, 2)) {
@@ -263,11 +279,13 @@ for (this_dose in c(0.5, 1, 2)) {
 }
 ```
 
-`this_dose` is 0.5 the first time, then 1 and then 2. `cat()` prints text, and `"\n"` starts a new
+Read it as "for each dose in this list, do what is between the brackets". `this_dose` is 0.5 the
+first time, then 1 and then 2. `cat()` prints text, and `"\n"` starts a new
 line.
 
-Don't give the loop value the same name as a column. With `dose == dose`, `filter()` compares
-the column with itself and keeps all the rows.
+Why didn't we just call it `dose`? Because the table has a column with that name. With
+`dose == dose`, `filter()` compares the column with itself and keeps all the rows. You would get
+the same mean three times, and no error.
 
 ### Download Several Files
 
@@ -293,7 +311,8 @@ for (day in days) {
 
 ## Read a Whole Folder
 
-Never write the name of each file by hand. Let R find them.
+You have four files today, and next month you may have ten. So never write the name of each file
+by hand. Let R find them.
 
 ```{r}
 files <- list.files("data/plates", pattern = "\\.csv$", full.names = TRUE)
@@ -313,7 +332,8 @@ plates %>%
   count(file)
 ```
 
-The file name contains the date. Take it out and make it a real date.
+There are four files, and all of them are now in one table. But on which day was each plate
+measured? The answer is hidden in the file name. Let's take it out and make it a real date.
 
 ```{r}
 plates <- plates %>%
@@ -327,8 +347,8 @@ head(plates, 3)
 
 ### Use Your Function on Each Plate
 
-Each plate has its own blank and control. Use `group_by()`, so the function runs once for each
-day.
+Which control should you use for the plate from 9 March? Its own, of course. Each plate has its
+own blank and control. Use `group_by()`, so the function runs once for each day.
 
 ```{r}
 plates <- plates %>%
@@ -422,7 +442,8 @@ write `analyse_plate` without `()`, because you give the function itself to `map
 
 ### Save Many Plots
 
-This saves one plot for each day in the folder `results`.
+Do you remember the loop that downloaded the files? You can use the same idea to save plots. This
+saves one plot for each day in the folder `results`.
 
 ```{r}
 #| eval: false
@@ -440,6 +461,9 @@ for (this_day in unique(as.character(plates$day))) {
 ```
 
 ## Keep Your Functions in One File
+
+You will need `summarise_groups()` in your next project too. Should you copy it into every
+document? Then you are back where we started, with many copies of the same code. Do this instead.
 
 Make a folder called `R` in your project and a script called `functions.R` inside it. Put your
 functions there and nothing else. Then write this at the top of your Quarto document.

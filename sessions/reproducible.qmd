@@ -175,12 +175,14 @@ citation("dplyr")
 
 ### Use `renv` for a Larger Project
 
-`sessionInfo()` only **tells** others what you used. The `renv` package helps them **install** the
-same versions. It gives your project its own packages, so an update in one project doesn't break
+Think of the reviewer who writes after eight months. You have probably updated some packages since
+then. Will the figure still look the same? `sessionInfo()` only **tells** you what you used. The
+`renv` package helps you, and others, **install** the same versions. It gives your project its own packages, so an update in one project doesn't break
 another.
 
-Install it once with `install.packages("renv")`. Then you need three commands, which you type in the
-console.
+You don't need it for a small analysis. It is worth it when a project lasts for years, or when others
+will run your code. Install it once with `install.packages("renv")`. Then you only need three commands,
+which you type in the console.
 
 | Command | When |
 |---|---|
@@ -255,6 +257,9 @@ You can use Git without GitHub.
 
 ### Set Up Git Once
 
+There is a little work before you can begin, but you only do it once on each computer. Take it one step
+at a time.
+
 1.  Install Git from <https://git-scm.com/downloads>. On Windows you can keep all the default choices.
     Restart RStudio when it is done.
 2.  Install the `usethis` package, and tell Git who you are. This name is written on all your commits.
@@ -271,8 +276,9 @@ usethis::use_git_config(
 
 ### Start Using Git in a Project
 
-Before you begin, tell Git which files it must **not** follow. This matters most for data about people.
-Open your project and type this in the console.
+Which files in your project should never leave your computer? Think about it now, because Git remembers
+everything you give it. Before you begin, tell Git which files it must **not** follow. This matters most
+for data about people. Open your project and type this in the console.
 
 ```{r}
 #| eval: false
@@ -285,6 +291,9 @@ files and asks if you want to commit them. **Read the list before you say yes.**
 and you have a new pane called **Git**.
 
 ### Your Daily Work
+
+Git is ready, and the rest is a habit. Think of a commit as a note in your lab notebook. You write down
+what you did while you still remember it.
 
 1.  Change your files and save them. They appear in the **Git** pane.
 2.  Put a tick in the box **Staged** for each file you want to save.
@@ -300,6 +309,10 @@ you did.
 | `changes` | `use log scale in figure 2` |
 
 ### Copy It to GitHub
+
+Until now, everything is on your own computer. What happens if you lose it? A copy on GitHub keeps your
+code safe, and others can work on it with you. But the files in `.gitignore` are not copied, so your raw
+data still needs its own backup.
 
 First make a free account at <https://github.com>. GitHub doesn't accept your normal password from R. You
 need a **token**, which is a long password made for one computer.

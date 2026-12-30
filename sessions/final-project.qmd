@@ -325,4 +325,4 @@ Give yourself one point for each.
 
 You have finished the course. The best next step is to use the same six parts on **your own data**.
 
-If you want to see how others do it, go to the third course, [Research with R](https://sufyansuleman.github.io/R_research/). It has 12 case studies with real data, from clinical trials to genetics.
+If you want to see how others do it, go to the third course, [Research with R](https://sufyansuleman.github.io/R_research/). It has 13 case studies with real data, from clinical trials to genetics.
