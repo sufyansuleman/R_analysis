@@ -72,21 +72,19 @@ This work is licensed under a
 [Creative Commons Attribution 4.0 International License](LICENSE.md)
 (CC BY 4.0).
 
-## Authors
+## Author
 
 - **Sufyan Suleman** - Department of Biomedicine, Faculty of Health,
-  Aarhus University, Denmark
-- **Asmat Ullah** - Department of Biomedicine, Faculty of Health,
   Aarhus University, Denmark
 
 ## Citation
 
-> Suleman, S., & Ullah, A. (2026). *Data Analysis with R: From your first spreadsheet to a published paper*. Zenodo.
+> Suleman, S. (2026). *Data Analysis with R: From your first spreadsheet to a published paper*. Zenodo.
 > <https://doi.org/10.5281/zenodo.25729738>
 
 ```bibtex
 @misc{suleman_data_analysis_with_r,
-  author = {Suleman, Sufyan and Ullah, Asmat},
+  author = {Suleman, Sufyan},
   title  = {Data Analysis with R: From your first spreadsheet to a published paper},
   year   = {2026},
   publisher = {Zenodo},
