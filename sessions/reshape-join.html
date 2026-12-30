@@ -379,15 +379,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#the-ids-dont-match" id="toc-the-ids-dont-match" class="nav-link" data-scroll-target="#the-ids-dont-match"><span class="header-section-number">2.3.1</span> The IDs Don’t Match</a></li>
   <li><a href="#an-id-is-there-twice" id="toc-an-id-is-there-twice" class="nav-link" data-scroll-target="#an-id-is-there-twice"><span class="header-section-number">2.3.2</span> An ID Is There Twice</a></li>
   </ul></li>
-  <li><a href="#wide-and-long-data" id="toc-wide-and-long-data" class="nav-link" data-scroll-target="#wide-and-long-data"><span class="header-section-number">2.4</span> Wide and Long Data</a>
+  <li><a href="#exercise-2a-a-join-that-goes-wrong" id="toc-exercise-2a-a-join-that-goes-wrong" class="nav-link" data-scroll-target="#exercise-2a-a-join-that-goes-wrong"><span class="header-section-number">2.4</span> Exercise 2A: A Join That Goes Wrong</a></li>
+  <li><a href="#wide-and-long-data" id="toc-wide-and-long-data" class="nav-link" data-scroll-target="#wide-and-long-data"><span class="header-section-number">2.5</span> Wide and Long Data</a>
   <ul class="collapse">
-  <li><a href="#from-wide-to-long" id="toc-from-wide-to-long" class="nav-link" data-scroll-target="#from-wide-to-long"><span class="header-section-number">2.4.1</span> From Wide to Long</a></li>
-  <li><a href="#why-long-data-is-useful" id="toc-why-long-data-is-useful" class="nav-link" data-scroll-target="#why-long-data-is-useful"><span class="header-section-number">2.4.2</span> Why Long Data Is Useful</a></li>
-  <li><a href="#from-long-to-wide" id="toc-from-long-to-wide" class="nav-link" data-scroll-target="#from-long-to-wide"><span class="header-section-number">2.4.3</span> From Long to Wide</a></li>
+  <li><a href="#from-wide-to-long" id="toc-from-wide-to-long" class="nav-link" data-scroll-target="#from-wide-to-long"><span class="header-section-number">2.5.1</span> From Wide to Long</a></li>
+  <li><a href="#why-long-data-is-useful" id="toc-why-long-data-is-useful" class="nav-link" data-scroll-target="#why-long-data-is-useful"><span class="header-section-number">2.5.2</span> Why Long Data Is Useful</a></li>
+  <li><a href="#from-long-to-wide" id="toc-from-long-to-wide" class="nav-link" data-scroll-target="#from-long-to-wide"><span class="header-section-number">2.5.3</span> From Long to Wide</a></li>
   </ul></li>
-  <li><a href="#put-tables-on-top-of-each-other" id="toc-put-tables-on-top-of-each-other" class="nav-link" data-scroll-target="#put-tables-on-top-of-each-other"><span class="header-section-number">2.5</span> Put Tables on Top of Each Other</a></li>
-  <li><a href="#exercise-2" id="toc-exercise-2" class="nav-link" data-scroll-target="#exercise-2"><span class="header-section-number">2.6</span> Exercise 2</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">2.7</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#put-tables-on-top-of-each-other" id="toc-put-tables-on-top-of-each-other" class="nav-link" data-scroll-target="#put-tables-on-top-of-each-other"><span class="header-section-number">2.6</span> Put Tables on Top of Each Other</a></li>
+  <li><a href="#exercise-2b-read-a-plate" id="toc-exercise-2b-read-a-plate" class="nav-link" data-scroll-target="#exercise-2b-read-a-plate"><span class="header-section-number">2.7</span> Exercise 2B: Read a Plate</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">2.8</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -501,7 +502,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>In research, the data you need is rarely in one table. The measurements are in one file, and the information about the samples is in another. Instruments and Excel sheets often have a shape that suits people but not R. In this session you learn to fix both.</p>
+<p>The heights are in one file. The genotypes are in another, because somebody else made that list. And the plate reader has its own idea of what a table should look like. Sooner or later you have to bring it all together. You could do it with copy and paste, and one day the rows would be in a different order without you noticing. In this session you learn a safer way.</p>
 <section id="get-the-files" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="get-the-files"><span class="header-section-number">2.1</span> Get the Files</h2>
 <p>You made two of the files in the last session. Download one more. Type this in the console.</p>
@@ -518,7 +519,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>leaves <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/leaves_clean.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>plants <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/seedlings.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Plants"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>heights</code> has one row for each plant that was measured. <code>plants</code> has information about each plant, such as its genotype.</p>
+<p><code>heights</code> has one row for each plant in the file you cleaned. <code>plants</code> has information about each plant, such as its genotype.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(heights, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -539,11 +540,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 3 P03      mutant       1</code></pre>
 </div>
 </div>
-<p>Both have the column <code>plant_id</code>. A column that connects two tables is called a <strong>key</strong>.</p>
+<p>What do the two tables have in common? They both have the column <code>plant_id</code>. A column that connects two tables is called a <strong>key</strong>.</p>
 </section>
 <section id="join-two-tables" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="join-two-tables"><span class="header-section-number">2.2</span> Join Two Tables</h2>
-<p>You want to know the genotype of each plant you measured. <code>left_join()</code> keeps all the rows in the first table and adds the columns from the second.</p>
+<p>You want to know the genotype of each plant you measured. With pen and paper you would take the first ID, find it in the other list and write down what it says there. <code>left_join()</code> does the same. It keeps all the rows in the first table and adds the columns from the second.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>seedlings <span class="ot">&lt;-</span> heights <span class="sc">%&gt;%</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(plants, <span class="at">by =</span> <span class="st">"plant_id"</span>)</span>
@@ -564,10 +565,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 9 P09      drought   2024-05-15          8.2 mutant       1</code></pre>
 </div>
 </div>
-<p>For each <code>plant_id</code> in <code>heights</code>, R looked up the same ID in <code>plants</code> and added <code>genotype</code> and <code>tray</code>.</p>
+<p>There are two new columns at the end, <code>genotype</code> and <code>tray</code>. R looked up each plant for you.</p>
 <section id="which-join-do-you-need" class="level3" data-number="2.2.1">
 <h3 data-number="2.2.1" class="anchored" data-anchor-id="which-join-do-you-need"><span class="header-section-number">2.2.1</span> Which Join Do You Need?</h3>
-<p><code>heights</code> has 9 plants and <code>plants</code> has 10, so one plant has no measurement. The joins treat this plant in different ways.</p>
+<p><code>heights</code> has 9 plants and <code>plants</code> has 10, so one plant is not in <code>heights</code> at all. This is not the same as P08. P08 has a row in both tables, but its height is missing. The joins treat the plant without a row in different ways.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 30%">
@@ -604,8 +605,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Use <code>left_join()</code> most of the time. Put the table with the rows you want to keep first.</p>
-<p><code>anti_join()</code> doesn’t add anything. It shows what is missing, which makes it a very useful check.</p>
+<p>You don’t have to learn all four today. <code>left_join()</code> is the one you need most of the time. Put the table with the rows you want to keep first.</p>
+<p>The last one is different. <code>anti_join()</code> doesn’t add anything. It shows you who is missing, and that is often worth knowing.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>plants <span class="sc">%&gt;%</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">anti_join</span>(heights, <span class="at">by =</span> <span class="st">"plant_id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -616,7 +617,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 1 P10      WT           2</code></pre>
 </div>
 </div>
-<p>Plant P10 was in the experiment but was never measured. Find out why before you go on. If plants are missing because they died, your results may look better than they should.</p>
+<p>Plant P10 was in the experiment but never got a row in the height file. What happened to it? Maybe somebody forgot to measure it. Maybe it died. Find out before you go on. If the weak plants die and only the strong ones are measured, your results look better than they should.</p>
 </section>
 <section id="join-more-tables" class="level3" data-number="2.2.2">
 <h3 data-number="2.2.2" class="anchored" data-anchor-id="join-more-tables"><span class="header-section-number">2.2.2</span> Join More Tables</h3>
@@ -648,7 +649,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="check-every-join" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="check-every-join"><span class="header-section-number">2.3</span> Check Every Join</h2>
-<p>A join can go wrong without an error. There are two common problems.</p>
+<p>Please don’t skip this part. A join can go wrong without an error, and then everything you do afterwards is wrong too. There are two common problems. We will make both of them on purpose, so you know what they look like.</p>
 <section id="the-ids-dont-match" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="the-ids-dont-match"><span class="header-section-number">2.3.1</span> The IDs Don’t Match</h3>
 <p>To R, <code>p01</code> and <code>P01</code> are different. The join runs, but the new columns are empty.</p>
@@ -666,7 +667,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 1 &lt;NA&gt;         9</code></pre>
 </div>
 </div>
-<p>All nine genotypes are missing. Use <code>anti_join()</code> to see which IDs have no match, and clean the IDs first.</p>
+<p>Nine plants, and not one genotype. R looked for <code>p01</code>, found only <code>P01</code> and went on without telling you. Use <code>anti_join()</code> to see which IDs have no match, and clean the IDs first.</p>
 </section>
 <section id="an-id-is-there-twice" class="level3" data-number="2.3.2">
 <h3 data-number="2.3.2" class="anchored" data-anchor-id="an-id-is-there-twice"><span class="header-section-number">2.3.2</span> An ID Is There Twice</h3>
@@ -682,7 +683,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 10</code></pre>
 </div>
 </div>
-<p>You started with 9 plants and now you have 10 rows. P01 is counted twice, and R didn’t say anything. This can change your means and your statistics.</p>
+<p>You started with 9 plants. Now you have 10 rows, and no new plant has grown. P01 is counted twice, which can change your means and your statistics.</p>
 <p>Tell R what you expect, and it will check for you. Here many measurements may belong to one plant, but each measurement must match only one row in <code>plants</code>. This is called many-to-one.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>heights <span class="sc">%&gt;%</span></span>
@@ -693,7 +694,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 ℹ Row 1 of `x` matches multiple rows in `y`.</code></pre>
 </div>
 </div>
-<p>Now you get an error, which is much better than a wrong result.</p>
+<p>This is one of the few times when you should be happy to see an error. It takes you a few minutes to fix. A wrong result can end up in your paper.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -713,12 +714,89 @@ Important
 </div>
 </section>
 </section>
-<section id="wide-and-long-data" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="wide-and-long-data"><span class="header-section-number">2.4</span> Wide and Long Data</h2>
+<section id="exercise-2a-a-join-that-goes-wrong" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="exercise-2a-a-join-that-goes-wrong"><span class="header-section-number">2.4</span> Exercise 2A: A Join That Goes Wrong</h2>
+<p>A colleague measured the chlorophyll in some of the leaves and sends you this. <code>tibble()</code> makes a small table by hand.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>chlorophyll <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">plant_id =</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"p03"</span>, <span class="st">"P04"</span>, <span class="st">"P04"</span>),</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">chlorophyll =</span> <span class="fu">c</span>(<span class="dv">31</span>, <span class="dv">29</span>, <span class="dv">35</span>, <span class="dv">22</span>, <span class="dv">24</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="1">
+<li>You want to add these values to <code>heights</code> with <code>left_join()</code>. Look at the IDs and write down how many rows you will get.</li>
+<li>Run the join and count the rows. Were you right?</li>
+<li>Which ID in <code>chlorophyll</code> has no match in <code>heights</code>?</li>
+<li>Correct that ID. Then decide what to do about P04, and join again.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Exercise 2A, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>heights <span class="sc">%&gt;%</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(chlorophyll, <span class="at">by =</span> <span class="st">"plant_id"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nrow</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>chlorophyll <span class="sc">%&gt;%</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">anti_join</span>(heights, <span class="at">by =</span> <span class="st">"plant_id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  plant_id chlorophyll
+  &lt;chr&gt;          &lt;dbl&gt;
+1 p03               35</code></pre>
+</div>
+</div>
+<p>You get 10 rows and not 9, because P04 is there twice. The value for <code>p03</code> was lost without a message, because the p is small.</p>
+<p>What to do about P04 is not a question for R. Ask your colleague. If one value is a typing mistake, remove it. If they are two leaves from the same plant, use the mean, as here.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>chlorophyll_clean <span class="ot">&lt;-</span> chlorophyll <span class="sc">%&gt;%</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">plant_id =</span> <span class="fu">str_to_upper</span>(plant_id)) <span class="sc">%&gt;%</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(plant_id) <span class="sc">%&gt;%</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">chlorophyll =</span> <span class="fu">mean</span>(chlorophyll))</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>heights <span class="sc">%&gt;%</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(chlorophyll_clean, <span class="at">by =</span> <span class="st">"plant_id"</span>, <span class="at">relationship =</span> <span class="st">"one-to-one"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(plant_id, height_cm, chlorophyll)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 9 × 3
+  plant_id height_cm chlorophyll
+  &lt;chr&gt;        &lt;dbl&gt;       &lt;dbl&gt;
+1 P01           12.4          31
+2 P02           11.8          29
+3 P03           13.1          35
+4 P04           17.9          23
+5 P05           18.6          NA
+6 P06           16.8          NA
+7 P07            7.9          NA
+8 P08           NA            NA
+9 P09            8.2          NA</code></pre>
+</div>
+</div>
+<p>Now there are 9 rows, and P03 has its value.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="wide-and-long-data" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="wide-and-long-data"><span class="header-section-number">2.5</span> Wide and Long Data</h2>
 <p>The plants were measured every week. Here is the file.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>growth_wide <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/growth_wide.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>growth_wide</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>growth_wide <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/growth_wide.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>growth_wide</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 9 × 5
   plant_id week_1 week_2 week_3 week_4
@@ -734,7 +812,7 @@ Important
 9 P09         3.7    6      8.2    9.5</code></pre>
 </div>
 </div>
-<p>This is <strong>wide</strong> data. It is easy to type and to read, but look at the column names. The week is a variable, and here it is hidden in the names of four columns. You can’t put <code>week</code> on the x axis, because there is no column called <code>week</code>.</p>
+<p>This is <strong>wide</strong> data. It is easy to type and to read. But suppose you want a plot with the week on the x axis. Which column would you use? There is no column called <code>week</code>. The weeks are hidden in the names of four columns.</p>
 <p>In <strong>long</strong> data each measurement has its own row.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
@@ -751,8 +829,8 @@ Important
 </div>
 </div>
 </div>
-<section id="from-wide-to-long" class="level3" data-number="2.4.1">
-<h3 data-number="2.4.1" class="anchored" data-anchor-id="from-wide-to-long"><span class="header-section-number">2.4.1</span> From Wide to Long</h3>
+<section id="from-wide-to-long" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="from-wide-to-long"><span class="header-section-number">2.5.1</span> From Wide to Long</h3>
 <p><code>pivot_longer()</code> needs to know three things.</p>
 <ul>
 <li><code>cols</code>, which columns to gather. <code>starts_with("week_")</code> takes all the columns with a name that begins with <code>week_</code>.</li>
@@ -760,14 +838,14 @@ Important
 <li><code>values_to</code>, what to call the new column with the values.</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>growth_long <span class="ot">&lt;-</span> growth_wide <span class="sc">%&gt;%</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">"week_"</span>),</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"week"</span>,</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"height_cm"</span></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>growth_long</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>growth_long <span class="ot">&lt;-</span> growth_wide <span class="sc">%&gt;%</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">"week_"</span>),</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"week"</span>,</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"height_cm"</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>growth_long</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 36 × 3
    plant_id week   height_cm
@@ -785,12 +863,12 @@ Important
 # ℹ 26 more rows</code></pre>
 </div>
 </div>
-<p>Nine plants with four weeks each gives 36 rows. The week is still text, as in <code>week_1</code>. Use <code>parse_number()</code> to get the number.</p>
+<p>How many rows did you expect? Nine plants with four weeks each give 36. The week is still text, as in <code>week_1</code>. Use <code>parse_number()</code> to get the number.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>growth_long <span class="ot">&lt;-</span> growth_long <span class="sc">%&gt;%</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">week =</span> <span class="fu">parse_number</span>(week))</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(growth_long, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>growth_long <span class="ot">&lt;-</span> growth_long <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">week =</span> <span class="fu">parse_number</span>(week))</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(growth_long, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 3
   plant_id  week height_cm
@@ -802,45 +880,45 @@ Important
 </div>
 </div>
 </section>
-<section id="why-long-data-is-useful" class="level3" data-number="2.4.2">
-<h3 data-number="2.4.2" class="anchored" data-anchor-id="why-long-data-is-useful"><span class="header-section-number">2.4.2</span> Why Long Data Is Useful</h3>
-<p>Join the treatment and plot the growth of each plant.</p>
+<section id="why-long-data-is-useful" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="why-long-data-is-useful"><span class="header-section-number">2.5.2</span> Why Long Data Is Useful</h3>
+<p>Now you can make the plot that was impossible before. Join the treatment, and draw one line for each plant.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>growth <span class="ot">&lt;-</span> growth_long <span class="sc">%&gt;%</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(heights, plant_id, treatment),</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">"plant_id"</span>,</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">relationship =</span> <span class="st">"many-to-one"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">treatment =</span> <span class="fu">factor</span>(treatment,</span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>                            <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"shade"</span>, <span class="st">"drought"</span>)))</span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(growth, <span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> height_cm,</span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>                   <span class="at">group =</span> plant_id, <span class="at">color =</span> treatment)) <span class="sc">+</span></span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">shape =</span> treatment), <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_brewer</span>(<span class="at">palette =</span> <span class="st">"Dark2"</span>) <span class="sc">+</span></span>
-<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Week"</span>, <span class="at">y =</span> <span class="st">"Height (cm)"</span>,</span>
-<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Treatment"</span>, <span class="at">shape =</span> <span class="st">"Treatment"</span>) <span class="sc">+</span></span>
-<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>growth <span class="ot">&lt;-</span> growth_long <span class="sc">%&gt;%</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(heights, plant_id, treatment),</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">"plant_id"</span>,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">relationship =</span> <span class="st">"many-to-one"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">treatment =</span> <span class="fu">factor</span>(treatment,</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>                            <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"shade"</span>, <span class="st">"drought"</span>)))</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(growth, <span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> height_cm,</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>                   <span class="at">group =</span> plant_id, <span class="at">color =</span> treatment)) <span class="sc">+</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">shape =</span> treatment), <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_brewer</span>(<span class="at">palette =</span> <span class="st">"Dark2"</span>) <span class="sc">+</span></span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Week"</span>, <span class="at">y =</span> <span class="st">"Height (cm)"</span>,</span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Treatment"</span>, <span class="at">shape =</span> <span class="st">"Treatment"</span>) <span class="sc">+</span></span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="reshape-join_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" alt="Line plot of height over four weeks with one line for each plant. Plants in the shade grow tallest, control plants are in the middle and drought plants stay below 10 cm" width="672"></p>
+<p><img src="reshape-join_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" alt="Line plot of height over four weeks with one line for each plant. Plants in the shade grow tallest, control plants are in the middle and drought plants stay below 10 cm" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Plants in the shade grew tallest, and plants without enough water almost stopped growing. One line has a gap, because P08 was not measured in week 3.</p>
+<p>What do you see? Plants in the shade grew tallest, and plants without enough water almost stopped growing. One line has a gap. That is P08, which was not measured in week 3.</p>
 <p>You can also summarise each week and treatment in one step.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>growth_summary <span class="ot">&lt;-</span> growth <span class="sc">%&gt;%</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment, week) <span class="sc">%&gt;%</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(height_cm)),</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_height =</span> <span class="fu">mean</span>(height_cm, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(growth_summary, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>growth_summary <span class="ot">&lt;-</span> growth <span class="sc">%&gt;%</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment, week) <span class="sc">%&gt;%</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(height_cm)),</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_height =</span> <span class="fu">mean</span>(height_cm, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(growth_summary, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 4
   treatment  week     n mean_height
@@ -852,16 +930,16 @@ Important
 </div>
 </div>
 </section>
-<section id="from-long-to-wide" class="level3" data-number="2.4.3">
-<h3 data-number="2.4.3" class="anchored" data-anchor-id="from-long-to-wide"><span class="header-section-number">2.4.3</span> From Long to Wide</h3>
+<section id="from-long-to-wide" class="level3" data-number="2.5.3">
+<h3 data-number="2.5.3" class="anchored" data-anchor-id="from-long-to-wide"><span class="header-section-number">2.5.3</span> From Long to Wide</h3>
 <p><code>pivot_wider()</code> goes the other way. It is good for tables in a report, and for comparing two time points.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>growth_summary <span class="sc">%&gt;%</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(treatment, week, mean_height) <span class="sc">%&gt;%</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">mean_height =</span> <span class="fu">round</span>(mean_height, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> week,</span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>              <span class="at">names_prefix =</span> <span class="st">"week_"</span>,</span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">values_from =</span> mean_height)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>growth_summary <span class="sc">%&gt;%</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(treatment, week, mean_height) <span class="sc">%&gt;%</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">mean_height =</span> <span class="fu">round</span>(mean_height, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> week,</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>              <span class="at">names_prefix =</span> <span class="st">"week_"</span>,</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">values_from =</span> mean_height)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 5
   treatment week_1 week_2 week_3 week_4
@@ -886,14 +964,14 @@ Tip
 </div>
 </section>
 </section>
-<section id="put-tables-on-top-of-each-other" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="put-tables-on-top-of-each-other"><span class="header-section-number">2.5</span> Put Tables on Top of Each Other</h2>
+<section id="put-tables-on-top-of-each-other" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="put-tables-on-top-of-each-other"><span class="header-section-number">2.6</span> Put Tables on Top of Each Other</h2>
 <p>Sometimes the same kind of data is in several files, such as one file for each plate or each day. <code>bind_rows()</code> puts them on top of each other. With <code>.id</code> you get a column that shows where each row came from.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>day_1 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">sample =</span> <span class="fu">c</span>(<span class="st">"S1"</span>, <span class="st">"S2"</span>), <span class="at">ph =</span> <span class="fu">c</span>(<span class="fl">6.8</span>, <span class="fl">7.1</span>))</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>day_2 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">sample =</span> <span class="fu">c</span>(<span class="st">"S1"</span>, <span class="st">"S2"</span>), <span class="at">ph =</span> <span class="fu">c</span>(<span class="fl">6.9</span>, <span class="fl">7.3</span>))</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(<span class="at">day_1 =</span> day_1, <span class="at">day_2 =</span> day_2, <span class="at">.id =</span> <span class="st">"day"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>day_1 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">sample =</span> <span class="fu">c</span>(<span class="st">"S1"</span>, <span class="st">"S2"</span>), <span class="at">ph =</span> <span class="fu">c</span>(<span class="fl">6.8</span>, <span class="fl">7.1</span>))</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>day_2 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">sample =</span> <span class="fu">c</span>(<span class="st">"S1"</span>, <span class="st">"S2"</span>), <span class="at">ph =</span> <span class="fu">c</span>(<span class="fl">6.9</span>, <span class="fl">7.3</span>))</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(<span class="at">day_1 =</span> day_1, <span class="at">day_2 =</span> day_2, <span class="at">.id =</span> <span class="st">"day"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 3
   day   sample    ph
@@ -925,14 +1003,14 @@ Tip
 </div>
 </div>
 </section>
-<section id="exercise-2" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="exercise-2"><span class="header-section-number">2.6</span> Exercise 2</h2>
+<section id="exercise-2b-read-a-plate" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="exercise-2b-read-a-plate"><span class="header-section-number">2.7</span> Exercise 2B: Read a Plate</h2>
 <p>A plate reader gives the absorbance for each well in the shape of the plate. Another file has the same shape and says what was in each well. This is a small plate with rows A to D and columns 1 to 6.</p>
 <p>Download the files. Type this in the console.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://sufyansuleman.github.io/R_analysis/data/"</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(url, <span class="st">"plate_values.csv"</span>), <span class="st">"data/plate_values.csv"</span>)</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(url, <span class="st">"plate_layout.csv"</span>), <span class="st">"data/plate_layout.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://sufyansuleman.github.io/R_analysis/data/"</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(url, <span class="st">"plate_values.csv"</span>), <span class="st">"data/plate_values.csv"</span>)</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="fu">paste0</span>(url, <span class="st">"plate_layout.csv"</span>), <span class="st">"data/plate_layout.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol type="1">
 <li>Read both files and look at them. What is one row?</li>
@@ -943,7 +1021,7 @@ Tip
 <li>Calculate the number of wells, the mean and the standard deviation for each treatment, without the blanks.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -952,30 +1030,30 @@ Tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Use <code>cols = -row</code> to gather all the columns except <code>row</code>. To join by two columns, write <code>by = c("row", "column")</code>.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 2B, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>plate_values <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/plate_values.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>plate_layout <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/plate_layout.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>plate_values</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>plate_values <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/plate_values.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>plate_layout <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/plate_layout.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>plate_values</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 7
   row     `1`   `2`   `3`   `4`   `5`   `6`
@@ -985,7 +1063,7 @@ Tip
 3 C      1.29  1.35  1.04  0.95  0.47  0.52
 4 D      0.05  0.04  0.06  0.05  0.04  0.06</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>plate_layout</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>plate_layout</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 7
   row   `1`     `2`     `3`   `4`   `5`   `6`  
@@ -998,24 +1076,24 @@ Tip
 </div>
 <p>One row is one row of the plate, with six wells in it.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>values_long <span class="ot">&lt;-</span> plate_values <span class="sc">%&gt;%</span></span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>row, <span class="at">names_to =</span> <span class="st">"column"</span>, <span class="at">values_to =</span> <span class="st">"absorbance"</span>)</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>layout_long <span class="ot">&lt;-</span> plate_layout <span class="sc">%&gt;%</span></span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>row, <span class="at">names_to =</span> <span class="st">"column"</span>, <span class="at">values_to =</span> <span class="st">"treatment"</span>)</span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
-<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>plate <span class="ot">&lt;-</span> values_long <span class="sc">%&gt;%</span></span>
-<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(layout_long, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"row"</span>, <span class="st">"column"</span>),</span>
-<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">relationship =</span> <span class="st">"one-to-one"</span>)</span>
-<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(plate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>values_long <span class="ot">&lt;-</span> plate_values <span class="sc">%&gt;%</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>row, <span class="at">names_to =</span> <span class="st">"column"</span>, <span class="at">values_to =</span> <span class="st">"absorbance"</span>)</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>layout_long <span class="ot">&lt;-</span> plate_layout <span class="sc">%&gt;%</span></span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>row, <span class="at">names_to =</span> <span class="st">"column"</span>, <span class="at">values_to =</span> <span class="st">"treatment"</span>)</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>plate <span class="ot">&lt;-</span> values_long <span class="sc">%&gt;%</span></span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(layout_long, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"row"</span>, <span class="st">"column"</span>),</span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">relationship =</span> <span class="st">"one-to-one"</span>)</span>
+<span id="cb44-13"><a href="#cb44-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-14"><a href="#cb44-14" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(plate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 24</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(plate, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(plate, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 4
   row   column absorbance treatment
@@ -1027,28 +1105,28 @@ Tip
 </div>
 <p>Four rows with six columns gives 24 wells.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>blank_mean <span class="ot">&lt;-</span> plate <span class="sc">%&gt;%</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(treatment <span class="sc">==</span> <span class="st">"blank"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(absorbance) <span class="sc">%&gt;%</span></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>()</span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>blank_mean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>blank_mean <span class="ot">&lt;-</span> plate <span class="sc">%&gt;%</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(treatment <span class="sc">==</span> <span class="st">"blank"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(absorbance) <span class="sc">%&gt;%</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>()</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>blank_mean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.05</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>plate <span class="ot">&lt;-</span> plate <span class="sc">%&gt;%</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">corrected =</span> absorbance <span class="sc">-</span> blank_mean)</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 6</span></span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>plate <span class="sc">%&gt;%</span></span>
-<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(treatment <span class="sc">!=</span> <span class="st">"blank"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">treatment =</span> <span class="fu">factor</span>(treatment, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"low"</span>, <span class="st">"high"</span>))) <span class="sc">%&gt;%</span></span>
-<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment) <span class="sc">%&gt;%</span></span>
-<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
-<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(corrected),</span>
-<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(corrected)</span>
-<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>plate <span class="ot">&lt;-</span> plate <span class="sc">%&gt;%</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">corrected =</span> absorbance <span class="sc">-</span> blank_mean)</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 6</span></span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>plate <span class="sc">%&gt;%</span></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(treatment <span class="sc">!=</span> <span class="st">"blank"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">treatment =</span> <span class="fu">factor</span>(treatment, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"low"</span>, <span class="st">"high"</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment) <span class="sc">%&gt;%</span></span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(corrected),</span>
+<span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(corrected)</span>
+<span id="cb50-13"><a href="#cb50-13" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 4
   treatment     n  mean     sd
@@ -1064,8 +1142,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="2.7">
-<h2 data-number="2.7" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">2.7</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">2.8</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li>A key is a column that connects two tables, such as a sample ID.</li>
@@ -1080,6 +1158,27 @@ Tip
 <p>Which function shows the samples that have no measurement? <select class="webex-select"><option value="blank"></option><option value="">full_join()</option><option value="">inner_join()</option><option value="answer">anti_join()</option><option value="">pivot_wider()</option></select></p>
 <p>A wide table has 10 patients and 3 visits, with one column for each visit. How many rows does the long table have? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;30&quot;]"></p>
 <p>True or false? If a join gives no error, the result is correct. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><code>left_join()</code> adds columns from another table. <code>bind_rows()</code> adds rows, and <code>pivot_longer()</code> changes the shape of one table.</li>
+<li><code>anti_join()</code> keeps only the rows without a match. Put the list of all samples first and the measurements second.</li>
+<li>Each patient gets one row for each visit, and 10 times 3 is 30.</li>
+<li>A join with wrong or repeated IDs runs without an error. Count the rows and look for new missing values.</li>
+</ol>
+</div>
+</div>
+</div>
 <p><strong>What’s next.</strong> Continue to <a href="../sessions/dates-text-missing.html">Dates, Text and Missing Values</a>, where you clean a file from a clinic.</p>
 
 

@@ -373,16 +373,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#what-happens-if-you-get-it-wrong" id="toc-what-happens-if-you-get-it-wrong" class="nav-link" data-scroll-target="#what-happens-if-you-get-it-wrong"><span class="header-section-number">5.3.1</span> What Happens If You Get It Wrong</a></li>
   </ul></li>
-  <li><a href="#your-sample-is-not-the-whole-truth" id="toc-your-sample-is-not-the-whole-truth" class="nav-link" data-scroll-target="#your-sample-is-not-the-whole-truth"><span class="header-section-number">5.4</span> Your Sample Is Not the Whole Truth</a>
+  <li><a href="#exercise-5a-what-is-your-n" id="toc-exercise-5a-what-is-your-n" class="nav-link" data-scroll-target="#exercise-5a-what-is-your-n"><span class="header-section-number">5.4</span> Exercise 5A: What Is Your <code>n</code>?</a></li>
+  <li><a href="#your-sample-is-not-the-whole-truth" id="toc-your-sample-is-not-the-whole-truth" class="nav-link" data-scroll-target="#your-sample-is-not-the-whole-truth"><span class="header-section-number">5.5</span> Your Sample Is Not the Whole Truth</a>
   <ul class="collapse">
-  <li><a href="#what-a-confidence-interval-means" id="toc-what-a-confidence-interval-means" class="nav-link" data-scroll-target="#what-a-confidence-interval-means"><span class="header-section-number">5.4.1</span> What a Confidence Interval Means</a></li>
+  <li><a href="#what-a-confidence-interval-means" id="toc-what-a-confidence-interval-means" class="nav-link" data-scroll-target="#what-a-confidence-interval-means"><span class="header-section-number">5.5.1</span> What a Confidence Interval Means</a></li>
   </ul></li>
-  <li><a href="#estimate-a-difference" id="toc-estimate-a-difference" class="nav-link" data-scroll-target="#estimate-a-difference"><span class="header-section-number">5.5</span> Estimate a Difference</a></li>
-  <li><a href="#what-a-p-value-tells-you" id="toc-what-a-p-value-tells-you" class="nav-link" data-scroll-target="#what-a-p-value-tells-you"><span class="header-section-number">5.6</span> What a P-value Tells You</a></li>
-  <li><a href="#how-many-samples-do-you-need" id="toc-how-many-samples-do-you-need" class="nav-link" data-scroll-target="#how-many-samples-do-you-need"><span class="header-section-number">5.7</span> How Many Samples Do You Need?</a></li>
-  <li><a href="#exercise-5" id="toc-exercise-5" class="nav-link" data-scroll-target="#exercise-5"><span class="header-section-number">5.8</span> Exercise 5</a></li>
-  <li><a href="#checklist-before-you-start-an-experiment" id="toc-checklist-before-you-start-an-experiment" class="nav-link" data-scroll-target="#checklist-before-you-start-an-experiment"><span class="header-section-number">5.9</span> Checklist before You Start an Experiment</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">5.10</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#estimate-a-difference" id="toc-estimate-a-difference" class="nav-link" data-scroll-target="#estimate-a-difference"><span class="header-section-number">5.6</span> Estimate a Difference</a></li>
+  <li><a href="#what-a-p-value-tells-you" id="toc-what-a-p-value-tells-you" class="nav-link" data-scroll-target="#what-a-p-value-tells-you"><span class="header-section-number">5.7</span> What a P-value Tells You</a></li>
+  <li><a href="#how-many-samples-do-you-need" id="toc-how-many-samples-do-you-need" class="nav-link" data-scroll-target="#how-many-samples-do-you-need"><span class="header-section-number">5.8</span> How Many Samples Do You Need?</a></li>
+  <li><a href="#exercise-5b-plan-a-study-and-read-a-result" id="toc-exercise-5b-plan-a-study-and-read-a-result" class="nav-link" data-scroll-target="#exercise-5b-plan-a-study-and-read-a-result"><span class="header-section-number">5.9</span> Exercise 5B: Plan a Study and Read a Result</a></li>
+  <li><a href="#checklist-before-you-start-an-experiment" id="toc-checklist-before-you-start-an-experiment" class="nav-link" data-scroll-target="#checklist-before-you-start-an-experiment"><span class="header-section-number">5.10</span> Checklist before You Start an Experiment</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">5.11</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -429,7 +430,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p><strong>Data.</strong> You need <a href="../data/mouse_cells.csv">mouse_cells.csv</a>. The code below downloads it.</p>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/paper-plots.html">Plots for Papers</a>.</p>
-<p><strong>Self-paced tip.</strong> There is little code here and a lot to think about. Read it before you plan your next experiment, not after.</p>
+<p><strong>Self-paced tip.</strong> There is little code here and a lot to think about. When the text asks you something, stop and answer before you read on. It works best if you do this before your next experiment, not after.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -492,10 +493,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Statistics can’t repair a badly planned experiment. If the control is missing or the groups are different from the start, no test will help. So we begin with the plan, and do the tests in the next session.</p>
+<p>Before we do any statistics, think about this. You give a drug to five mice, and five other mice get nothing. A month later you weigh them, and the treated mice are lighter. Did the drug do it?</p>
+<p>Perhaps. But what if the cage with the treated mice stood next to a cold door? Or what if you gave the drug to the calm mice, because they were easier to catch? No test in R can tell you. The numbers would look exactly the same.</p>
+<p>That is why we start with the plan, and leave the tests for the next session.</p>
 <section id="start-with-the-question" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="start-with-the-question"><span class="header-section-number">5.1</span> Start with the Question</h2>
-<p>Write your question in one sentence before you collect any data. A good question has four parts.</p>
+<p>Try to say your question in one sentence. It is harder than it sounds, and it is better to find that out now than after three months in the lab. A good question has four parts.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -522,17 +525,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>The last part is the one people forget. It decides how many samples you need, and it tells you if your result is important.</p>
-<p>Choose <strong>one</strong> main measurement. If you measure twenty things and report the one that looks best, you will often find an effect that isn’t there.</p>
+<p>The first three are usually easy to fill in. Then comes the fourth. How large must the difference be before anyone should care? You need that number twice. Now it decides how many samples you collect, and at the end it tells you if your result matters.</p>
+<p>Then choose <strong>one</strong> main measurement. You can still measure nineteen other things, but decide beforehand which one counts. If you wait and report the one that looks best, you will often find an effect that isn’t there.</p>
 </section>
 <section id="three-rules-for-a-fair-comparison" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="three-rules-for-a-fair-comparison"><span class="header-section-number">5.2</span> Three Rules for a Fair Comparison</h2>
-<p><strong>1. Have a control.</strong> The control group gets everything except the thing you test. If the drug is dissolved in a solvent, the control gets the solvent.</p>
-<p><strong>2. Randomise.</strong> Let chance decide which group each sample goes to. If you choose yourself, the groups may be different before you start. The first mice you catch may be the slowest ones.</p>
-<p><strong>3. Blind.</strong> The person who measures should not know which group a sample is from. This matters most when you have to judge something by eye.</p>
+<p>Keep the cold door in mind. Each of these rules is there to remove an explanation of that kind.</p>
+<p><strong>Have a control.</strong> The control group gets everything except the thing you test. If the drug is dissolved in a solvent, the controls get the solvent too. Otherwise, how would you know that it wasn’t the solvent?</p>
+<p><strong>Randomise.</strong> Let chance decide which group each sample goes to. Picking mice “at random” by hand is not random, because the first ones you catch may be the slowest ones.</p>
+<p><strong>Blind.</strong> The person who measures should not know which group a sample is from. This is not about honesty. If you hope for a result and have to judge something by eye, you will see a little more of it than there is.</p>
 <section id="randomise-in-r" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="randomise-in-r"><span class="header-section-number">5.2.1</span> Randomise in R</h3>
-<p><code>sample()</code> puts values in random order. Here are 12 mice, 6 of each sex. We randomise within each sex, so both groups get the same number of males and females.</p>
+<p>Here are 12 mice, 6 of each sex. We could put them all in one hat and draw, but then one group could end up with five males. So we use two hats, one for the females and one for the males. In R, <code>group_by(sex)</code> makes the two hats, and <code>sample()</code> puts the values in random order.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -558,22 +562,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 4 male   drug        3</code></pre>
 </div>
 </div>
-<p><code>ungroup()</code> removes the groups again, so that the next steps use the whole table. <code>set.seed()</code> makes R give the same random result each time you run the code. Any number works. Choose it once, and don’t try several until you like the result.</p>
-<p>Dividing the samples by something that affects the result, such as sex, cage or day, and then randomising inside each part, is called <strong>blocking</strong>. Do the same in the lab. Never run all the controls on Monday and all the treated samples on Tuesday, because then you can’t tell the treatment from the day.</p>
+<p>Three in every group, as we wanted.</p>
+<p><code>set.seed()</code> makes R give the same random result each time you run the code. Any number works. Choose one and leave it. If you try several until you like the groups, you are back to picking by hand. <code>ungroup()</code> removes the groups again, so that the next steps use the whole table.</p>
+<p>The method with the hats is called <strong>blocking</strong>. You divide the samples by something that affects the result, such as sex, cage or day, and randomise inside each part. Do the same in the lab. If you run all the controls on Monday and all the treated samples on Tuesday, you can never tell the treatment from the day.</p>
 </section>
 </section>
 <section id="what-is-a-replicate" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="what-is-a-replicate"><span class="header-section-number">5.3</span> What Is a Replicate?</h2>
-<p>This is where many studies in biology go wrong.</p>
+<p>If you take only one thing with you from this session, take this one.</p>
 <ul>
 <li>A <strong>biological replicate</strong> is a separate, independent sample, such as another mouse, patient or plant.</li>
 <li>A <strong>technical replicate</strong> is the same sample measured again, such as three wells with the same blood sample.</li>
 </ul>
-<p>Technical replicates tell you how precise your method is. They don’t tell you if the result is true for other mice.</p>
-<p>To find your <code>n</code>, ask one question. <strong>What did I assign to the treatment, independently of the others?</strong> This is called the experimental unit. If you give the drug to a mouse, the unit is the mouse, no matter how many cells you measure in it.</p>
+<p>Technical replicates tell you how precise your method is. They can’t tell you if the result is true for the next mouse.</p>
+<p>So what is your <code>n</code>? Ask yourself what you assigned to the treatment, independently of the others. That is called the <strong>experimental unit</strong>. If you give the drug to a mouse, the unit is the mouse. You can measure ten cells in it or ten thousand, and it is still one mouse.</p>
 <section id="what-happens-if-you-get-it-wrong" class="level3" data-number="5.3.1">
 <h3 data-number="5.3.1" class="anchored" data-anchor-id="what-happens-if-you-get-it-wrong"><span class="header-section-number">5.3.1</span> What Happens If You Get It Wrong</h3>
-<p>Three control mice and three mice with a drug were studied. In each mouse the area of 20 cells was measured. This gives 120 cells, but only 6 mice.</p>
+<p>Let’s make the mistake on purpose and see what it costs.</p>
+<p>Three control mice and three mice with a drug were studied. In each mouse the area of 20 cells was measured, so there are 120 cells. Before you go on, write down what <code>n</code> is in each group.</p>
 <p>To follow along, download the file. Type this in the console.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://sufyansuleman.github.io/R_analysis/data/mouse_cells.csv"</span></span>
@@ -611,16 +617,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Cells from the same mouse are more like each other than cells from different mice. They are not independent.</p>
-<p><strong>The wrong way</strong> is to use all 120 cells as if they were 120 samples. <code>t.test()</code> compares two means. You will learn more about it in a moment.</p>
+<p>Look at the plot for a moment. The cells of each mouse gather around their own line. If you measured one more cell from M4, would you expect a large one or a small one? You can guess, because cells from the same mouse are like each other. They are <strong>not independent</strong>.</p>
+<p>Now we do it the wrong way and use all 120 cells as if they were 120 samples. <code>t.test()</code> compares two means. You will learn more about it in a moment, so look only at the p-value.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(area_um2 <span class="sc">~</span> treatment, <span class="at">data =</span> cells)<span class="sc">$</span>p.value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.002548253</code></pre>
 </div>
 </div>
-<p>The p-value is very small, so it looks as if the drug has an effect.</p>
-<p><strong>The right way</strong> is to calculate one mean for each mouse and compare the mice.</p>
+<p>About 0.003. Tempting, isn’t it? You could start writing the paper. But go back to the plot. M4 is high and M6 is low, and both got the drug. How many animals are really telling you something here?</p>
+<p>Six, with three in each group. So let each mouse speak once. Take the mean of its cells, and compare the mice.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>mouse_means <span class="ot">&lt;-</span> cells <span class="sc">%&gt;%</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment, mouse) <span class="sc">%&gt;%</span></span>
@@ -643,8 +649,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 0.3715816</code></pre>
 </div>
 </div>
-<p>Now there is no clear sign of an effect. Which one is right? We made this data on the computer, and <strong>the drug has no effect in it</strong>. The first analysis is wrong.</p>
-<p>This was not just bad luck. We repeated the experiment 1500 times on the computer, always with no effect of the drug.</p>
+<p>Now p is 0.37, and there is no clear sign of an effect. It is the same data, and the two answers don’t agree. Which one do you believe?</p>
+<p>With real mice you could only argue about it. Here we can look up the answer, because we made this data on the computer. <strong>The drug has no effect in it.</strong> The first analysis is wrong.</p>
+<p>Maybe we were just unlucky with these six mice? We repeated the experiment 1500 times on the computer, always with no effect of the drug.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -663,7 +670,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>The usual limit is 5%. The wrong analysis is wrong about half of the time. This mistake is called <strong>pseudoreplication</strong>.</p>
+<p>With the usual limit of 5%, you accept to be fooled 5 times in 100. When you count the cells, you are fooled about half of the time. You could toss a coin and save the mice. This mistake is called <strong>pseudoreplication</strong>. Now that you know it, look for it in the papers you read.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -679,9 +686,41 @@ Tip
 </div>
 </section>
 </section>
-<section id="your-sample-is-not-the-whole-truth" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="your-sample-is-not-the-whole-truth"><span class="header-section-number">5.4</span> Your Sample Is Not the Whole Truth</h2>
-<p>You measure some mice to learn about all mice of that kind. If you repeat the experiment with other mice, you get a slightly different result. Let R show you. Suppose the true mean height in a population is 170 cm, with an SD of 7. Five researchers each measure 10 people.</p>
+<section id="exercise-5a-what-is-your-n" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="exercise-5a-what-is-your-n"><span class="header-section-number">5.4</span> Exercise 5A: What Is Your <code>n</code>?</h2>
+<p>Decide what <code>n</code> is in each study before you open the solution. Take your time with the third one.</p>
+<ol type="1">
+<li>Blood from 4 patients is measured in three wells for each patient.</li>
+<li>Cells from one flask are put into 12 wells. Six wells get a drug.</li>
+<li>There are 10 fish in each of 6 tanks. The drug is put in the water of 3 tanks.</li>
+<li>Blood pressure is measured in 20 patients before and after a treatment.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Exercise 5A, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><code>n</code> is 4 patients. The three wells are technical replicates.</li>
+<li>It is one experiment, so <code>n</code> is 1. All the cells come from the same flask. Do the whole experiment again on other days with new cells to get more replicates.</li>
+<li><code>n</code> is 3 tanks in each group. You didn’t give the drug to a fish. You gave it to a tank, and all ten fish in it share the same water.</li>
+<li><code>n</code> is 20 patients. The two measurements belong together as a pair. You will learn how to analyse pairs in the next session.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="your-sample-is-not-the-whole-truth" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="your-sample-is-not-the-whole-truth"><span class="header-section-number">5.5</span> Your Sample Is Not the Whole Truth</h2>
+<p>You measure a few mice because you want to know something about all mice of that kind. Would you get the same answer with other mice? Not quite, and R can show you how much it moves.</p>
+<p>Suppose the true mean height in a population is 170 cm, with an SD of 7. Five researchers each measure 10 people, and all of them do it correctly. What will they report?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">10</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -691,11 +730,12 @@ Tip
 <pre><code>[1] 166.6 172.6 163.6 165.8 169.5</code></pre>
 </div>
 </div>
-<p><code>rnorm()</code> draws random numbers from a normal distribution, and <code>replicate()</code> does the same thing several times. Nobody made a mistake, but the five means are different and none of them is exactly 170.</p>
-<p>This is why a mean alone is not enough. You must also say how uncertain it is.</p>
-<section id="what-a-confidence-interval-means" class="level3" data-number="5.4.1">
-<h3 data-number="5.4.1" class="anchored" data-anchor-id="what-a-confidence-interval-means"><span class="header-section-number">5.4.1</span> What a Confidence Interval Means</h3>
-<p>Here 100 researchers do the same study and each calculates a 95% confidence interval.</p>
+<p>Not one of them gets 170, and the third one is more than 6 cm too low. Yet nobody made a mistake. If you only read the third paper, you would have no way to know.</p>
+<p>(<code>rnorm()</code> draws random numbers from a normal distribution, and <code>replicate()</code> does the same thing several times.)</p>
+<p>So a mean alone is not enough. You must also say how uncertain it is.</p>
+<section id="what-a-confidence-interval-means" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="what-a-confidence-interval-means"><span class="header-section-number">5.5.1</span> What a Confidence Interval Means</h3>
+<p>Now 100 researchers do the same study, and each calculates a 95% confidence interval. Each line below is the interval from one study. The horizontal line is the truth, 170 cm.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -705,13 +745,14 @@ Tip
 </div>
 </div>
 </div>
-<p>In this example 97 of the 100 intervals contain the true mean. In the long run it is 95 of 100. In real life you have only one study, and you don’t know if yours is one of those that miss.</p>
-<p>A narrow interval means that your estimate is precise. A wide one means that you need more data.</p>
+<p>Count the orange ones. They miss the truth. In this example 97 of the 100 intervals contain the true mean, and in the long run it is 95 of 100. That is what the 95% promises, and nothing more.</p>
+<p>In real life you do one study, so you get one of these lines, and it has no color. You don’t know if yours is one of those that miss.</p>
+<p>What you can see is how long the line is. A narrow interval means that your estimate is precise. A wide one means that you need more data.</p>
 </section>
 </section>
-<section id="estimate-a-difference" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="estimate-a-difference"><span class="header-section-number">5.5</span> Estimate a Difference</h2>
-<p>Now compare two groups from <code>PlantGrowth</code>. The question is how much treatment 2 changes the weight of the plants.</p>
+<section id="estimate-a-difference" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="estimate-a-difference"><span class="header-section-number">5.6</span> Estimate a Difference</h2>
+<p>Let’s use this on real plants. How much does treatment 2 change the weight in <code>PlantGrowth</code>?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>two_groups <span class="ot">&lt;-</span> PlantGrowth <span class="sc">%&gt;%</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"ctrl"</span>, <span class="st">"trt2"</span>))</span>
@@ -732,35 +773,56 @@ mean in group ctrl mean in group trt2
              5.032              5.526 </code></pre>
 </div>
 </div>
-<p>Read <code>weight ~ group</code> as “weight by group”. Look at the result in this order.</p>
+<p>Read <code>weight ~ group</code> as “weight by group”. R prints a lot here, and it is easy to go straight to the p-value. Read it in this order instead.</p>
 <ol type="1">
 <li><strong>The means.</strong> The control plants had a mean of 5.03 and the treated plants 5.53. The difference is 0.49.</li>
-<li><strong>The confidence interval.</strong> It goes from -0.98 to -0.01. It has minus signs because R takes the first group minus the second, which is control minus treatment. So treated plants weighed between 0.01 and 0.98 more.</li>
+<li><strong>The confidence interval.</strong> It goes from -0.98 to -0.01. Don’t let the minus signs confuse you. R takes the first group minus the second, which is control minus treatment. So treated plants weighed between 0.01 and 0.98 more.</li>
 <li><strong>The p-value.</strong> It is 0.048.</li>
 </ol>
-<p>In a paper you could write this.</p>
+<p>In a paper you could write this. Welch’s t-test is the t-test that R uses unless you ask for another one.</p>
 <blockquote class="blockquote">
 <p>Plants with treatment 2 weighed 0.49 more than the controls (95% CI 0.01 to 0.98, p = 0.048, Welch’s t-test, n = 10 plants in each group).</p>
 </blockquote>
-<p>The interval tells you more than the p-value. The true difference may be almost nothing, or it may be nearly 1, which is about 20% of the weight of a control plant. To find out, you need more plants.</p>
+<p>If you could keep only one of these numbers next to the difference, which one would it be? Keep the interval. It says that the true difference may be almost nothing, or nearly 1, which is about 20% of the weight of a control plant. Those are two very different stories, and this experiment can’t tell you which one is true. To find out, you need more plants.</p>
 </section>
-<section id="what-a-p-value-tells-you" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="what-a-p-value-tells-you"><span class="header-section-number">5.6</span> What a P-value Tells You</h2>
+<section id="what-a-p-value-tells-you" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="what-a-p-value-tells-you"><span class="header-section-number">5.7</span> What a P-value Tells You</h2>
 <p>The p-value answers one question. <strong>If there was no real difference, how often would we see a difference at least this large by chance?</strong></p>
-<p>A small p-value means that the data would be unusual if there was no effect.</p>
-<p>It does <strong>not</strong> tell you these things.</p>
-<ul>
-<li><strong>The chance that your idea is right.</strong> p = 0.03 does not mean 97% sure.</li>
-<li><strong>How large the effect is.</strong> With enough samples, a tiny and unimportant difference gets a small p-value.</li>
-<li><strong>That there is no effect when p is above 0.05.</strong> Your study may be too small to see it.</li>
-</ul>
-<p>There is also nothing special about 0.05. A p-value of 0.049 and one of 0.051 tell you almost the same. Always give the size of the effect, the confidence interval and the number of samples too.</p>
+<p>You have already been in a world with no real difference. In the 1500 experiments above the drug did nothing, and small p-values still turned up. A small p-value only means that your data would be unusual if there was no effect.</p>
+<p>You will hear people say more than that. What would you answer?</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Someone says</th>
+<th>You can answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“p = 0.03, so we are 97% sure.”</td>
+<td>No.&nbsp;The p-value is not the chance that your idea is right.</td>
+</tr>
+<tr class="even">
+<td>“The p-value is tiny, so the effect is large.”</td>
+<td>No.&nbsp;With enough samples, a tiny and unimportant difference gets a small p-value.</td>
+</tr>
+<tr class="odd">
+<td>“p is above 0.05, so there is no effect.”</td>
+<td>No.&nbsp;The study may be too small to see it.</td>
+</tr>
+</tbody>
+</table>
+<p>There is also nothing special about 0.05. A p-value of 0.049 and one of 0.051 tell you almost the same. So always give the size of the effect, the confidence interval and the number of samples too.</p>
 </section>
-<section id="how-many-samples-do-you-need" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="how-many-samples-do-you-need"><span class="header-section-number">5.7</span> How Many Samples Do You Need?</h2>
-<p>Too few samples and you will probably miss a real effect. Too many and you waste money, time and animals. You can calculate the number before you start. You need four things.</p>
+<section id="how-many-samples-do-you-need" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="how-many-samples-do-you-need"><span class="header-section-number">5.8</span> How Many Samples Do You Need?</h2>
+<p>With too few samples you will probably miss a real effect. With too many you waste money, time and animals. R can calculate the number for you, but you must bring four things.</p>
 <ul>
-<li><strong>The smallest difference that matters.</strong> You decide this from your knowledge of the field.</li>
+<li><strong>The smallest difference that matters.</strong> This is the fourth part of your question. R can’t choose it for you. You decide it from your knowledge of the field.</li>
 <li><strong>The SD.</strong> Take it from earlier studies or a small pilot study.</li>
 <li><strong>The significance level.</strong> It is usually 0.05.</li>
 <li><strong>The power.</strong> This is the chance of finding the effect if it is real. 80% or 90% is common.</li>
@@ -782,15 +844,15 @@ mean in group ctrl mean in group trt2
 NOTE: n is number in *each* group</code></pre>
 </div>
 </div>
-<p>You need 23.6, so round up to 24 plants <strong>in each group</strong>.</p>
-<p>What if you only use 5 plants in each group?</p>
+<p>The answer is 23.6. You can’t grow 0.6 of a plant, so round up to 24 plants <strong>in each group</strong>.</p>
+<p>That is a lot of pots. What do you lose if you use only 5 plants in each group?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">power.t.test</span>(<span class="at">n =</span> <span class="dv">5</span>, <span class="at">delta =</span> <span class="fl">0.5</span>, <span class="at">sd =</span> <span class="fl">0.6</span>)<span class="sc">$</span>power</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.2129346</code></pre>
 </div>
 </div>
-<p>You would find the effect in only about 1 of 5 studies. Small studies have one more problem. When they do find something, the effect often looks larger than it really is.</p>
+<p>You would find the effect in only about 1 of 5 studies. In the other four the treatment works, and you go home and think that it doesn’t. Small studies have one more problem. When they do find something, the effect often looks larger than it really is.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -824,43 +886,33 @@ Important
 </div>
 </div>
 </section>
-<section id="exercise-5" class="level2" data-number="5.8">
-<h2 data-number="5.8" class="anchored" data-anchor-id="exercise-5"><span class="header-section-number">5.8</span> Exercise 5</h2>
-<p><strong>Part A.</strong> What is <code>n</code> in each study?</p>
+<section id="exercise-5b-plan-a-study-and-read-a-result" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="exercise-5b-plan-a-study-and-read-a-result"><span class="header-section-number">5.9</span> Exercise 5B: Plan a Study and Read a Result</h2>
+<p>You plan a study of a drug for high blood pressure. A difference of 10 mmHg matters, and the SD between patients is 15 mmHg.</p>
 <ol type="1">
-<li>Blood from 4 patients is measured in three wells for each patient.</li>
-<li>Cells from one flask are put into 12 wells. Six wells get a drug.</li>
-<li>There are 10 fish in each of 6 tanks. The drug is put in the water of 3 tanks.</li>
-<li>Blood pressure is measured in 20 patients before and after a treatment.</li>
-</ol>
-<p><strong>Part B.</strong> You plan a study of a drug for high blood pressure. A difference of 10 mmHg matters, and the SD between patients is 15 mmHg.</p>
-<ol start="5" type="1">
 <li>How many patients do you need in each group for a power of 90%?</li>
 <li>You expect that 20% of the patients will leave the study. How many should you invite to each group?</li>
 <li>Randomise 20 patients, 10 women and 10 men, to <code>drug</code> or <code>placebo</code>, with the same number of each sex in both groups.</li>
 </ol>
+<p>Now go back to <code>PlantGrowth</code>.</p>
+<ol start="4" type="1">
+<li>Compare treatment 1 (<code>trt1</code>) with the control (<code>ctrl</code>). How large is the difference, and what is its 95% confidence interval?</li>
+<li>Write the result in one or two sentences. Be careful with the words.</li>
+</ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 5, click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 5B, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Part A</strong></p>
-<ol type="1">
-<li><code>n</code> is 4 patients. The three wells are technical replicates.</li>
-<li>It is one experiment, so <code>n</code> is 1. All the cells come from the same flask. Do the whole experiment again on other days with new cells to get more replicates.</li>
-<li><code>n</code> is 3 tanks in each group, because the tank got the drug and not the single fish.</li>
-<li><code>n</code> is 20 patients. The two measurements belong together as a pair. You will learn how to analyse pairs in the next session.</li>
-</ol>
-<p><strong>Part B</strong></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">power.t.test</span>(<span class="at">delta =</span> <span class="dv">10</span>, <span class="at">sd =</span> <span class="dv">15</span>, <span class="at">power =</span> <span class="fl">0.9</span>)<span class="sc">$</span>n</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 48.26431</code></pre>
@@ -868,15 +920,15 @@ Important
 </div>
 <p>Round up to 49 patients in each group.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 6</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="dv">49</span> <span class="sc">/</span> <span class="fl">0.8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 61.25</code></pre>
 </div>
 </div>
-<p>Round up again and invite 62 patients to each group.</p>
+<p>Round up again and invite 62 patients to each group. Did you multiply 49 by 1.2? That gives 59, and when 20% of them leave you have only 47.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 7</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>patients <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
@@ -899,12 +951,40 @@ Important
 4 woman placebo     5</code></pre>
 </div>
 </div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>control_trt1 <span class="ot">&lt;-</span> PlantGrowth <span class="sc">%&gt;%</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"ctrl"</span>, <span class="st">"trt1"</span>))</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(weight <span class="sc">~</span> group, <span class="at">data =</span> control_trt1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  weight by group
+t = 1.1913, df = 16.524, p-value = 0.2504
+alternative hypothesis: true difference in means between group ctrl and group trt1 is not equal to 0
+95 percent confidence interval:
+ -0.2875162  1.0295162
+sample estimates:
+mean in group ctrl mean in group trt1 
+             5.032              4.661 </code></pre>
+</div>
+</div>
+<p>The control plants weighed 5.03 and the treated plants 4.66, so the difference is 0.37. The interval for control minus treatment goes from -0.29 to 1.03.</p>
+<ol start="5" type="1">
+<li>You could write this.</li>
+</ol>
+<blockquote class="blockquote">
+<p>Plants with treatment 1 weighed 0.37 less than the controls, but the result is uncertain (95% CI from 1.03 less to 0.29 more, p = 0.25, Welch’s t-test, n = 10 plants in each group).</p>
+</blockquote>
+<p>Did you write “no effect”? Look at the interval again. The treatment could still take away 1 of the 5 that a control plant weighs.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="checklist-before-you-start-an-experiment" class="level2" data-number="5.9">
-<h2 data-number="5.9" class="anchored" data-anchor-id="checklist-before-you-start-an-experiment"><span class="header-section-number">5.9</span> Checklist before You Start an Experiment</h2>
+<section id="checklist-before-you-start-an-experiment" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="checklist-before-you-start-an-experiment"><span class="header-section-number">5.10</span> Checklist before You Start an Experiment</h2>
 <ul class="task-list">
 <li><label><input type="checkbox">I have written my question in one sentence.</label></li>
 <li><label><input type="checkbox">I have chosen one main measurement.</label></li>
@@ -916,8 +996,8 @@ Important
 <li><label><input type="checkbox">I have written down how I will analyse the data and what I will do with outliers and missing values.</label></li>
 </ul>
 </section>
-<section id="summary-self-check" class="level2" data-number="5.10">
-<h2 data-number="5.10" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">5.10</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="5.11">
+<h2 data-number="5.11" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">5.11</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li>A good design has a control, randomisation, blinding and enough real replicates.</li>
@@ -931,6 +1011,27 @@ Important
 <p>A study finds p = 0.20. What can you say? <select class="webex-select"><option value="blank"></option><option value="">There is no effect</option><option value="">The effect is small</option><option value="answer">The study didn’t find clear evidence of an effect</option><option value="">The study was done wrongly</option></select></p>
 <p>Which one makes a confidence interval narrower? <select class="webex-select"><option value="blank"></option><option value="answer">More independent samples</option><option value="">A larger SD</option><option value="">More technical replicates only</option><option value="">A smaller p-value limit</option></select></p>
 <p>True or false? p = 0.01 means that there is a 1% chance that the result is wrong. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>You gave the drug to a mouse. The 100 cells only tell you more about each of the five mice.</li>
+<li>A high p-value is not proof of no effect. The study may have been too small to see it. Look at the interval to see which effects are still possible.</li>
+<li>More independent samples give a more precise mean. Measuring the same samples again only makes the method more precise.</li>
+<li>The p-value is calculated <strong>as if</strong> there was no real difference. So it can’t also be the chance that this is true.</li>
+</ol>
+</div>
+</div>
+</div>
 <p><strong>What’s next.</strong> Continue to <a href="../sessions/stats-tests.html">Statistics 2, Choosing and Running Tests</a>, where you learn which test fits your data.</p>
 
 

@@ -376,15 +376,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#free-text-into-groups" id="toc-free-text-into-groups" class="nav-link" data-scroll-target="#free-text-into-groups"><span class="header-section-number">3.3.2</span> Free Text into Groups</a></li>
   <li><a href="#useful-functions-for-text" id="toc-useful-functions-for-text" class="nav-link" data-scroll-target="#useful-functions-for-text"><span class="header-section-number">3.3.3</span> Useful Functions for Text</a></li>
   </ul></li>
-  <li><a href="#find-the-hidden-missing-values" id="toc-find-the-hidden-missing-values" class="nav-link" data-scroll-target="#find-the-hidden-missing-values"><span class="header-section-number">3.4</span> Find the Hidden Missing Values</a></li>
-  <li><a href="#count-what-is-missing" id="toc-count-what-is-missing" class="nav-link" data-scroll-target="#count-what-is-missing"><span class="header-section-number">3.5</span> Count What Is Missing</a></li>
-  <li><a href="#why-is-it-missing" id="toc-why-is-it-missing" class="nav-link" data-scroll-target="#why-is-it-missing"><span class="header-section-number">3.6</span> Why Is It Missing?</a>
+  <li><a href="#exercise-3a-dates-and-text" id="toc-exercise-3a-dates-and-text" class="nav-link" data-scroll-target="#exercise-3a-dates-and-text"><span class="header-section-number">3.4</span> Exercise 3A: Dates and Text</a></li>
+  <li><a href="#find-the-hidden-missing-values" id="toc-find-the-hidden-missing-values" class="nav-link" data-scroll-target="#find-the-hidden-missing-values"><span class="header-section-number">3.5</span> Find the Hidden Missing Values</a></li>
+  <li><a href="#count-what-is-missing" id="toc-count-what-is-missing" class="nav-link" data-scroll-target="#count-what-is-missing"><span class="header-section-number">3.6</span> Count What Is Missing</a></li>
+  <li><a href="#why-is-it-missing" id="toc-why-is-it-missing" class="nav-link" data-scroll-target="#why-is-it-missing"><span class="header-section-number">3.7</span> Why Is It Missing?</a>
   <ul class="collapse">
-  <li><a href="#what-happens-to-the-result" id="toc-what-happens-to-the-result" class="nav-link" data-scroll-target="#what-happens-to-the-result"><span class="header-section-number">3.6.1</span> What Happens to the Result</a></li>
-  <li><a href="#what-can-you-do" id="toc-what-can-you-do" class="nav-link" data-scroll-target="#what-can-you-do"><span class="header-section-number">3.6.2</span> What Can You Do?</a></li>
+  <li><a href="#what-happens-to-the-result" id="toc-what-happens-to-the-result" class="nav-link" data-scroll-target="#what-happens-to-the-result"><span class="header-section-number">3.7.1</span> What Happens to the Result</a></li>
+  <li><a href="#what-can-you-do" id="toc-what-can-you-do" class="nav-link" data-scroll-target="#what-can-you-do"><span class="header-section-number">3.7.2</span> What Can You Do?</a></li>
   </ul></li>
-  <li><a href="#exercise-3" id="toc-exercise-3" class="nav-link" data-scroll-target="#exercise-3"><span class="header-section-number">3.7</span> Exercise 3</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">3.8</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#exercise-3b-what-is-missing" id="toc-exercise-3b-what-is-missing" class="nav-link" data-scroll-target="#exercise-3b-what-is-missing"><span class="header-section-number">3.8</span> Exercise 3B: What Is Missing?</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">3.9</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -475,23 +476,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Makes groups from several conditions</td>
 </tr>
 <tr class="odd">
+<td><code>unique()</code> and <code>sort()</code></td>
+<td>Show the different values, in order</td>
+</tr>
+<tr class="even">
 <td><code>na_if()</code></td>
 <td>Changes a value, such as -99, to missing</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>replace_na()</code></td>
 <td>Changes missing values to another value</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>across()</code></td>
 <td>Does the same thing to several columns</td>
+</tr>
+<tr class="odd">
+<td><code>t.test()</code></td>
+<td>Gives a mean with its 95% confidence interval</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </div>
-<p>Dates, text and missing values cause many of the problems in real data. In this session you clean a file from a clinic that has all three.</p>
+<p>Sooner or later somebody sends you a file from a clinic. It has dates that R doesn’t see as dates, text that was typed in a hurry, and empty cells where a number should be. Our file has all three. We take them one at a time and leave the hardest one, the empty cells, for last.</p>
 <section id="get-the-file" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="get-the-file"><span class="header-section-number">3.1</span> Get the File</h2>
 <p>In this made-up study, 60 patients followed a programme to lose weight. They came to the clinic at the start and again after 12 weeks. Download the file. Type this in the console.</p>
@@ -519,7 +528,7 @@ $ end_date       &lt;date&gt; NA, NA, 2024-06-10, 2024-05-10, 2024-07-03, 2024-0
 $ weight_end     &lt;dbl&gt; NA, NA, 82.3, 76.6, 82.4, 105.6, 97.5, NA, 87.0, NA, 97…</code></pre>
 </div>
 </div>
-<p>Look at the type of each column. <code>start_date</code> is already a date (<code>&lt;date&gt;</code>), but <code>birth_date</code> is text (<code>&lt;chr&gt;</code>). So are <code>blood_pressure</code> and <code>crp</code>, although they look like numbers.</p>
+<p>Read down the types before you do anything else. <code>start_date</code> is already a date (<code>&lt;date&gt;</code>). But <code>birth_date</code> is text (<code>&lt;chr&gt;</code>), and so are <code>blood_pressure</code> and <code>crp</code>, although they look like numbers. Each of them has its own reason, and you will find all three.</p>
 </section>
 <section id="dates" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="dates"><span class="header-section-number">3.2</span> Dates</h2>
@@ -561,10 +570,12 @@ $ weight_end     &lt;dbl&gt; NA, NA, 82.3, 76.6, 82.4, 105.6, 97.5, NA, 87.0, NA
 1     25.0   77.1       79      93</code></pre>
 </div>
 </div>
-<p>A year has 365.25 days on average, because of leap years. The ages go from 25 to 77 years and the visits were 79 to 93 days apart. Both make sense. <strong>Always look at the smallest and the largest value.</strong> A negative number of days or an age of 124 shows you a typing mistake.</p>
+<p>We divide by 365.25 because of the leap years. Do the answers make sense? The ages go from 25 to 77 years. The visits were 79 to 93 days apart, and the plan was 12 weeks, which is 84 days. So yes, both are fine.</p>
+<p><strong>Always look at the smallest and the largest value.</strong> It takes a few seconds. If somebody is 124 years old, or the second visit came before the first, you have found a typing mistake.</p>
 </section>
 <section id="parts-of-a-date" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="parts-of-a-date"><span class="header-section-number">3.2.2</span> Parts of a Date</h3>
+<p>In which month did most of the patients start? You can take the month out of the date and count.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">month =</span> <span class="fu">month</span>(start_date, <span class="at">label =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span></span>
@@ -634,7 +645,7 @@ Important
 <p>The functions for text come from the <code>stringr</code> package, which is a part of the tidyverse. They begin with <code>str_</code>.</p>
 <section id="split-one-column-into-several" class="level3" data-number="3.3.1">
 <h3 data-number="3.3.1" class="anchored" data-anchor-id="split-one-column-into-several"><span class="header-section-number">3.3.1</span> Split One Column into Several</h3>
-<p>The ID <code>AAR-001-M</code> has three parts, the clinic, a number and the sex. The blood pressure <code>142/86</code> has two.</p>
+<p>Look at the ID <code>AAR-001-M</code>. What can you read from it? The clinic, a number and the sex. That is three things in one column, and you can’t group by any of them yet. The blood pressure <code>142/86</code> has two.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> visits <span class="sc">%&gt;%</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate_wider_delim</span>(patient, <span class="at">delim =</span> <span class="st">"-"</span>,</span>
@@ -682,7 +693,7 @@ Important
 9 yes               2</code></pre>
 </div>
 </div>
-<p><code>str_detect()</code> asks if a text contains a word. Use it inside <code>case_when()</code>, which takes the first condition that is true. Make all letters small first, so <code>Yes</code> and <code>yes</code> are the same. <code>|</code> means “or”.</p>
+<p>Nine ways to say three things. You could correct them one by one, but it is easier to look for the words. <code>str_detect()</code> asks if a text contains a word. Use it inside <code>case_when()</code>, which takes the first condition that is true. Make all letters small first, so <code>Yes</code> and <code>yes</code> are the same. <code>|</code> means “or”.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> visits <span class="sc">%&gt;%</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
@@ -776,43 +787,117 @@ Warning
 </table>
 </section>
 </section>
-<section id="find-the-hidden-missing-values" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="find-the-hidden-missing-values"><span class="header-section-number">3.4</span> Find the Hidden Missing Values</h2>
-<p>CRP is a blood test for inflammation. It should be a number, so why is it text? Show the values that are not numbers, and the lowest ones.</p>
+<section id="exercise-3a-dates-and-text" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="exercise-3a-dates-and-text"><span class="header-section-number">3.4</span> Exercise 3A: Dates and Text</h2>
+<p>Continue with <code>visits</code>.</p>
+<ol type="1">
+<li>On which day of the week did most patients start? Use <code>wday(start_date, label = TRUE)</code>. Would you expect that in a clinic?</li>
+<li>How old were the patients at the last visit? Show the youngest and the oldest, and compare them with the ages at the start.</li>
+<li>Make a column <code>clinic_name</code> with <code>Copenhagen</code> for <code>CPH</code> and <code>Aarhus</code> for <code>AAR</code>.</li>
+<li>Blood pressure is high if the systolic value is 140 or more <strong>or</strong> the diastolic is 90 or more. Make a column <code>high_bp</code> with <code>Yes</code> and <code>No</code>. How many patients have it, and for how many don’t you know?</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Exercise 3A, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(<span class="fu">suppressWarnings</span>(<span class="fu">as.numeric</span>(crp))) <span class="sc">|</span> crp <span class="sc">==</span> <span class="st">"-99"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(crp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(<span class="at">day =</span> <span class="fu">wday</span>(start_date, <span class="at">label =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 2
-  crp       n
-  &lt;chr&gt; &lt;int&gt;
-1 -99       3
-2 &lt;0.8      7</code></pre>
+<pre><code># A tibble: 7 × 2
+  day       n
+  &lt;ord&gt; &lt;int&gt;
+1 Sat      13
+2 Mon      12
+3 Sun      10
+4 Wed       7
+5 Thu       7
+6 Fri       6
+7 Tue       5</code></pre>
 </div>
 </div>
-<p><code>as.numeric()</code> turns text into numbers. If it can’t, it gives <code>NA</code> and a warning. Here we are looking for those values, so <code>suppressWarnings()</code> hides the warning.</p>
-<p>There are two problems.</p>
+<p>Saturday comes first and Sunday third. Did you stop at that? Most clinics are closed at the weekend. Here the reason is simple, because we made up the dates on the computer. In real data, ask the clinic before you go on. Strange weekdays can be the first sign that the day and the month were switched.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">age_end =</span> <span class="fu">as.numeric</span>(end_date <span class="sc">-</span> birth_date) <span class="sc">/</span> <span class="fl">365.25</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">youngest =</span> <span class="fu">min</span>(age_end, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">oldest =</span> <span class="fu">max</span>(age_end, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  youngest oldest
+     &lt;dbl&gt;  &lt;dbl&gt;
+1     32.5   77.3</code></pre>
+</div>
+</div>
+<p>The youngest is now 32 and not 25. Nobody got seven years older in 12 weeks. The youngest patients didn’t come back, so they have no date for the last visit. Keep this in mind for the rest of the session.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3 and 4</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> visits <span class="sc">%&gt;%</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">clinic_name =</span> <span class="fu">if_else</span>(clinic <span class="sc">==</span> <span class="st">"CPH"</span>, <span class="st">"Copenhagen"</span>, <span class="st">"Aarhus"</span>),</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">high_bp =</span> <span class="fu">if_else</span>(systolic <span class="sc">&gt;=</span> <span class="dv">140</span> <span class="sc">|</span> diastolic <span class="sc">&gt;=</span> <span class="dv">90</span>, <span class="st">"Yes"</span>, <span class="st">"No"</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(high_bp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  high_bp     n
+  &lt;chr&gt;   &lt;int&gt;
+1 No         27
+2 Yes        31
+3 &lt;NA&gt;        2</code></pre>
+</div>
+</div>
+<p>Two patients have no blood pressure, so we don’t know. <code>if_else()</code> gives <code>NA</code> for them, which is right.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="find-the-hidden-missing-values" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="find-the-hidden-missing-values"><span class="header-section-number">3.5</span> Find the Hidden Missing Values</h2>
+<p>CRP is a blood test for inflammation. It should be a number, so why is it text? Look at all the different values. <code>unique()</code> shows each value once, and <code>sort()</code> puts them in order.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">unique</span>(visits<span class="sc">$</span>crp))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "-99"  "&lt;0.8" "0.8"  "1"    "1.1"  "1.2"  "1.4"  "1.5"  "1.7"  "1.8" 
+[11] "1.9"  "10.9" "14.1" "2"    "2.1"  "2.2"  "2.3"  "2.4"  "2.6"  "2.8" 
+[21] "3"    "3.1"  "3.3"  "3.4"  "3.6"  "3.7"  "4.1"  "4.4"  "4.5"  "4.7" 
+[31] "5"    "5.2"  "5.4"  "5.5"  "6.2"  "6.7"  "7.1"  "9.2"  "9.3" </code></pre>
+</div>
+</div>
+<p>They are sorted as text and not as numbers, so the order looks odd. Read through them slowly. Which two don’t belong there?</p>
+<p>Did you find <code>-99</code> and <code>&lt;0.8</code>? They have nothing to do with each other.</p>
 <ul>
-<li><strong><code>-99</code> means missing.</strong> If you don’t change it, R uses it as a real number and your mean will be too low.</li>
+<li><strong><code>-99</code> means missing.</strong> Nobody can have a negative CRP. If you don’t change it, R uses it as a real number and your mean will be too low.</li>
 <li><strong><code>&lt;0.8</code> is not missing.</strong> The value is lower than the machine can measure. This is called the <strong>limit of detection</strong>.</li>
 </ul>
 <p>Use <code>na_if()</code> for the first one. For the second, a common and simple choice is to use half of the limit.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> visits <span class="sc">%&gt;%</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">below_limit =</span> <span class="fu">str_detect</span>(crp, <span class="st">"&lt;"</span>),</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">crp =</span> <span class="fu">if_else</span>(crp <span class="sc">==</span> <span class="st">"&lt;0.8"</span>, <span class="st">"0.4"</span>, crp),</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">crp =</span> <span class="fu">as.numeric</span>(crp),</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">crp =</span> <span class="fu">na_if</span>(crp, <span class="sc">-</span><span class="dv">99</span>)</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">measured =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(crp)),</span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">below_limit =</span> <span class="fu">sum</span>(below_limit),</span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_crp =</span> <span class="fu">median</span>(crp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> visits <span class="sc">%&gt;%</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">below_limit =</span> <span class="fu">str_detect</span>(crp, <span class="st">"&lt;"</span>),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">crp =</span> <span class="fu">if_else</span>(crp <span class="sc">==</span> <span class="st">"&lt;0.8"</span>, <span class="st">"0.4"</span>, crp),</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">crp =</span> <span class="fu">as.numeric</span>(crp),</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">crp =</span> <span class="fu">na_if</span>(crp, <span class="sc">-</span><span class="dv">99</span>)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">measured =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(crp)),</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">below_limit =</span> <span class="fu">sum</span>(below_limit),</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_crp =</span> <span class="fu">median</span>(crp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 3
   measured below_limit median_crp
@@ -820,13 +905,14 @@ Warning
 1       57           7        2.4</code></pre>
 </div>
 </div>
-<p>Never remove the values below the limit. They are the lowest ones, so the rest would look too high. Write in your paper how many there were and what you did. If more than about 1 in 5 is below the limit, ask a statistician for a better method.</p>
+<p>You may want to throw the values below the limit away, because they are not real numbers. Don’t do it. They are the lowest ones, so the rest would look too high. Write in your paper how many there were and what you did. If more than about 1 in 5 is below the limit, ask a statistician for a better method.</p>
 </section>
-<section id="count-what-is-missing" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="count-what-is-missing"><span class="header-section-number">3.5</span> Count What Is Missing</h2>
+<section id="count-what-is-missing" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="count-what-is-missing"><span class="header-section-number">3.6</span> Count What Is Missing</h2>
+<p>Now count the empty cells in the columns that matter.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">c</span>(systolic, crp, weight_start, weight_end), <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(.x))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">c</span>(systolic, crp, weight_start, weight_end), <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(.x))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
   systolic   crp weight_start weight_end
@@ -835,11 +921,11 @@ Warning
 </div>
 </div>
 <p><code>across()</code> does the same thing to several columns. <code>~ sum(is.na(.x))</code> is a short way to write a function, and <code>.x</code> is the column.</p>
-<p>24 of the 60 patients have no weight at the end. That is 40%.</p>
+<p>Look at the last number. 24 of the 60 patients have no weight at the end. That is 40%, and the weight is what the whole study is about.</p>
 </section>
-<section id="why-is-it-missing" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="why-is-it-missing"><span class="header-section-number">3.6</span> Why Is It Missing?</h2>
-<p>This is the most important question. There are three kinds of reasons.</p>
+<section id="why-is-it-missing" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="why-is-it-missing"><span class="header-section-number">3.7</span> Why Is It Missing?</h2>
+<p>Stop here for a moment and think about those 24 people. They joined a programme to lose weight. Why would they not come to the last visit? There are three kinds of reasons.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -871,15 +957,15 @@ Warning
 </tr>
 </tbody>
 </table>
-<p>The third kind is the dangerous one, and you can’t see it in the data. You must think about how the data was collected.</p>
-<section id="what-happens-to-the-result" class="level3" data-number="3.6.1">
-<h3 data-number="3.6.1" class="anchored" data-anchor-id="what-happens-to-the-result"><span class="header-section-number">3.6.1</span> What Happens to the Result</h3>
+<p>The third kind is the dangerous one. If you haven’t lost any weight, you may not feel like standing on the scale in front of a nurse. And you can’t see this in the data. You must think about how the data was collected.</p>
+<section id="what-happens-to-the-result" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="what-happens-to-the-result"><span class="header-section-number">3.7.1</span> What Happens to the Result</h3>
 <p>How much weight did the patients lose?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> visits <span class="sc">%&gt;%</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">loss =</span> weight_start <span class="sc">-</span> weight_end)</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(visits<span class="sc">$</span>loss)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> visits <span class="sc">%&gt;%</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">loss =</span> weight_start <span class="sc">-</span> weight_end)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(visits<span class="sc">$</span>loss)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     One Sample t-test
@@ -894,20 +980,21 @@ mean of x
  4.330556 </code></pre>
 </div>
 </div>
-<p>The mean loss is 4.3 kg (95% CI 3.3 to 5.3). This is a narrow interval, and it looks like a good result. But it is about the 36 patients who came back.</p>
-<p>We made this data on the computer, so we know the truth. The mean loss of <strong>all 60</strong> patients was 3.0 kg. The true answer is outside the interval, because those who lost less came back less often. A confidence interval doesn’t tell you about this problem.</p>
+<p><code>t.test()</code> gives the mean and a <strong>95% confidence interval</strong>, which is a range for the true mean that fits well with the data. A narrow range means a precise answer. You will learn where it comes from in <a href="../sessions/stats-design.html">Design and Estimates</a>.</p>
+<p>The mean loss is 4.3 kg (95% CI 3.4 to 5.3). This is a narrow interval, and it looks like a good result. But it is about the 36 patients who came back.</p>
+<p>We made this data on the computer, so this time we can look up the truth. The mean loss of <strong>all 60</strong> patients was 3.0 kg. It isn’t even inside the interval. Those who lost less came back less often, and a confidence interval knows nothing about the people who stayed at home.</p>
 </section>
-<section id="what-can-you-do" class="level3" data-number="3.6.2">
-<h3 data-number="3.6.2" class="anchored" data-anchor-id="what-can-you-do"><span class="header-section-number">3.6.2</span> What Can You Do?</h3>
+<section id="what-can-you-do" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="what-can-you-do"><span class="header-section-number">3.7.2</span> What Can You Do?</h3>
 <ol type="1">
 <li><strong>Prevent it.</strong> Call the patients who don’t come. This is better than any statistics.</li>
 <li><strong>Compare those with and without a value.</strong></li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">came_back =</span> <span class="fu">if_else</span>(<span class="fu">is.na</span>(weight_end), <span class="st">"No"</span>, <span class="st">"Yes"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(came_back) <span class="sc">%&gt;%</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">patients =</span> <span class="fu">n</span>(), <span class="at">mean_age =</span> <span class="fu">mean</span>(age), <span class="at">mean_start_weight =</span> <span class="fu">mean</span>(weight_start))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">came_back =</span> <span class="fu">if_else</span>(<span class="fu">is.na</span>(weight_end), <span class="st">"No"</span>, <span class="st">"Yes"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(came_back) <span class="sc">%&gt;%</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">patients =</span> <span class="fu">n</span>(), <span class="at">mean_age =</span> <span class="fu">mean</span>(age), <span class="at">mean_start_weight =</span> <span class="fu">mean</span>(weight_start))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   came_back patients mean_age mean_start_weight
@@ -921,9 +1008,9 @@ mean of x
 <li><strong>Try a more cautious case.</strong> What if everyone who stayed away lost nothing?</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">loss_cautious =</span> <span class="fu">replace_na</span>(loss, <span class="dv">0</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_loss =</span> <span class="fu">mean</span>(loss_cautious))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">loss_cautious =</span> <span class="fu">replace_na</span>(loss, <span class="dv">0</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_loss =</span> <span class="fu">mean</span>(loss_cautious))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 1
   mean_loss
@@ -936,7 +1023,7 @@ mean of x
 <li><strong>Say it.</strong> Write how many values are missing, in which group, and why you think they are.</li>
 </ol>
 <blockquote class="blockquote">
-<p>Of 60 patients, 36 (60%) came to the visit after 12 weeks. They had lost 4.3 kg on average (95% CI 3.3 to 5.3). If all the others had lost nothing, the mean would be 2.6 kg.</p>
+<p>Of 60 patients, 36 (60%) came to the visit after 12 weeks. They had lost 4.3 kg on average (95% CI 3.4 to 5.3). If all the others had lost nothing, the mean would be 2.6 kg.</p>
 </blockquote>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -972,66 +1059,30 @@ Note
 </div>
 </section>
 </section>
-<section id="exercise-3" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="exercise-3"><span class="header-section-number">3.7</span> Exercise 3</h2>
-<p>Continue with <code>visits</code>.</p>
+<section id="exercise-3b-what-is-missing" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="exercise-3b-what-is-missing"><span class="header-section-number">3.8</span> Exercise 3B: What Is Missing?</h2>
 <ol type="1">
-<li>On which day of the week did most patients start? Use <code>wday(start_date, label = TRUE)</code>.</li>
-<li>Make a column <code>clinic_name</code> with <code>Copenhagen</code> for <code>CPH</code> and <code>Aarhus</code> for <code>AAR</code>.</li>
-<li>Blood pressure is high if the systolic value is 140 or more <strong>or</strong> the diastolic is 90 or more. Make a column <code>high_bp</code> with <code>Yes</code> and <code>No</code>. How many patients have it, and for how many don’t you know?</li>
-<li>What percentage of the patients came back in each clinic?</li>
+<li>What percentage of the patients came back in each clinic? Use <code>clinic_name</code> from Exercise 3A.</li>
+<li>Do a sensitivity analysis that is harder than the one above. What is the mean loss if everyone who stayed away <strong>gained</strong> 1 kg? Does your conclusion change?</li>
 <li>Someone suggests to replace the missing weights with the mean of the others. What is wrong with this?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 3, click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 3B, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(<span class="at">day =</span> <span class="fu">wday</span>(start_date, <span class="at">label =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 7 × 2
-  day       n
-  &lt;ord&gt; &lt;int&gt;
-1 Sat      13
-2 Mon      12
-3 Sun      10
-4 Wed       7
-5 Thu       7
-6 Fri       6
-7 Tue       5</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2 and 3</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> visits <span class="sc">%&gt;%</span></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">clinic_name =</span> <span class="fu">if_else</span>(clinic <span class="sc">==</span> <span class="st">"CPH"</span>, <span class="st">"Copenhagen"</span>, <span class="st">"Aarhus"</span>),</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">high_bp =</span> <span class="fu">if_else</span>(systolic <span class="sc">&gt;=</span> <span class="dv">140</span> <span class="sc">|</span> diastolic <span class="sc">&gt;=</span> <span class="dv">90</span>, <span class="st">"Yes"</span>, <span class="st">"No"</span>)</span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(high_bp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 2
-  high_bp     n
-  &lt;chr&gt;   &lt;int&gt;
-1 No         27
-2 Yes        31
-3 &lt;NA&gt;        2</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(clinic_name) <span class="sc">%&gt;%</span></span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">patients =</span> <span class="fu">n</span>(), <span class="at">came_back =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="sc">!</span><span class="fu">is.na</span>(weight_end)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(clinic_name) <span class="sc">%&gt;%</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">patients =</span> <span class="fu">n</span>(), <span class="at">came_back =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="sc">!</span><span class="fu">is.na</span>(weight_end)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 3
   clinic_name patients came_back
@@ -1039,17 +1090,27 @@ Note
 1 Aarhus            32      62.5
 2 Copenhagen        28      57.1</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">%&gt;%</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">loss_hard =</span> <span class="fu">replace_na</span>(loss, <span class="sc">-</span><span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_loss =</span> <span class="fu">mean</span>(loss_hard))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  mean_loss
+      &lt;dbl&gt;
+1      2.20</code></pre>
 </div>
-<p>Two patients have no blood pressure, so we don’t know. <code>if_else()</code> gives <code>NA</code> for them, which is right.</p>
-<ol start="5" type="1">
+</div>
+<p>A gain of 1 kg is a loss of -1. Now the mean loss is 2.2 kg, about half of the 4.3 kg we started with. The patients still lost weight on average, so that part of the conclusion holds. The size of the loss depends a lot on the people we never saw, and the reader should know that.</p>
+<ol start="3" type="1">
 <li>All the patients who stayed away would get a loss close to 4.3 kg, but we think they lost less. The mean would still be too high. The data would also look as if we had 60 measurements, so the confidence interval would be too narrow.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="3.8">
-<h2 data-number="3.8" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">3.8</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">3.9</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li>Turn dates into real dates with <code>ymd()</code>, <code>dmy()</code> or <code>mdy()</code>. Then you can subtract them.</li>
@@ -1064,6 +1125,27 @@ Note
 <p>A concentration is written as <code>&lt;0.5</code>. What does it mean? <select class="webex-select"><option value="blank"></option><option value="">The value is missing</option><option value="answer">The value is too low to measure</option><option value="">The value is 0</option></select></p>
 <p>In a study of a new pain medicine, patients with strong side effects stop coming. What happens if you look only at those who stay? <select class="webex-select"><option value="blank"></option><option value="">Nothing, the result is still correct</option><option value="answer">The medicine looks better than it is</option><option value="">The medicine looks worse than it is</option></select></p>
 <p>True or false? A narrow confidence interval shows that missing values are not a problem. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The day comes first, then the month and the year. 21 can’t be a month.</li>
+<li>The machine could not measure so little. The value is low, but it is there, so it is neither missing nor 0.</li>
+<li>The patients with the worst experience are gone. Those who are left had fewer problems, so the medicine looks better than it is.</li>
+<li>The interval only describes the people you measured. In this session it was narrow and still missed the true answer.</li>
+</ol>
+</div>
+</div>
+</div>
 <p><strong>What’s next.</strong> Continue to <a href="../sessions/paper-plots.html">Plots for Papers</a>, where you make figures that are ready for a journal.</p>
 
 

@@ -334,7 +334,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#mismatched-quotes-parentheses-or-brackets" id="toc-mismatched-quotes-parentheses-or-brackets" class="nav-link" data-scroll-target="#mismatched-quotes-parentheses-or-brackets"><span class="header-section-number">C.3</span> Mismatched quotes, parentheses, or brackets</a></li>
   <li><a href="#package-not-found-before-library" id="toc-package-not-found-before-library" class="nav-link" data-scroll-target="#package-not-found-before-library"><span class="header-section-number">C.4</span> <code>package not found</code> before <code>library()</code></a></li>
   <li><a href="#working-directory-and-file-path-issues" id="toc-working-directory-and-file-path-issues" class="nav-link" data-scroll-target="#working-directory-and-file-path-issues"><span class="header-section-number">C.5</span> Working directory and file path issues</a></li>
-  <li><a href="#still-stuck" id="toc-still-stuck" class="nav-link" data-scroll-target="#still-stuck"><span class="header-section-number">C.6</span> Still stuck?</a></li>
+  <li><a href="#cannot-open-destfile-or-zip-file-...-cannot-be-opened" id="toc-cannot-open-destfile-or-zip-file-...-cannot-be-opened" class="nav-link" data-scroll-target="#cannot-open-destfile-or-zip-file-...-cannot-be-opened"><span class="header-section-number">C.6</span> <code>cannot open destfile</code> or <code>zip file ... cannot be opened</code></a></li>
+  <li><a href="#a-join-gives-too-many-rows-or-a-many-to-many-warning" id="toc-a-join-gives-too-many-rows-or-a-many-to-many-warning" class="nav-link" data-scroll-target="#a-join-gives-too-many-rows-or-a-many-to-many-warning"><span class="header-section-number">C.7</span> A join gives too many rows, or a <code>many-to-many</code> warning</a></li>
+  <li><a href="#boundary-singular-fit" id="toc-boundary-singular-fit" class="nav-link" data-scroll-target="#boundary-singular-fit"><span class="header-section-number">C.8</span> <code>boundary (singular) fit</code></a></li>
+  <li><a href="#still-stuck" id="toc-still-stuck" class="nav-link" data-scroll-target="#still-stuck"><span class="header-section-number">C.9</span> Still stuck?</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -371,7 +374,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Read error messages from the top down, and look for the <strong>last</strong> line first. It usually summarises the problem. Then check whether you can find the line of code mentioned in the error. If you’re stuck, search for the exact error message online (e.g.&nbsp;on Stack Overflow), or check the <a href="../appendix/glossary.html">Glossary</a> for unfamiliar terms.</p>
+<p>Start with the <strong>last</strong> line of the error message. It usually says what went wrong. Then read upwards, and check whether you can find the line of code mentioned in the error. If you’re stuck, search for the exact error message online (e.g.&nbsp;on Stack Overflow), or check the <a href="../appendix/glossary.html">Glossary</a> for unfamiliar terms.</p>
 </div>
 </div>
 <section id="could-not-find-function-..." class="level2" data-number="C.1">
@@ -421,8 +424,33 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Avoid OneDrive/cloud-synced folders if possible.</strong> These can occasionally cause file-locking issues that produce confusing errors.</li>
 </ul>
 </section>
-<section id="still-stuck" class="level2" data-number="C.6">
-<h2 data-number="C.6" class="anchored" data-anchor-id="still-stuck"><span class="header-section-number">C.6</span> Still stuck?</h2>
+<section id="cannot-open-destfile-or-zip-file-...-cannot-be-opened" class="level2" data-number="C.6">
+<h2 data-number="C.6" class="anchored" data-anchor-id="cannot-open-destfile-or-zip-file-...-cannot-be-opened"><span class="header-section-number">C.6</span> <code>cannot open destfile</code> or <code>zip file ... cannot be opened</code></h2>
+<p><strong>What it means.</strong> A download failed, or the file was damaged on the way.</p>
+<p><strong>Common causes and fixes</strong></p>
+<ul>
+<li><strong>The folder doesn’t exist.</strong> <code>download.file()</code> can’t make a folder. Run <code>dir.create("data")</code> in the console and try again.</li>
+<li><strong>You are in another folder than you think.</strong> Check with <code>getwd()</code>, and open your project first.</li>
+<li><strong>An Excel file was downloaded without <code>mode = "wb"</code>.</strong> On Windows this damages the file. Delete it and download it again with <code>mode = "wb"</code>. See <a href="../sessions/research-data.html#clean-the-file-with-code">Organising Research Data</a>.</li>
+</ul>
+</section>
+<section id="a-join-gives-too-many-rows-or-a-many-to-many-warning" class="level2" data-number="C.7">
+<h2 data-number="C.7" class="anchored" data-anchor-id="a-join-gives-too-many-rows-or-a-many-to-many-warning"><span class="header-section-number">C.7</span> A join gives too many rows, or a <code>many-to-many</code> warning</h2>
+<p><strong>What it means.</strong> An ID is in one of the tables more than once, so R makes a row for each combination. If the ID is repeated in only one of the tables, you get extra rows and <strong>no</strong> warning.</p>
+<p><strong>Fix.</strong> Find the repeated IDs, for example with <code>plants %&gt;% count(plant_id) %&gt;% filter(n &gt; 1)</code>. Correct them, or find out why they are there. Then add <code>relationship = "many-to-one"</code> or <code>"one-to-one"</code> to the join, so R stops if it happens again. See <a href="../sessions/reshape-join.html#check-every-join">Check Every Join</a>.</p>
+</section>
+<section id="boundary-singular-fit" class="level2" data-number="C.8">
+<h2 data-number="C.8" class="anchored" data-anchor-id="boundary-singular-fit"><span class="header-section-number">C.8</span> <code>boundary (singular) fit</code></h2>
+<p><strong>What it means.</strong> You see this from <code>lmer()</code>. The mixed model is too complicated for your data. It is a message and not an error, so you still get a result, but don’t trust it yet.</p>
+<p><strong>Common causes and fixes</strong></p>
+<ul>
+<li><strong>You have too few groups,</strong> such as three mice. Use one number for each mouse and a simple test.</li>
+<li><strong>The random part asks for too much.</strong> Try <code>(1 | mouse)</code> in place of <code>(day | mouse)</code>. The confidence interval can then become too narrow if the mice change at different speeds, so compare with one slope for each mouse.</li>
+</ul>
+<p>See <a href="../sessions/repeated-measurements.html#messages-you-may-see">Repeated Measurements</a>.</p>
+</section>
+<section id="still-stuck" class="level2" data-number="C.9">
+<h2 data-number="C.9" class="anchored" data-anchor-id="still-stuck"><span class="header-section-number">C.9</span> Still stuck?</h2>
 <ul>
 <li>Use <code>?functionName</code> or <code>help(functionName)</code> to check a function’s arguments. See <a href="https://sufyansuleman.github.io/R_basic/sessions/packages-libraries.html#read-a-help-page">Packages and Getting Help</a>.</li>
 <li>Search for the exact error message on <a href="https://stackoverflow.com/questions/tagged/r">Stack Overflow</a> or the <a href="https://forum.posit.co/">Posit Community</a>.</li>

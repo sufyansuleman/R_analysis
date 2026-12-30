@@ -454,8 +454,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"results"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="4" type="1">
-<li>Make a Quarto document for each session and type the code there.</li>
+<li>Make a Quarto document for each session and type the code there. Save it in the main folder of the project, next to the file <code>r-analysis.Rproj</code>.</li>
 </ol>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Don’t save your documents in a folder inside the project.</strong> When you render, Quarto looks for files from the folder where the document is. The course uses paths such as <code>data/visits.csv</code>, and they only work from the main folder.</p>
+</div>
+</div>
 <p>Now go to <a href="../sessions/research-data.html">Organising Research Data</a>.</p>
 
 

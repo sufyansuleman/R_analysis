@@ -370,14 +370,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#the-pca-plot" id="toc-the-pca-plot" class="nav-link" data-scroll-target="#the-pca-plot"><span class="header-section-number">9.2.1</span> The PCA Plot</a></li>
   <li><a href="#which-variables-matter" id="toc-which-variables-matter" class="nav-link" data-scroll-target="#which-variables-matter"><span class="header-section-number">9.2.2</span> Which Variables Matter?</a></li>
   </ul></li>
-  <li><a href="#pca-for-many-genes" id="toc-pca-for-many-genes" class="nav-link" data-scroll-target="#pca-for-many-genes"><span class="header-section-number">9.3</span> PCA for Many Genes</a>
+  <li><a href="#exercise-9a-pca-on-your-own" id="toc-exercise-9a-pca-on-your-own" class="nav-link" data-scroll-target="#exercise-9a-pca-on-your-own"><span class="header-section-number">9.3</span> Exercise 9A: PCA on Your Own</a></li>
+  <li><a href="#pca-for-many-genes" id="toc-pca-for-many-genes" class="nav-link" data-scroll-target="#pca-for-many-genes"><span class="header-section-number">9.4</span> PCA for Many Genes</a>
   <ul class="collapse">
-  <li><a href="#use-it-to-find-mistakes" id="toc-use-it-to-find-mistakes" class="nav-link" data-scroll-target="#use-it-to-find-mistakes"><span class="header-section-number">9.3.1</span> Use It to Find Mistakes</a></li>
+  <li><a href="#use-it-to-find-mistakes" id="toc-use-it-to-find-mistakes" class="nav-link" data-scroll-target="#use-it-to-find-mistakes"><span class="header-section-number">9.4.1</span> Use It to Find Mistakes</a></li>
   </ul></li>
-  <li><a href="#heatmaps" id="toc-heatmaps" class="nav-link" data-scroll-target="#heatmaps"><span class="header-section-number">9.4</span> Heatmaps</a></li>
-  <li><a href="#what-these-methods-cant-do" id="toc-what-these-methods-cant-do" class="nav-link" data-scroll-target="#what-these-methods-cant-do"><span class="header-section-number">9.5</span> What These Methods Can’t Do</a></li>
-  <li><a href="#exercise-9" id="toc-exercise-9" class="nav-link" data-scroll-target="#exercise-9"><span class="header-section-number">9.6</span> Exercise 9</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">9.7</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#heatmaps" id="toc-heatmaps" class="nav-link" data-scroll-target="#heatmaps"><span class="header-section-number">9.5</span> Heatmaps</a></li>
+  <li><a href="#what-these-methods-cant-do" id="toc-what-these-methods-cant-do" class="nav-link" data-scroll-target="#what-these-methods-cant-do"><span class="header-section-number">9.6</span> What These Methods Can’t Do</a></li>
+  <li><a href="#exercise-9b-a-heatmap-and-some-noise" id="toc-exercise-9b-a-heatmap-and-some-noise" class="nav-link" data-scroll-target="#exercise-9b-a-heatmap-and-some-noise"><span class="header-section-number">9.7</span> Exercise 9B: A Heatmap and Some Noise</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">9.8</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -480,7 +481,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Until now you studied one or a few variables. But many experiments measure a lot at the same time, such as thousands of genes, 200 metabolites or 15 body measures. You can’t look at them one by one. The methods in this session give you an <strong>overview</strong>. They help you to see patterns and to find mistakes before you test anything.</p>
+<p>Somebody gives you a table with 8 samples and 500 genes. Where do you begin? You could make 500 plots, but you would stop looking long before the last one.</p>
+<p>Many experiments are like this now, with thousands of genes, 200 metabolites or 15 body measures. The methods in this session give you an <strong>overview</strong> of the whole table at once. They help you to see patterns and to find mistakes before you test anything.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pheatmap)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -548,8 +550,8 @@ Cumulative Proportion  0.6884 0.8816 0.97288 1.00000</code></pre>
 </div>
 </div>
 </div>
-<p>Each point is one penguin. <strong>Points close to each other are alike.</strong> The Gentoo penguins are a group of their own, and the other two are closer to each other.</p>
-<p>PCA didn’t know the species. We only added the color afterwards. That is why it is convincing when the groups appear.</p>
+<p>Each point is one penguin. <strong>Points close to each other are alike.</strong> What do you notice? The Gentoo penguins are a group of their own, and the other two are closer to each other.</p>
+<p>Remember that PCA didn’t know the species. It only saw four numbers for each bird, and we added the color afterwards. That is why it is convincing when the groups appear.</p>
 </section>
 <section id="which-variables-matter" class="level3" data-number="9.2.2">
 <h3 data-number="9.2.2" class="anchored" data-anchor-id="which-variables-matter"><span class="header-section-number">9.2.2</span> Which Variables Matter?</h3>
@@ -568,17 +570,82 @@ body_mass_g        0.55 -0.08  0.60  0.58</code></pre>
 <p>In PC1, flipper length and body mass have large numbers with the same sign. So PC1 is mostly the <strong>size</strong> of the penguin. In PC2 the two bill measurements are the most important. The sign itself has no meaning. If you run it on another computer, all the numbers in a column may have the opposite sign, and the plot is turned around.</p>
 </section>
 </section>
-<section id="pca-for-many-genes" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="pca-for-many-genes"><span class="header-section-number">9.3</span> PCA for Many Genes</h2>
+<section id="exercise-9a-pca-on-your-own" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="exercise-9a-pca-on-your-own"><span class="header-section-number">9.3</span> Exercise 9A: PCA on Your Own</h2>
+<p>Use the measurements of <code>iris</code>, which comes with R. It has four measurements of 150 flowers from three species.</p>
+<ol type="1">
+<li>Which two measurements have the highest correlation?</li>
+<li>Make a PCA. How much of the variation do PC1 and PC2 show together?</li>
+<li>Plot PC1 and PC2 with a color for the species. Which species is the most different?</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Exercise 9A, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>flowers <span class="ot">&lt;-</span> iris <span class="sc">%&gt;%</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Species)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(flowers) <span class="sc">%&gt;%</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Sepal.Length Sepal.Width Petal.Length Petal.Width
+Sepal.Length         1.00       -0.12         0.87        0.82
+Sepal.Width         -0.12        1.00        -0.43       -0.37
+Petal.Length         0.87       -0.43         1.00        0.96
+Petal.Width          0.82       -0.37         0.96        1.00</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>iris_pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(flowers, <span class="at">scale. =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(iris_pca)<span class="sc">$</span>importance[<span class="dv">2</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    PC1     PC2     PC3     PC4 
+0.72962 0.22851 0.03669 0.00518 </code></pre>
+</div>
+</div>
+<p>Petal length and petal width follow each other the most, with a correlation of 0.96. PC1 shows 73% and PC2 23%, so 96% together.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>iris <span class="sc">%&gt;%</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">PC1 =</span> iris_pca<span class="sc">$</span>x[, <span class="dv">1</span>], <span class="at">PC2 =</span> iris_pca<span class="sc">$</span>x[, <span class="dv">2</span>]) <span class="sc">%&gt;%</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> PC1, <span class="at">y =</span> PC2, <span class="at">color =</span> Species)) <span class="sc">+</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_brewer</span>(<span class="at">palette =</span> <span class="st">"Dark2"</span>) <span class="sc">+</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"PC1 (73%)"</span>, <span class="at">y =</span> <span class="st">"PC2 (23%)"</span>) <span class="sc">+</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="many-variables_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" alt="PCA plot of 150 iris flowers. Setosa is a separate group on one side, and versicolor and virginica are next to each other with some overlap" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>Setosa</em> is the most different.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="pca-for-many-genes" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="pca-for-many-genes"><span class="header-section-number">9.4</span> PCA for Many Genes</h2>
 <p>Here is a real data set with 8 samples and 500 genes. Muscle cells from the airways of four people (P1 to P4) were studied with and without a steroid. The values are on a log scale. These are the 500 genes that vary the most between the samples. The data comes from <a href="https://doi.org/10.1371/journal.pone.0099625">Himes and others (2014)</a> and is stored in GEO as <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778">GSE52778</a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://sufyansuleman.github.io/R_analysis/data/expression.csv"</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(url, <span class="st">"data/expression.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://sufyansuleman.github.io/R_analysis/data/expression.csv"</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(url, <span class="st">"data/expression.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>expression <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/expression.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>expression[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>expression <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/expression.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>expression[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 5
   gene   P1_control P1_treated P2_control P2_treated
@@ -590,13 +657,13 @@ body_mass_g        0.55 -0.08  0.60  0.58</code></pre>
 </div>
 <p>In this kind of data the genes are the rows and the samples are the columns. <code>prcomp()</code> wants the opposite, so turn the table around with <code>t()</code>. First make the gene names into row names.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>gene_matrix <span class="ot">&lt;-</span> expression <span class="sc">%&gt;%</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_to_rownames</span>(<span class="st">"gene"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.matrix</span>()</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>gene_pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(<span class="fu">t</span>(gene_matrix))</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(gene_pca)<span class="sc">$</span>importance[<span class="dv">2</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>gene_matrix <span class="ot">&lt;-</span> expression <span class="sc">%&gt;%</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">column_to_rownames</span>(<span class="st">"gene"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.matrix</span>()</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>gene_pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(<span class="fu">t</span>(gene_matrix))</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(gene_pca)<span class="sc">$</span>importance[<span class="dv">2</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    PC1     PC2     PC3     PC4 
 0.41017 0.26194 0.16798 0.12842 </code></pre>
@@ -604,30 +671,30 @@ body_mass_g        0.55 -0.08  0.60  0.58</code></pre>
 </div>
 <p>All the genes have the same unit, so we don’t use <code>scale.</code> here.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>gene_pca_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">sample =</span> <span class="fu">colnames</span>(gene_matrix),</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">PC1 =</span> gene_pca<span class="sc">$</span>x[, <span class="dv">1</span>],</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">PC2 =</span> gene_pca<span class="sc">$</span>x[, <span class="dv">2</span>]</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate_wider_delim</span>(sample, <span class="at">delim =</span> <span class="st">"_"</span>, <span class="at">names =</span> <span class="fu">c</span>(<span class="st">"person"</span>, <span class="st">"treatment"</span>))</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gene_pca_data, <span class="fu">aes</span>(<span class="at">x =</span> PC1, <span class="at">y =</span> PC2, <span class="at">color =</span> treatment, <span class="at">shape =</span> person)) <span class="sc">+</span></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"control"</span> <span class="ot">=</span> <span class="st">"grey50"</span>, <span class="st">"treated"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>)) <span class="sc">+</span></span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"PC1 (41%)"</span>, <span class="at">y =</span> <span class="st">"PC2 (26%)"</span>, <span class="at">color =</span> <span class="st">"Treatment"</span>, <span class="at">shape =</span> <span class="st">"Person"</span>) <span class="sc">+</span></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>gene_pca_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">sample =</span> <span class="fu">colnames</span>(gene_matrix),</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">PC1 =</span> gene_pca<span class="sc">$</span>x[, <span class="dv">1</span>],</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">PC2 =</span> gene_pca<span class="sc">$</span>x[, <span class="dv">2</span>]</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate_wider_delim</span>(sample, <span class="at">delim =</span> <span class="st">"_"</span>, <span class="at">names =</span> <span class="fu">c</span>(<span class="st">"person"</span>, <span class="st">"treatment"</span>))</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gene_pca_data, <span class="fu">aes</span>(<span class="at">x =</span> PC1, <span class="at">y =</span> PC2, <span class="at">color =</span> treatment, <span class="at">shape =</span> person)) <span class="sc">+</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"control"</span> <span class="ot">=</span> <span class="st">"grey50"</span>, <span class="st">"treated"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>)) <span class="sc">+</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"PC1 (41%)"</span>, <span class="at">y =</span> <span class="st">"PC2 (26%)"</span>, <span class="at">color =</span> <span class="st">"Treatment"</span>, <span class="at">shape =</span> <span class="st">"Person"</span>) <span class="sc">+</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="many-variables_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" alt="PCA plot of 8 samples. The four control samples are on the left and the four treated samples on the right. The two samples from the same person are at about the same height" width="576"></p>
+<p><img src="many-variables_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" alt="PCA plot of 8 samples. The four control samples are on the left and the four treated samples on the right. The two samples from the same person are at about the same height" width="576"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>This plot tells you two things. The treatment makes the largest difference, because it separates the samples along PC1. The people are also different, because the two samples from the same person are at about the same place on PC2.</p>
+<p>Take a moment with this plot. What separates the samples from left to right? The treatment does, so it makes the largest difference. Now look at the shapes. The two samples from the same person are at about the same place on PC2, so the people are different too.</p>
 <p><strong>So the analysis must take the person into account.</strong> You compare treated and control cells from the same person, as in a paired test.</p>
-<section id="use-it-to-find-mistakes" class="level3" data-number="9.3.1">
-<h3 data-number="9.3.1" class="anchored" data-anchor-id="use-it-to-find-mistakes"><span class="header-section-number">9.3.1</span> Use It to Find Mistakes</h3>
+<section id="use-it-to-find-mistakes" class="level3" data-number="9.4.1">
+<h3 data-number="9.4.1" class="anchored" data-anchor-id="use-it-to-find-mistakes"><span class="header-section-number">9.4.1</span> Use It to Find Mistakes</h3>
 <p>Make this plot before anything else, and ask these questions.</p>
 <table class="caption-top table">
 <colgroup>
@@ -658,20 +725,20 @@ body_mass_g        0.55 -0.08  0.60  0.58</code></pre>
 <p>If the batches are mixed over your groups, you can adjust for them. If all the controls were done on Monday and all the treated samples on Tuesday, nothing can help you. This is why you randomise, as you learned in <a href="../sessions/stats-design.html">Design and Estimates</a>.</p>
 </section>
 </section>
-<section id="heatmaps" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="heatmaps"><span class="header-section-number">9.4</span> Heatmaps</h2>
+<section id="heatmaps" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="heatmaps"><span class="header-section-number">9.5</span> Heatmaps</h2>
 <p>A <strong>heatmap</strong> shows a table as colors. Here we take the 30 genes that vary the most.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pheatmap</span>(</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  gene_matrix[<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, ],</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">"row"</span>,</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"white"</span>, <span class="st">"#D55E00"</span>))(<span class="dv">50</span>),</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">fontsize =</span> <span class="dv">8</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pheatmap</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  gene_matrix[<span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, ],</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">"row"</span>,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"white"</span>, <span class="st">"#D55E00"</span>))(<span class="dv">50</span>),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">fontsize =</span> <span class="dv">8</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="many-variables_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" alt="Heatmap of 30 genes in 8 samples with trees that show the clustering. A group of genes is higher in the treated samples, and another group of nine genes is much lower in the two samples from person P4 than in the others" width="576"></p>
+<p><img src="many-variables_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" alt="Heatmap of 30 genes in 8 samples with trees that show the clustering. A group of genes is higher in the treated samples, and another group of nine genes is much lower in the two samples from person P4 than in the others" width="576"></p>
 </figure>
 </div>
 </div>
@@ -687,7 +754,7 @@ body_mass_g        0.55 -0.08  0.60  0.58</code></pre>
 <li><strong>A group of genes is orange in the treated samples.</strong> <code>FKBP5</code>, <code>KLF15</code> and <code>ZBTB16</code> are examples. They are known to react to steroids.</li>
 <li><strong>Nine genes at the top are blue in both samples from P4.</strong> Genes such as <code>UTY</code>, <code>DDX3Y</code> and <code>KDM5D</code> are on the Y chromosome, and <code>XIST</code>, near the bottom, is active only in cells with two X chromosomes. So the cells from P4 look like they came from a woman, and the others from men.</li>
 </ol>
-<p>The second pattern has nothing to do with the treatment, but it is very useful. Compare it with the sex in your sample list. Here they don’t agree. The description of the study in GEO says that all four donors were male. We can’t tell from the data why. The cells may have been mixed up, or the description may be wrong. In your own study, stop and find the reason before you go on.</p>
+<p>The second pattern has nothing to do with the treatment, but look at what it gave you. A heatmap has just told you the sex of the donors. Compare it with the sex in your sample list. Here they don’t agree. The description of the study in GEO says that all four donors were male. We can’t tell from the data why. The cells may have been mixed up, or the description may be wrong. In your own study, stop and find the reason before you go on.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -702,8 +769,8 @@ Important
 </div>
 </div>
 </section>
-<section id="what-these-methods-cant-do" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="what-these-methods-cant-do"><span class="header-section-number">9.5</span> What These Methods Can’t Do</h2>
+<section id="what-these-methods-cant-do" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="what-these-methods-cant-do"><span class="header-section-number">9.6</span> What These Methods Can’t Do</h2>
 <ul>
 <li><strong>They are not tests.</strong> A PCA plot has no p-value. If the groups look different, you still have to test it.</li>
 <li><strong>They always show something.</strong> Clustering makes groups even when the data is only noise.</li>
@@ -730,73 +797,50 @@ Important
 </div>
 </div>
 </section>
-<section id="exercise-9" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="exercise-9"><span class="header-section-number">9.6</span> Exercise 9</h2>
-<p>Use the measurements of <code>iris</code>, which comes with R. It has four measurements of 150 flowers from three species.</p>
+<section id="exercise-9b-a-heatmap-and-some-noise" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="exercise-9b-a-heatmap-and-some-noise"><span class="header-section-number">9.7</span> Exercise 9B: A Heatmap and Some Noise</h2>
 <ol type="1">
-<li>Which two measurements have the highest correlation?</li>
-<li>Make a PCA. How much of the variation do PC1 and PC2 show together?</li>
-<li>Plot PC1 and PC2 with a color for the species. Which species is the most different?</li>
-<li>Run the PCA again with only 20 random columns of noise, <code>matrix(rnorm(150 * 20), nrow = 150)</code>. How much does PC1 show now?</li>
+<li>We used the first 30 genes in <code>gene_matrix</code> for the heatmap. Make one with genes 31 to 60. Which samples are joined together, and what does that tell you?</li>
+<li>Look for the gene <code>EIF1AY</code> in your heatmap. Where have you seen this pattern before?</li>
+<li>Run a PCA with only 20 random columns of noise, <code>matrix(rnorm(150 * 20), nrow = 150)</code>. How much does PC1 show?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 9, click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 9B, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>flowers <span class="ot">&lt;-</span> iris <span class="sc">%&gt;%</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Species)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(flowers) <span class="sc">%&gt;%</span></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>             Sepal.Length Sepal.Width Petal.Length Petal.Width
-Sepal.Length         1.00       -0.12         0.87        0.82
-Sepal.Width         -0.12        1.00        -0.43       -0.37
-Petal.Length         0.87       -0.43         1.00        0.96
-Petal.Width          0.82       -0.37         0.96        1.00</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>iris_pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(flowers, <span class="at">scale. =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(iris_pca)<span class="sc">$</span>importance[<span class="dv">2</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>    PC1     PC2     PC3     PC4 
-0.72962 0.22851 0.03669 0.00518 </code></pre>
-</div>
-</div>
-<p>Petal length and petal width follow each other the most, with a correlation of 0.96. PC1 shows 73% and PC2 23%, so 96% together.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>iris <span class="sc">%&gt;%</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">PC1 =</span> iris_pca<span class="sc">$</span>x[, <span class="dv">1</span>], <span class="at">PC2 =</span> iris_pca<span class="sc">$</span>x[, <span class="dv">2</span>]) <span class="sc">%&gt;%</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> PC1, <span class="at">y =</span> PC2, <span class="at">color =</span> Species)) <span class="sc">+</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_brewer</span>(<span class="at">palette =</span> <span class="st">"Dark2"</span>) <span class="sc">+</span></span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"PC1 (73%)"</span>, <span class="at">y =</span> <span class="st">"PC2 (23%)"</span>) <span class="sc">+</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pheatmap</span>(</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  gene_matrix[<span class="dv">31</span><span class="sc">:</span><span class="dv">60</span>, ],</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale =</span> <span class="st">"row"</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"white"</span>, <span class="st">"#D55E00"</span>))(<span class="dv">50</span>),</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">fontsize =</span> <span class="dv">8</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="many-variables_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" alt="PCA plot of 150 iris flowers. Setosa is a separate group on one side, and versicolor and virginica are next to each other with some overlap" width="576"></p>
+<p><img src="many-variables_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" alt="Heatmap of genes 31 to 60 in 8 samples. The two samples from person P3 are on their own. The other six samples are split into three controls and three treated samples" width="576"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><em>Setosa</em> is the most different.</p>
+<p>The two samples from P3 are joined with each other and are different from the rest. The other six form two groups, the controls and the treated samples. So you see both things from the PCA plot again. The treatment matters, and so does the person.</p>
+<ol start="2" type="1">
+<li><code>EIF1AY</code> is blue in both samples from P4 and in nobody else. It is one more gene on the Y chromosome, and it tells the same story as <code>UTY</code> and <code>DDX3Y</code>.</li>
+</ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>noise <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">150</span> <span class="sc">*</span> <span class="dv">20</span>), <span class="at">nrow =</span> <span class="dv">150</span>)</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">prcomp</span>(noise, <span class="at">scale. =</span> <span class="cn">TRUE</span>))<span class="sc">$</span>importance[<span class="dv">2</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>noise <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">150</span> <span class="sc">*</span> <span class="dv">20</span>), <span class="at">nrow =</span> <span class="dv">150</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">prcomp</span>(noise, <span class="at">scale. =</span> <span class="cn">TRUE</span>))<span class="sc">$</span>importance[<span class="dv">2</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    PC1     PC2     PC3 
 0.08551 0.07758 0.07524 </code></pre>
@@ -807,8 +851,8 @@ Petal.Width          0.82       -0.37         0.96        1.00</code></pre>
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">9.7</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">9.8</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li>Start with an overview when you have many variables.</li>
@@ -822,6 +866,26 @@ Petal.Width          0.82       -0.37         0.96        1.00</code></pre>
 <p>Your variables are height in cm, weight in kg and blood sugar in mmol/L. Should you scale them before the PCA? <select class="webex-select"><option value="blank"></option><option value="answer">Yes, they have different units</option><option value="">No, never</option><option value="">Only if there are more than 100 samples</option></select></p>
 <p>In a PCA plot, the samples group by the day they were measured. What is this called? <select class="webex-select"><option value="blank"></option><option value="">A confidence interval</option><option value="answer">A batch effect</option><option value="">A loading</option></select></p>
 <p>True or false? If clustering gives two groups, there are two real groups in your data. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Without scaling, the variable with the largest numbers decides the plot, only because of its unit.</li>
+<li>The day changed the measurements. It has nothing to do with your question, but it can look like a result.</li>
+<li>Clustering always makes groups, also from pure noise. You need a test, or new data, to know if they are real.</li>
+</ol>
+</div>
+</div>
+</div>
 <p><strong>What’s next.</strong> Continue to <a href="../sessions/functions-loops.html">Functions and Repeated Work</a>, where you write your own functions and analyse many files at once.</p>
 <p>To see how genes are tested one by one, look at the case study <a href="https://sufyansuleman.github.io/R_research/case-studies/gene-expression.html">Gene Expression</a> in the third course.</p>
 

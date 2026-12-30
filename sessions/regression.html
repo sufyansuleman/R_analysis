@@ -379,13 +379,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#does-the-effect-differ-between-groups" id="toc-does-the-effect-differ-between-groups" class="nav-link" data-scroll-target="#does-the-effect-differ-between-groups"><span class="header-section-number">7.3.2</span> Does the Effect Differ between Groups?</a></li>
   </ul></li>
   <li><a href="#check-the-model" id="toc-check-the-model" class="nav-link" data-scroll-target="#check-the-model"><span class="header-section-number">7.4</span> Check the Model</a></li>
-  <li><a href="#when-the-result-is-yes-or-no" id="toc-when-the-result-is-yes-or-no" class="nav-link" data-scroll-target="#when-the-result-is-yes-or-no"><span class="header-section-number">7.5</span> When the Result Is Yes or No</a>
+  <li><a href="#exercise-7a-penguins-of-one-species" id="toc-exercise-7a-penguins-of-one-species" class="nav-link" data-scroll-target="#exercise-7a-penguins-of-one-species"><span class="header-section-number">7.5</span> Exercise 7A: Penguins of One Species</a></li>
+  <li><a href="#when-the-result-is-yes-or-no" id="toc-when-the-result-is-yes-or-no" class="nav-link" data-scroll-target="#when-the-result-is-yes-or-no"><span class="header-section-number">7.6</span> When the Result Is Yes or No</a>
   <ul class="collapse">
-  <li><a href="#odds-are-not-the-same-as-risk" id="toc-odds-are-not-the-same-as-risk" class="nav-link" data-scroll-target="#odds-are-not-the-same-as-risk"><span class="header-section-number">7.5.1</span> Odds Are Not the Same as Risk</a></li>
+  <li><a href="#odds-are-not-the-same-as-risk" id="toc-odds-are-not-the-same-as-risk" class="nav-link" data-scroll-target="#odds-are-not-the-same-as-risk"><span class="header-section-number">7.6.1</span> Odds Are Not the Same as Risk</a></li>
   </ul></li>
-  <li><a href="#report-a-regression" id="toc-report-a-regression" class="nav-link" data-scroll-target="#report-a-regression"><span class="header-section-number">7.6</span> Report a Regression</a></li>
-  <li><a href="#exercise-7" id="toc-exercise-7" class="nav-link" data-scroll-target="#exercise-7"><span class="header-section-number">7.7</span> Exercise 7</a></li>
-  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">7.8</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#report-a-regression" id="toc-report-a-regression" class="nav-link" data-scroll-target="#report-a-regression"><span class="header-section-number">7.7</span> Report a Regression</a></li>
+  <li><a href="#exercise-7b-smoking-and-diabetes" id="toc-exercise-7b-smoking-and-diabetes" class="nav-link" data-scroll-target="#exercise-7b-smoking-and-diabetes"><span class="header-section-number">7.8</span> Exercise 7B: Smoking and Diabetes</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">7.9</span> Summary &amp; Self-Check</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_analysis/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -432,7 +433,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p><strong>Data.</strong> You need <a href="../data/penguins.csv">penguins.csv</a>, <a href="../data/cohort.csv">cohort.csv</a>. The code below downloads them.</p>
 <p><strong>Before you start.</strong> Complete <a href="../sessions/stats-tests.html">Statistics 2, Choosing and Running Tests</a>.</p>
-<p><strong>Self-paced tip.</strong> This is a long session. Take a break after the section about adjusting, and do the rest another day.</p>
+<p><strong>Self-paced tip.</strong> This is a long session. Stop after Exercise 7A, and do the rest another day.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -500,10 +501,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>The last session was about groups. But many questions are not about groups. How much heavier is a penguin with longer flippers? How much does the blood pressure go up with age? For these you need regression. It can also do something a t-test can’t. It can compare smokers and non-smokers <strong>of the same age</strong>, and you will see why that matters.</p>
 <p><code>broom</code> turns the results of a model into a table. You already have it, because it is installed together with the tidyverse.</p>
 <section id="a-straight-line-through-your-data" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="a-straight-line-through-your-data"><span class="header-section-number">7.1</span> A Straight Line through Your Data</h2>
-<p>Do penguins with longer flippers weigh more? We begin with one species, the Gentoo penguins. Download the file. Type this in the console.</p>
+<p>Do penguins with longer flippers weigh more? You would probably say yes, so let’s ask a better question. How much more? We begin with one species, the Gentoo penguins. Download the file. Type this in the console.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://sufyansuleman.github.io/R_analysis/data/penguins.csv"</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(url, <span class="st">"data/penguins.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -545,7 +547,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Each row is a <strong>coefficient</strong>. This model has two.</p>
 <ul>
 <li><strong><code>flipper_length_mm</code></strong> is the slope. For each extra mm of flipper, the penguins are 54.6 g heavier on average (95% CI 44.7 to 64.6, n = 123 penguins).</li>
-<li><strong><code>(Intercept)</code></strong> is the mass when the flipper length is 0. No penguin has a flipper of 0 mm, so the number has no meaning here. This is normal.</li>
+<li><strong><code>(Intercept)</code></strong> is the mass when the flipper length is 0. Here it is -6787 g. A penguin can’t weigh less than nothing, but no penguin has a flipper of 0 mm either. The number has no meaning here, and this is normal.</li>
 </ul>
 <p>The slope has a unit, which is g per mm. Always think about what one unit means. One mm is a small step, so you could also say that 10 mm longer flippers go with 546 g more mass.</p>
 <section id="how-much-does-the-model-explain" class="level3" data-number="7.1.1">
@@ -576,7 +578,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 1 5229.67 4513.183 5946.157</code></pre>
 </div>
 </div>
-<p>Both give 5230 g, but the intervals answer different questions.</p>
+<p>Both give 5230 g, but the second interval is about ten times wider than the first. They answer different questions.</p>
 <ul>
 <li><strong>Confidence.</strong> Where is the <strong>mean</strong> of all penguins with this flipper length?</li>
 <li><strong>Prediction.</strong> Where will <strong>one new penguin</strong> be? This interval is much wider, because single animals vary a lot.</li>
@@ -586,7 +588,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="another-variable-can-change-the-answer" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="another-variable-can-change-the-answer"><span class="header-section-number">7.2</span> Another Variable Can Change the Answer</h2>
-<p>Now use all three species. Do penguins with longer bills also have deeper bills?</p>
+<p>Now use all three species. Do penguins with longer bills also have deeper bills? We make the same plot twice, once with all the penguins together and once with a line for each species. Look at both before you read on.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -614,7 +616,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>On the left the line goes <strong>down</strong>. On the right, inside each species, it goes <strong>up</strong>. The left plot is misleading because it mixes three species with different bills. This is called <strong>Simpson’s paradox</strong>.</p>
+<p>They are the same penguins, and still the line changes direction. On the left it goes <strong>down</strong>. On the right, inside each species, it goes <strong>up</strong>. The left plot is misleading because it mixes three species with different bills. This is called <strong>Simpson’s paradox</strong>.</p>
 <p>Add <code>species</code> to the model with <code>+</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(bill_depth_mm <span class="sc">~</span> bill_length_mm, <span class="at">data =</span> penguins) <span class="sc">%&gt;%</span></span>
@@ -688,7 +690,7 @@ $ diabetes &lt;chr&gt; "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "
 2 smokeryes      0.447    -3.15      4.04</code></pre>
 </div>
 </div>
-<p>The difference is only 0.4 mmHg (95% CI -3.1 to 4.0). It looks as if smoking doesn’t matter. But look at the ages.</p>
+<p>The difference is only 0.4 mmHg (95% CI -3.1 to 4.0). So smoking doesn’t matter for your blood pressure? Don’t tell anybody yet. Look at the ages first.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>cohort <span class="sc">%&gt;%</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(smoker) <span class="sc">%&gt;%</span></span>
@@ -719,7 +721,7 @@ $ diabetes &lt;chr&gt; "no", "no", "yes", "no", "no", "no", "no", "yes", "no", "
 5 bmi            0.802    0.516     1.09 </code></pre>
 </div>
 </div>
-<p>After adjusting, the blood pressure of smokers is 4.9 mmHg higher (95% CI 2.1 to 7.8, n = 300 people). We made this data on the computer and put in an effect of 3 mmHg, which is inside the interval.</p>
+<p>Now the blood pressure of smokers is 4.9 mmHg higher (95% CI 2.1 to 7.8, n = 300 people). The people are the same as before. We only asked a fairer question. We made this data on the computer and put in an effect of 3 mmHg, which is inside the interval.</p>
 <section id="which-variables-should-you-include" class="level3" data-number="7.3.1">
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="which-variables-should-you-include"><span class="header-section-number">7.3.1</span> Which Variables Should You Include?</h3>
 <p>Use what you know about the biology. Don’t let the p-values decide.</p>
@@ -800,7 +802,7 @@ Tip
 </section>
 <section id="check-the-model" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="check-the-model"><span class="header-section-number">7.4</span> Check the Model</h2>
-<p>R gives you an answer even when the model is wrong, so look at the residuals. A residual is the distance from a point to the line.</p>
+<p>R will never tell you that your model makes no sense. It gives you an answer anyway, so you must check it yourself. You do this with the residuals. A residual is the distance from a point to the line.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>adjusted_check <span class="ot">&lt;-</span> <span class="fu">augment</span>(adjusted)</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -870,16 +872,101 @@ Tip
 <p><code>abs()</code> removes the minus sign, so you get the largest residuals in both directions.</p>
 <p>The most important condition can’t be seen in a plot. <strong>The samples must be independent.</strong> If you measured the same person several times, or many cells from each mouse, use the mean or a mixed model, which you will learn in the next session.</p>
 </section>
-<section id="when-the-result-is-yes-or-no" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="when-the-result-is-yes-or-no"><span class="header-section-number">7.5</span> When the Result Is Yes or No</h2>
-<p>Blood pressure is a number. Diabetes is yes or no, and a straight line doesn’t work for that. Use <strong>logistic regression</strong> with <code>glm()</code> and <code>family = binomial</code>.</p>
+<section id="exercise-7a-penguins-of-one-species" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="exercise-7a-penguins-of-one-species"><span class="header-section-number">7.5</span> Exercise 7A: Penguins of One Species</h2>
+<p>Use the Adelie penguins.</p>
+<ol type="1">
+<li>Keep the Adelie penguins and remove the rows with a missing value in <code>flipper_length_mm</code>, <code>body_mass_g</code> or <code>sex</code>.</li>
+<li>How much does the body mass change for each mm of flipper length?</li>
+<li>Males are heavier than females. What do you think will happen to the slope when you add <code>sex</code> to the model? Write it down, then try it. Can you explain what you see?</li>
+<li>Check the second model with the two plots.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Exercise 7A, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>adelie <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> <span class="st">"Adelie"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(flipper_length_mm, body_mass_g, sex)</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(body_mass_g <span class="sc">~</span> flipper_length_mm, <span class="at">data =</span> adelie) <span class="sc">%&gt;%</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 4
+  term              estimate conf.low conf.high
+  &lt;chr&gt;                &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)        -2508.   -4459.     -557. 
+2 flipper_length_mm     32.7     22.4      42.9</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>adelie_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> flipper_length_mm <span class="sc">+</span> sex, <span class="at">data =</span> adelie)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>adelie_model <span class="sc">%&gt;%</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  term              estimate conf.low conf.high
+  &lt;chr&gt;                &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)          305.  -1188.      1799. 
+2 flipper_length_mm     16.3     8.37      24.3
+3 sexmale              599.    496.       703. </code></pre>
+</div>
+</div>
+<p>The slope gets much smaller, about half of what it was. Males are heavier and also have longer flippers. So a part of the first slope was a difference between males and females.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>adelie_check <span class="ot">&lt;-</span> <span class="fu">augment</span>(adelie_model)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>fitted_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(adelie_check, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted value"</span>, <span class="at">y =</span> <span class="st">"Residual"</span>) <span class="sc">+</span></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>qq_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(adelie_check, <span class="fu">aes</span>(<span class="at">sample =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_qq</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_qq_line</span>() <span class="sc">+</span></span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Expected if normal"</span>, <span class="at">y =</span> <span class="st">"Residual"</span>) <span class="sc">+</span></span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a>fitted_plot <span class="sc">+</span> qq_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="regression_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" alt="Two diagnostic plots for the Adelie model. The residuals show no strong pattern, and the points of the Q-Q plot are close to the straight line" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The points form two clouds because females and males have different body mass. Inside each cloud there is no strong pattern, so the model is suitable.</p>
+</div>
+</div>
+</div>
+<p>This is a good place to stop for today.</p>
+</section>
+<section id="when-the-result-is-yes-or-no" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="when-the-result-is-yes-or-no"><span class="header-section-number">7.6</span> When the Result Is Yes or No</h2>
+<p>Blood pressure is a number. Diabetes is yes or no, and a straight line doesn’t work for that. It would soon give somebody a risk of 120%, or less than 0. Use <strong>logistic regression</strong> with <code>glm()</code> and <code>family = binomial</code>.</p>
 <p>First make the result a factor with <code>"no"</code> first. The model then calculates the chance of <code>"yes"</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>cohort <span class="ot">&lt;-</span> cohort <span class="sc">%&gt;%</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">diabetes =</span> <span class="fu">factor</span>(diabetes, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"no"</span>, <span class="st">"yes"</span>)))</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>cohort <span class="sc">%&gt;%</span></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(diabetes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>cohort <span class="ot">&lt;-</span> cohort <span class="sc">%&gt;%</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">diabetes =</span> <span class="fu">factor</span>(diabetes, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"no"</span>, <span class="st">"yes"</span>)))</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>cohort <span class="sc">%&gt;%</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(diabetes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 2
   diabetes     n
@@ -887,11 +974,11 @@ Tip
 1 no         253
 2 yes         47</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>diabetes_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(diabetes <span class="sc">~</span> age <span class="sc">+</span> sex <span class="sc">+</span> bmi,</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>                      <span class="at">data =</span> cohort, <span class="at">family =</span> binomial)</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(diabetes_model, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>diabetes_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(diabetes <span class="sc">~</span> age <span class="sc">+</span> sex <span class="sc">+</span> bmi,</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>                      <span class="at">data =</span> cohort, <span class="at">family =</span> binomial)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(diabetes_model, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 4
   term        estimate   conf.low conf.high
@@ -926,19 +1013,19 @@ Tip
 </tbody>
 </table>
 <p>For each extra unit of BMI, the odds of diabetes are 1.20 times as high, or 20% higher (95% CI 1.11 to 1.31), for people of the same age and sex. The interval for sex goes from 0.42 to 1.60 and contains 1, so we can’t say if there is a difference between men and women.</p>
-<section id="odds-are-not-the-same-as-risk" class="level3" data-number="7.5.1">
-<h3 data-number="7.5.1" class="anchored" data-anchor-id="odds-are-not-the-same-as-risk"><span class="header-section-number">7.5.1</span> Odds Are Not the Same as Risk</h3>
+<section id="odds-are-not-the-same-as-risk" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="odds-are-not-the-same-as-risk"><span class="header-section-number">7.6.1</span> Odds Are Not the Same as Risk</h3>
 <p>If 20 of 100 people get sick, the <strong>risk</strong> is 20 / 100 = 0.20. The <strong>odds</strong> are 20 / 80 = 0.25. The two are close when a disease is rare and very different when it is common. So don’t write “20% higher risk” when you have an odds ratio.</p>
 <p>It is often easier to show the predicted risk.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>people <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">60</span>),</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sex =</span> <span class="st">"female"</span>,</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">bmi =</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">32</span>)</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>people <span class="sc">%&gt;%</span></span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">risk =</span> <span class="fu">predict</span>(diabetes_model, people, <span class="at">type =</span> <span class="st">"response"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>people <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">60</span>),</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sex =</span> <span class="st">"female"</span>,</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">bmi =</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">32</span>)</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>people <span class="sc">%&gt;%</span></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">risk =</span> <span class="fu">predict</span>(diabetes_model, people, <span class="at">type =</span> <span class="st">"response"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
     age sex      bmi  risk
@@ -963,8 +1050,8 @@ Note
 </div>
 </section>
 </section>
-<section id="report-a-regression" class="level2" data-number="7.6">
-<h2 data-number="7.6" class="anchored" data-anchor-id="report-a-regression"><span class="header-section-number">7.6</span> Report a Regression</h2>
+<section id="report-a-regression" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="report-a-regression"><span class="header-section-number">7.7</span> Report a Regression</h2>
 <p>Say which variables you adjusted for, and give the estimate with its unit and interval.</p>
 <blockquote class="blockquote">
 <p>Smokers had a 4.9 mmHg higher systolic blood pressure than non-smokers (95% CI 2.1 to 7.8, p &lt; 0.001, linear regression adjusted for age, sex and BMI, n = 300).</p>
@@ -974,7 +1061,7 @@ Note
 </blockquote>
 <p>R removes rows with missing values without asking. Use <code>nobs()</code> to see how many rows the model used.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nobs</span>(adjusted)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nobs</span>(adjusted)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 300</code></pre>
 </div>
@@ -1000,96 +1087,28 @@ Note
 </div>
 </div>
 </section>
-<section id="exercise-7" class="level2" data-number="7.7">
-<h2 data-number="7.7" class="anchored" data-anchor-id="exercise-7"><span class="header-section-number">7.7</span> Exercise 7</h2>
-<p><strong>Part A.</strong> Use the Adelie penguins.</p>
+<section id="exercise-7b-smoking-and-diabetes" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="exercise-7b-smoking-and-diabetes"><span class="header-section-number">7.8</span> Exercise 7B: Smoking and Diabetes</h2>
+<p>Use the cohort.</p>
 <ol type="1">
-<li>Keep the Adelie penguins and remove the rows with a missing value in <code>flipper_length_mm</code>, <code>body_mass_g</code> or <code>sex</code>.</li>
-<li>How much does the body mass change for each mm of flipper length?</li>
-<li>Add <code>sex</code> to the model. What happens to the slope, and why?</li>
-<li>Check the second model with the two plots.</li>
-</ol>
-<p><strong>Part B.</strong> Use the cohort.</p>
-<ol start="5" type="1">
 <li>Is smoking associated with diabetes? Fit a logistic regression with only <code>smoker</code>.</li>
 <li>Add <code>age</code> to the model. What happens to the odds ratio?</li>
 <li>What can you say about smoking and diabetes from this data?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 7, click to see solution
+<span class="screen-reader-only">Tip</span>Exercise 7B, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Part A</strong></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>adelie <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> <span class="st">"Adelie"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(flipper_length_mm, body_mass_g, sex)</span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
-<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(body_mass_g <span class="sc">~</span> flipper_length_mm, <span class="at">data =</span> adelie) <span class="sc">%&gt;%</span></span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 4
-  term              estimate conf.low conf.high
-  &lt;chr&gt;                &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept)        -2508.   -4459.     -557. 
-2 flipper_length_mm     32.7     22.4      42.9</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>adelie_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> flipper_length_mm <span class="sc">+</span> sex, <span class="at">data =</span> adelie)</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>adelie_model <span class="sc">%&gt;%</span></span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 4
-  term              estimate conf.low conf.high
-  &lt;chr&gt;                &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept)          305.  -1188.      1799. 
-2 flipper_length_mm     16.3     8.37      24.3
-3 sexmale              599.    496.       703. </code></pre>
-</div>
-</div>
-<p>The slope gets much smaller, about half of what it was. Males are heavier and also have longer flippers. So a part of the first slope was a difference between males and females.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>adelie_check <span class="ot">&lt;-</span> <span class="fu">augment</span>(adelie_model)</span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>fitted_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(adelie_check, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted value"</span>, <span class="at">y =</span> <span class="st">"Residual"</span>) <span class="sc">+</span></span>
-<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span>
-<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>qq_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(adelie_check, <span class="fu">aes</span>(<span class="at">sample =</span> .resid)) <span class="sc">+</span></span>
-<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_qq</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_qq_line</span>() <span class="sc">+</span></span>
-<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Expected if normal"</span>, <span class="at">y =</span> <span class="st">"Residual"</span>) <span class="sc">+</span></span>
-<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span>
-<span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a>fitted_plot <span class="sc">+</span> qq_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="regression_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" alt="Two diagnostic plots for the Adelie model. The residuals show no strong pattern, and the points of the Q-Q plot are close to the straight line" width="768"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The points form two clouds because females and males have different body mass. Inside each cloud there is no strong pattern, so the model is suitable.</p>
-<p><strong>Part B</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1</span></span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">glm</span>(diabetes <span class="sc">~</span> smoker, <span class="at">data =</span> cohort, <span class="at">family =</span> binomial) <span class="sc">%&gt;%</span></span>
 <span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1100,7 +1119,7 @@ Note
 1 (Intercept)    0.193    0.133     0.271
 2 smokeryes      0.866    0.400     1.75 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 6</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2</span></span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">glm</span>(diabetes <span class="sc">~</span> smoker <span class="sc">+</span> age, <span class="at">data =</span> cohort, <span class="at">family =</span> binomial) <span class="sc">%&gt;%</span></span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1114,15 +1133,15 @@ Note
 </div>
 </div>
 <p>The odds ratio changes from 0.87 to 1.18, because the smokers are younger.</p>
-<ol start="7" type="1">
+<ol start="3" type="1">
 <li>Not much. After adjusting for age, the interval goes from 0.53 to 2.49. Smoking could halve the odds or more than double them. This is not evidence that smoking has no effect. The study is too small to answer the question.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="summary-self-check" class="level2" data-number="7.8">
-<h2 data-number="7.8" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">7.8</span> Summary &amp; Self-Check</h2>
+<section id="summary-self-check" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">7.9</span> Summary &amp; Self-Check</h2>
 <p><strong>Main points</strong></p>
 <ul>
 <li><code>lm()</code> is for a result that is a number, and <code>glm()</code> with <code>family = binomial</code> is for yes or no.</li>
@@ -1136,6 +1155,27 @@ Note
 <p>The odds ratio is 0.90 with a 95% CI from 0.60 to 1.35. What can you say? <select class="webex-select"><option value="blank"></option><option value="">The treatment lowers the odds by 10%</option><option value="">The treatment has no effect</option><option value="answer">The data can’t tell if the odds are higher or lower</option></select></p>
 <p>You study a diet and blood sugar. The diet makes people lose weight, and that lowers the blood sugar. You want the total effect of the diet. Should you adjust for the weight loss? <select class="webex-select"><option value="blank"></option><option value="">Yes, always adjust for everything</option><option value="answer">No, it is a part of the effect</option><option value="">Only if p is below 0.05</option></select></p>
 <p>True or false? A low R squared means that the slope is not important. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The slope is for one year, so 10 years give 10 times 2.5.</li>
+<li>The interval goes from 0.60 to 1.35. It contains lower odds, no difference and higher odds.</li>
+<li>The weight loss is one of the ways in which the diet works. If you adjust for it, you take away a part of the effect you want to measure.</li>
+<li>R squared tells you how much of the variation is explained. A slope can matter a lot even when many other things also affect the result.</li>
+</ol>
+</div>
+</div>
+</div>
 <p><strong>What’s next.</strong> Continue to <a href="../sessions/repeated-measurements.html">Repeated Measurements</a>, where you learn what to do when you measure the same person or animal many times.</p>
 
 
