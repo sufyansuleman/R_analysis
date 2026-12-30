@@ -36,7 +36,7 @@ Read it twice.
 | `separate_wider_delim()` | Splits one column into several |
 | `str_detect()` | Asks if a text contains a word |
 | `case_when()` | Makes groups from several conditions |
-| `unique()` and `sort()` | Show the different values, in order |
+| `unique()` and `sort()` | Show the different values in order, without the pipe |
 | `na_if()` | Changes a value, such as -99, to missing |
 | `replace_na()` | Changes missing values to another value |
 | `across()` | Does the same thing to several columns |
@@ -258,12 +258,17 @@ Two patients have no blood pressure, so we don't know. `if_else()` gives `NA` fo
 
 ## Find the Hidden Missing Values
 
-CRP is a blood test for inflammation. It should be a number, so why is it text? Look at all the different values. `unique()`
-shows each value once, and `sort()` puts them in order.
+CRP is a blood test for inflammation. It should be a number, so why is it text? Look at all the different values.
 
 ```{r}
-sort(unique(visits$crp))
+visits %>%
+  distinct(crp) %>%
+  arrange(crp) %>%
+  pull(crp)
 ```
+
+`distinct()` keeps each value once and `arrange()` puts them in order. `pull()` takes the column out as a vector, so R prints all the
+values. A table would show only the first ten.
 
 They are sorted as text and not as numbers, so the order looks odd. Read through them slowly. Which two don't belong there?
 
@@ -271,6 +276,23 @@ Did you find `-99` and `<0.8`? They have nothing to do with each other.
 
 -   **`-99` means missing.** Nobody can have a negative CRP. If you don't change it, R uses it as a real number and your mean will be too low.
 -   **`<0.8` is not missing.** The value is lower than the machine can measure. This is called the **limit of detection**.
+
+::: {.callout-note title="Two ways to write the same thing"}
+You will also see code like this, in other courses, in old scripts and in answers on the internet.
+
+```{r}
+sort(unique(visits$crp))
+```
+
+This is **base R**, which means R without any extra packages. You read it from the inside and out. `visits$crp` takes the column, `unique()`
+keeps each value once, and `sort()` puts them in order. The version with the pipe does the same steps, but you read it from top to bottom.
+
+Look closely and you will see that `<0.8` has moved. The two functions have different rules for where a sign such as `<` belongs. The values
+are the same.
+
+Which one should you use? Both are correct. In this course we write with the pipe, because it is easier to read when there are many steps. For
+a quick look in the console, the short one is fine. What matters is that you can read both.
+:::
 
 Use `na_if()` for the first one. For the second, a common and simple choice is to use half of the limit.
 
