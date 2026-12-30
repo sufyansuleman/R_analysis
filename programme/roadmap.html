@@ -376,31 +376,24 @@ flowchart TD
 
     subgraph M1["Data and Figures"]
         direction LR
-        S1["1. Organising Research Data"] --&gt; S2["2. Reshaping &amp; Joining"] --&gt; S3["3. Dates, Text &amp; Missing Values"] --&gt; S4["4. Plots for Papers"]
+        S1["1. Organising&lt;br&gt;Research Data"] --&gt; S2["2. Reshaping&lt;br&gt;&amp; Joining"] --&gt; S3["3. Dates, Text&lt;br&gt;&amp; Missing Values"] --&gt; S4["4. Plots&lt;br&gt;for Papers"]
     end
 
     M1 --&gt; M2
 
     subgraph M2["Statistics"]
         direction LR
-        S5["5. Design &amp; Estimates"] --&gt; S6["6. Choosing &amp; Running Tests"] --&gt; S7["7. Regression"]
+        S5["5. Design&lt;br&gt;&amp; Estimates"] --&gt; S6["6. Choosing &amp;&lt;br&gt;Running Tests"] --&gt; S7["7. Regression"] --&gt; S8["8. Repeated&lt;br&gt;Measurements"] --&gt; S9["9. Many Variables&lt;br&gt;at Once"]
     end
 
     M2 --&gt; M3
 
-    subgraph M3["More Statistics"]
+    subgraph M3["Workflow and Project"]
         direction LR
-        S8["8. Repeated Measurements"] --&gt; S9["9. Many Variables at Once"]
+        S10["10. Functions &amp;&lt;br&gt;Repeated Work"] --&gt; S11["11. Reproducible&lt;br&gt;Research"] --&gt; S12["12. Final&lt;br&gt;Project"]
     end
 
-    M3 --&gt; M4
-
-    subgraph M4["Workflow and Project"]
-        direction LR
-        S10["10. Functions &amp; Repeated Work"] --&gt; S11["11. Reproducible Research"] --&gt; S12["12. Final Project"]
-    end
-
-    M4 --&gt; M5(["Next course, Research with R"])
+    M3 --&gt; M4(["Next course, Research with R"])
 </pre>
 </div>
 <p></p></figure><p></p>

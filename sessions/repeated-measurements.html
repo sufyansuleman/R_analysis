@@ -908,6 +908,7 @@ mean in group 1 mean in group 3
 </tbody>
 </table>
 <p>You need enough groups to estimate how different they are. With only a few mice, use way 1.</p>
+<p>Be careful with the first fix. <code>(1 | child)</code> tells R that all children in a group grow at the same speed. If they don’t, the confidence interval for the growth can become too narrow, and you look more certain than you are. So compare the result with way 1, with one slope for each child.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

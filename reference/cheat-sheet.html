@@ -533,6 +533,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>(body_mass_g, sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Sign</th>
@@ -550,13 +554,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><code>&amp;</code></td>
-<td>And</td>
+<td>And, both must be true</td>
 </tr>
 <tr class="even">
+<td><code>|</code></td>
+<td>Or, one of them is enough. It also works inside the text in <code>str_detect()</code>, such as <code>"never|no"</code></td>
+</tr>
+<tr class="odd">
 <td><code>%in%</code></td>
 <td>Is one of</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>is.na()</code> and <code>!is.na()</code></td>
 <td>Is missing and is not missing</td>
 </tr>
