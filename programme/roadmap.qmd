@@ -10,31 +10,24 @@ flowchart TD
 
     subgraph M1["Data and Figures"]
         direction LR
-        S1["1. Organising Research Data"] --> S2["2. Reshaping & Joining"] --> S3["3. Dates, Text & Missing Values"] --> S4["4. Plots for Papers"]
+        S1["1. Organising<br>Research Data"] --> S2["2. Reshaping<br>& Joining"] --> S3["3. Dates, Text<br>& Missing Values"] --> S4["4. Plots<br>for Papers"]
     end
 
     M1 --> M2
 
     subgraph M2["Statistics"]
         direction LR
-        S5["5. Design & Estimates"] --> S6["6. Choosing & Running Tests"] --> S7["7. Regression"]
+        S5["5. Design<br>& Estimates"] --> S6["6. Choosing &<br>Running Tests"] --> S7["7. Regression"] --> S8["8. Repeated<br>Measurements"] --> S9["9. Many Variables<br>at Once"]
     end
 
     M2 --> M3
 
-    subgraph M3["More Statistics"]
+    subgraph M3["Workflow and Project"]
         direction LR
-        S8["8. Repeated Measurements"] --> S9["9. Many Variables at Once"]
+        S10["10. Functions &<br>Repeated Work"] --> S11["11. Reproducible<br>Research"] --> S12["12. Final<br>Project"]
     end
 
-    M3 --> M4
-
-    subgraph M4["Workflow and Project"]
-        direction LR
-        S10["10. Functions & Repeated Work"] --> S11["11. Reproducible Research"] --> S12["12. Final Project"]
-    end
-
-    M4 --> M5(["Next course, Research with R"])
+    M3 --> M4(["Next course, Research with R"])
 ```
 
 ## Data and Figures

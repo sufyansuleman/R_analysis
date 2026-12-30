@@ -336,6 +336,9 @@ child. What would you do with them? The same as with any extreme value. Look at 
 
 You need enough groups to estimate how different they are. With only a few mice, use way 1.
 
+Be careful with the first fix. `(1 | child)` tells R that all children in a group grow at the same speed. If they don't, the confidence
+interval for the growth can become too narrow, and you look more certain than you are. So compare the result with way 1, with one slope for each child.
+
 ::: callout-note
 **Yes or no at each visit.** If the result is a category, such as sick or not sick, use `glmer()` with `family = binomial`. It is more difficult, so ask for
 help the first time.

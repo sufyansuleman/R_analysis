@@ -108,7 +108,8 @@ penguins %>% drop_na(body_mass_g, sex)
 |---|---|
 | `==` and `!=` | Equal and not equal |
 | `>`, `<`, `>=`, `<=` | Larger, smaller, or equal |
-| `&` | And |
+| `&` | And, both must be true |
+| `|` | Or, one of them is enough. It also works inside the text in `str_detect()`, such as `"never|no"` |
 | `%in%` | Is one of |
 | `is.na()` and `!is.na()` | Is missing and is not missing |
 
