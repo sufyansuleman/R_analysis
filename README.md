@@ -38,21 +38,11 @@ basics of R. It has 12 sessions and 3 reference pages, and takes about 17 hours.
 The reference pages are [Which Test Should I Use?](reference/which-test.qmd), [Cheat Sheet](reference/cheat-sheet.qmd) and
 [Write Up Your Results](reference/writing-results.qmd).
 
-## Running the Book Locally
+## How to Use This Course
 
-1. Clone this repository and open `R_analysis.Rproj` in RStudio.
-2. Install the required packages.
-
-   ```r
-   install.packages(c(
-     "here", "tidyverse", "usethis", "webexercises", "knitr",
-     "rmarkdown", "readxl", "janitor", "patchwork", "broom",
-     "lmerTest", "broom.mixed", "pheatmap"
-   ))
-   ```
-
-3. Install [Quarto](https://quarto.org/docs/get-started/), then run `quarto preview` for a live preview or `quarto render`
-   to build the site in `_book/`.
+Read the [course online](https://sufyansuleman.github.io/R_analysis/) and do the work alongside it in RStudio. You don't need to
+download this repository. [Before You Start](https://sufyansuleman.github.io/R_analysis/programme/before-you-start.html) shows you
+what to install.
 
 ## Project Structure
 
