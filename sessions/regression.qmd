@@ -26,8 +26,8 @@ knitr::opts_knit$set(root.dir = here::here())
 **Before you start.** Complete [Statistics 2, Choosing and Running
 Tests](stats-tests.qmd).
 
-**Self-paced tip.** This is a long session. Take a break after the
-section about adjusting, and do the rest another day.
+**Self-paced tip.** This is a long session. Stop after Exercise 7A, and do
+the rest another day.
 :::
 
 ::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
@@ -52,13 +52,19 @@ library(tidyverse)
 library(broom)
 ```
 
+The last session was about groups. But many questions are not about groups. How much heavier is
+a penguin with longer flippers? How much does the blood pressure go up with age? For these you
+need regression. It can also do something a t-test can't. It can compare smokers and
+non-smokers **of the same age**, and you will see why that matters.
+
 `broom` turns the results of a model into a table. You already have it, because it is
 installed together with the tidyverse.
 
 ## A Straight Line through Your Data
 
-Do penguins with longer flippers weigh more? We begin with one species, the Gentoo
-penguins. Download the file. Type this in the console.
+Do penguins with longer flippers weigh more? You would probably say yes, so let's ask a better
+question. How much more? We begin with one species, the Gentoo penguins. Download the file. Type
+this in the console.
 
 ```{r}
 #| eval: false
@@ -100,8 +106,9 @@ Each row is a **coefficient**. This model has two.
 
 -   **`flipper_length_mm`** is the slope. For each extra mm of flipper, the penguins are
     54.6 g heavier on average (95% CI 44.7 to 64.6, n = 123 penguins).
--   **`(Intercept)`** is the mass when the flipper length is 0. No penguin has a flipper
-    of 0 mm, so the number has no meaning here. This is normal.
+-   **`(Intercept)`** is the mass when the flipper length is 0. Here it is -6787 g. A penguin
+    can't weigh less than nothing, but no penguin has a flipper of 0 mm either. The number has
+    no meaning here, and this is normal.
 
 The slope has a unit, which is g per mm. Always think about what one unit means. One mm
 is a small step, so you could also say that 10 mm longer flippers go with 546 g more
@@ -130,7 +137,8 @@ predict(flipper_model, new_penguin, interval = "confidence")
 predict(flipper_model, new_penguin, interval = "prediction")
 ```
 
-Both give 5230 g, but the intervals answer different questions.
+Both give 5230 g, but the second interval is about ten times wider than the first. They answer
+different questions.
 
 -   **Confidence.** Where is the **mean** of all penguins with this flipper length?
 -   **Prediction.** Where will **one new penguin** be? This interval is much wider,
@@ -141,7 +149,9 @@ the model knows nothing about a flipper of 150 mm.
 
 ## Another Variable Can Change the Answer
 
-Now use all three species. Do penguins with longer bills also have deeper bills?
+Now use all three species. Do penguins with longer bills also have deeper bills? We make the
+same plot twice, once with all the penguins together and once with a line for each species.
+Look at both before you read on.
 
 ```{r}
 #| message: false
@@ -169,9 +179,9 @@ by_species <- ggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm,
 all_together + by_species
 ```
 
-On the left the line goes **down**. On the right, inside each species, it goes **up**.
-The left plot is misleading because it mixes three species with different bills. This is
-called **Simpson's paradox**.
+They are the same penguins, and still the line changes direction. On the left it goes **down**.
+On the right, inside each species, it goes **up**. The left plot is misleading because it mixes
+three species with different bills. This is called **Simpson's paradox**.
 
 Add `species` to the model with `+`.
 
@@ -230,8 +240,8 @@ lm(sbp ~ smoker, data = cohort) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
-The difference is only 0.4 mmHg (95% CI -3.1 to 4.0). It looks as if smoking doesn't
-matter. But look at the ages.
+The difference is only 0.4 mmHg (95% CI -3.1 to 4.0). So smoking doesn't matter for your blood
+pressure? Don't tell anybody yet. Look at the ages first.
 
 ```{r}
 cohort %>%
@@ -252,9 +262,9 @@ tidy(adjusted, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
 ```
 
-After adjusting, the blood pressure of smokers is 4.9 mmHg higher (95% CI 2.1 to 7.8, n =
-300 people). We made this data on the computer and put in an effect of 3 mmHg, which is
-inside the interval.
+Now the blood pressure of smokers is 4.9 mmHg higher (95% CI 2.1 to 7.8, n = 300 people). The
+people are the same as before. We only asked a fairer question. We made this data on the
+computer and put in an effect of 3 mmHg, which is inside the interval.
 
 ### Which Variables Should You Include?
 
@@ -304,8 +314,9 @@ than to study one effect.
 
 ## Check the Model
 
-R gives you an answer even when the model is wrong, so look at the residuals. A residual is
-the distance from a point to the line.
+R will never tell you that your model makes no sense. It gives you an answer anyway, so you must
+check it yourself. You do this with the residuals. A residual is the distance from a point to the
+line.
 
 ```{r}
 #| fig-width: 8
@@ -353,10 +364,73 @@ The most important condition can't be seen in a plot. **The samples must be inde
 If you measured the same person several times, or many cells from each mouse, use the mean
 or a mixed model, which you will learn in the next session.
 
+## Exercise 7A: Penguins of One Species
+
+Use the Adelie penguins.
+
+1.  Keep the Adelie penguins and remove the rows with a missing value in
+    `flipper_length_mm`, `body_mass_g` or `sex`.
+2.  How much does the body mass change for each mm of flipper length?
+3.  Males are heavier than females. What do you think will happen to the slope when you add
+    `sex` to the model? Write it down, then try it. Can you explain what you see?
+4.  Check the second model with the two plots.
+
+::: {.callout-tip collapse="true" title="Exercise 7A, click to see solution"}
+```{r}
+# 1
+adelie <- penguins %>%
+  filter(species == "Adelie") %>%
+  drop_na(flipper_length_mm, body_mass_g, sex)
+
+# 2
+lm(body_mass_g ~ flipper_length_mm, data = adelie) %>%
+  tidy(conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high)
+
+# 3
+adelie_model <- lm(body_mass_g ~ flipper_length_mm + sex, data = adelie)
+
+adelie_model %>%
+  tidy(conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high)
+```
+
+The slope gets much smaller, about half of what it was. Males are heavier and also have
+longer flippers. So a part of the first slope was a difference between males and females.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-alt: "Two diagnostic plots for the Adelie model. The residuals show no strong pattern, and the points of the Q-Q plot are close to the straight line"
+# 4
+adelie_check <- augment(adelie_model)
+
+fitted_plot <- ggplot(adelie_check, aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.5) +
+  geom_hline(yintercept = 0) +
+  labs(x = "Fitted value", y = "Residual") +
+  theme_classic()
+
+qq_plot <- ggplot(adelie_check, aes(sample = .resid)) +
+  geom_qq(alpha = 0.5) +
+  geom_qq_line() +
+  labs(x = "Expected if normal", y = "Residual") +
+  theme_classic()
+
+fitted_plot + qq_plot
+```
+
+The points form two clouds because females and males have different body mass. Inside each
+cloud there is no strong pattern, so the model is suitable.
+:::
+
+This is a good place to stop for today.
+
 ## When the Result Is Yes or No
 
-Blood pressure is a number. Diabetes is yes or no, and a straight line doesn't work for
-that. Use **logistic regression** with `glm()` and `family = binomial`.
+Blood pressure is a number. Diabetes is yes or no, and a straight line doesn't work for that. It
+would soon give somebody a risk of 120%, or less than 0. Use **logistic regression** with `glm()`
+and `family = binomial`.
 
 First make the result a factor with `"no"` first. The model then calculates the chance of
 `"yes"`.
@@ -443,81 +517,22 @@ nobs(adjusted)
     different people. Check with `nobs()`.
 :::
 
-## Exercise 7
+## Exercise 7B: Smoking and Diabetes
 
-**Part A.** Use the Adelie penguins.
+Use the cohort.
 
-1.  Keep the Adelie penguins and remove the rows with a missing value in
-    `flipper_length_mm`, `body_mass_g` or `sex`.
-2.  How much does the body mass change for each mm of flipper length?
-3.  Add `sex` to the model. What happens to the slope, and why?
-4.  Check the second model with the two plots.
+1.  Is smoking associated with diabetes? Fit a logistic regression with only `smoker`.
+2.  Add `age` to the model. What happens to the odds ratio?
+3.  What can you say about smoking and diabetes from this data?
 
-**Part B.** Use the cohort.
-
-5.  Is smoking associated with diabetes? Fit a logistic regression with only `smoker`.
-6.  Add `age` to the model. What happens to the odds ratio?
-7.  What can you say about smoking and diabetes from this data?
-
-::: {.callout-tip collapse="true" title="Exercise 7, click to see solution"}
-**Part A**
-
+::: {.callout-tip collapse="true" title="Exercise 7B, click to see solution"}
 ```{r}
 # 1
-adelie <- penguins %>%
-  filter(species == "Adelie") %>%
-  drop_na(flipper_length_mm, body_mass_g, sex)
-
-# 2
-lm(body_mass_g ~ flipper_length_mm, data = adelie) %>%
-  tidy(conf.int = TRUE) %>%
-  select(term, estimate, conf.low, conf.high)
-
-# 3
-adelie_model <- lm(body_mass_g ~ flipper_length_mm + sex, data = adelie)
-
-adelie_model %>%
-  tidy(conf.int = TRUE) %>%
-  select(term, estimate, conf.low, conf.high)
-```
-
-The slope gets much smaller, about half of what it was. Males are heavier and also have
-longer flippers. So a part of the first slope was a difference between males and females.
-
-```{r}
-#| fig-width: 8
-#| fig-height: 4
-#| fig-alt: "Two diagnostic plots for the Adelie model. The residuals show no strong pattern, and the points of the Q-Q plot are close to the straight line"
-# 4
-adelie_check <- augment(adelie_model)
-
-fitted_plot <- ggplot(adelie_check, aes(x = .fitted, y = .resid)) +
-  geom_point(alpha = 0.5) +
-  geom_hline(yintercept = 0) +
-  labs(x = "Fitted value", y = "Residual") +
-  theme_classic()
-
-qq_plot <- ggplot(adelie_check, aes(sample = .resid)) +
-  geom_qq(alpha = 0.5) +
-  geom_qq_line() +
-  labs(x = "Expected if normal", y = "Residual") +
-  theme_classic()
-
-fitted_plot + qq_plot
-```
-
-The points form two clouds because females and males have different body mass. Inside each
-cloud there is no strong pattern, so the model is suitable.
-
-**Part B**
-
-```{r}
-# 5
 glm(diabetes ~ smoker, data = cohort, family = binomial) %>%
   tidy(exponentiate = TRUE, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
 
-# 6
+# 2
 glm(diabetes ~ smoker + age, data = cohort, family = binomial) %>%
   tidy(exponentiate = TRUE, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high)
@@ -525,7 +540,7 @@ glm(diabetes ~ smoker + age, data = cohort, family = binomial) %>%
 
 The odds ratio changes from 0.87 to 1.18, because the smokers are younger.
 
-7. Not much. After adjusting for age, the interval goes from 0.53 to 2.49. Smoking could
+3.  Not much. After adjusting for age, the interval goes from 0.53 to 2.49. Smoking could
     halve the odds or more than double them. This is not evidence that smoking has no effect.
     The study is too small to answer the question.
 :::
@@ -556,6 +571,13 @@ sugar. You want the total effect of the diet. Should you adjust for the weight l
 
 True or false? A low R squared means that the slope is not important.
 `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  The slope is for one year, so 10 years give 10 times 2.5.
+2.  The interval goes from 0.60 to 1.35. It contains lower odds, no difference and higher odds.
+3.  The weight loss is one of the ways in which the diet works. If you adjust for it, you take away a part of the effect you want to measure.
+4.  R squared tells you how much of the variation is explained. A slope can matter a lot even when many other things also affect the result.
+:::
 
 **What's next.** Continue to [Repeated Measurements](repeated-measurements.qmd), where you learn what
 to do when you measure the same person or animal many times.

@@ -27,7 +27,10 @@ Running Tests](stats-tests.qmd) and [Repeated Measurements](repeated-measurement
 **Self-paced tip.** Work for at least 20 minutes on each part before you open the solution. Your code may look different and still be right.
 :::
 
-Now you do everything yourself. There is one study, one messy file and one report.
+Now it is your turn. There is one study, one messy file and one report, and this time nobody tells you which function to use.
+
+You will get stuck somewhere, and that is how it should be. When it happens, go back to the session about that step before you open the
+solution. You will do the same with your own data, where there is no solution to open.
 
 ## The Study
 
@@ -64,7 +67,7 @@ url <- "https://sufyansuleman.github.io/R_analysis/data/mouse_diet.xlsx"
 download.file(url, "data_raw/mouse_diet.xlsx", mode = "wb")
 ```
 
-## Part 1, Plan
+## Part 1: Plan
 
 Before you open the data, write down the answers to these questions in your document.
 
@@ -81,7 +84,7 @@ Before you open the data, write down the answers to these questions in your docu
 4.  They have no glucose value, so they are not in the main analysis. Say how many died in each group. They can still be in the mixed model with the weights they have.
 :::
 
-## Part 2, Clean and Join
+## Part 2: Clean and Join
 
 1.  Read the three sheets. How many lines must you skip in each?
 2.  Clean the names, the diets, the IDs and the numbers.
@@ -170,7 +173,7 @@ mice %>%
 There are 10 mice of each sex on each diet. One mouse died in each diet group, so 19 in each group have a glucose value.
 :::
 
-## Part 3, Plot
+## Part 3: Plot
 
 1.  Plot the glucose of each mouse, with the mean of each group.
 2.  Plot the weight over time, with one line for each mouse.
@@ -204,7 +207,7 @@ plot_weight + plot_glucose +
 ```
 :::
 
-## Part 4, Test
+## Part 4: Test
 
 1.  Answer the main question. Give the difference, the 95% confidence interval and `n`.
 2.  Check the model with a plot.
@@ -259,7 +262,7 @@ tidy(weight_model, effects = "fixed", conf.int = TRUE) %>%
 ```
 :::
 
-## Part 5, Write
+## Part 5: Write
 
 Write four short texts.
 
@@ -291,7 +294,7 @@ Use [Write Up Your Results](../reference/writing-results.qmd) while you work.
 The glucose was measured only once, so we don't know when it began to rise. Two mice died and have no glucose value, and we don't know if the diet played a role. The study says nothing about humans.
 :::
 
-## Part 6, Share
+## Part 6: Share
 
 1.  Restart R and render the document. Does it work from the beginning?
 2.  Write a `README.md`.

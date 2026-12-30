@@ -38,9 +38,11 @@ the mixed model.
 : {tbl-colwidths="[40,60]"}
 :::
 
+The data in this session has 108 rows. How many children do you think were in the study? Keep your guess until you see the data.
+
 You measure the same patient at four visits, or 20 cells from each mouse, or five plants in each pot. This is very common in
 biology. The measurements that belong together are alike, so they are **not independent**. The tests in the last sessions don't
-know this.
+know this, and they won't warn you.
 
 There are two good ways to handle it.
 
@@ -84,7 +86,7 @@ growth %>%
 
 `as_tibble()` turns the data into the kind of table that you know from the tidyverse. `years` is the time since the first visit. We use it, so that the intercept is the distance at age 8 and not at birth.
 
-There are 108 measurements but only **27 children**.
+There are 108 measurements but only **27 children**. Each child was measured four times.
 
 ```{r}
 #| fig-width: 7
@@ -99,11 +101,13 @@ ggplot(growth, aes(x = age, y = distance, group = child)) +
   theme_classic()
 ```
 
-**Always draw one line for each person.** A child who starts high also ends high. This is what "not independent" looks like.
+**Always draw one line for each person.** Choose a line and follow it with your finger. A child who starts high usually ends high too.
+This is what "not independent" looks like.
 
-## Way 1, One Number for Each Child
+## Way 1: One Number for Each Child
 
-What do you want to know? Choose one number that answers it.
+The first way is so simple that it can feel like cheating. It isn't. Ask yourself what you want to know, and choose one number for each
+child that answers it.
 
 | Your question | The number |
 |---|---|
@@ -136,11 +140,70 @@ t.test(slope ~ sex, data = slopes)
 > The distance grew by 0.78 mm per year in boys and 0.48 mm in girls, a difference of 0.30 mm per year (95% CI 0.05 to 0.56, p = 0.019, Welch's
 > t-test on the slopes, n = 16 boys and 11 girls).
 
-This method is simple, easy to explain and correct. Use it when everybody has about the same number of measurements.
+This method is simple and correct, and you can explain it to anybody. Use it when everybody has about the same number of measurements.
 
-## Way 2, a Mixed Model
+## Exercise 8A: Chicks on Two Diets
 
-A mixed model does both steps at once. It uses all the measurements and knows which ones belong together. You need it in these cases.
+Use `ChickWeight`, which comes with R. It has the weight of chicks on four diets, measured from day 0 to 21.
+
+```{r}
+chicks <- ChickWeight %>%
+  as_tibble() %>%
+  mutate(chick = as.character(Chick), diet = Diet, day = Time) %>%
+  filter(diet %in% c(1, 3)) %>%
+  select(chick, diet, day, weight)
+```
+
+1.  How many chicks are there on each diet, and how many measurements does each chick have? Is anything missing?
+2.  Plot one line for each chick.
+3.  Use way 1. Keep only the chicks that have a weight on day 21, and compare this weight between the two diets.
+4.  Some chicks have no weight on day 21. What could be the reason, and why does it matter?
+
+::: {.callout-tip collapse="true" title="Exercise 8A, click to see solution"}
+```{r}
+# 1
+chicks %>%
+  count(diet, chick, name = "measurements") %>%
+  count(diet, measurements)
+```
+
+There are 20 chicks on diet 1 and 10 on diet 3. Most have 12 measurements, but four chicks on diet 1 have fewer.
+
+```{r}
+#| fig-width: 7
+#| fig-height: 3.6
+#| fig-alt: "Weight of chicks over 21 days, with one line for each chick, in one plot for diet 1 and one for diet 3. The chicks become more different with time, and those on diet 3 are heavier at the end"
+# 2
+ggplot(chicks, aes(x = day, y = weight, group = chick)) +
+  geom_line(color = "#009E73") +
+  facet_wrap(~diet, labeller = label_both) +
+  labs(x = "Day", y = "Weight (g)") +
+  theme_classic()
+```
+
+```{r}
+# 3
+day_21 <- chicks %>%
+  filter(day == 21)
+
+day_21 %>%
+  group_by(diet) %>%
+  summarise(chicks = n(), mean = mean(weight), sd = sd(weight))
+
+t.test(weight ~ diet, data = day_21)
+```
+
+Chicks on diet 3 weighed 92.6 g more on day 21 (95% CI 35.5 to 149.6, p = 0.003, n = 16 and 10 chicks).
+
+4.  They may have died. Weak chicks weigh less, so the mean of diet 1 on day 21 is probably too high, and the real difference is even larger. This is
+    the problem with missing values from [Dates, Text and Missing Values](dates-text-missing.qmd). Look also at the lines. They bend and spread out, so a
+    straight line for each chick would not fit well.
+:::
+
+## Way 2: a Mixed Model
+
+If way 1 is so good, why learn anything else? Because sometimes it isn't enough. A mixed model does both steps at once. It uses all the
+measurements and knows which ones belong together. You need it in these cases.
 
 -   Some people have fewer measurements than others.
 -   You want to adjust for something that changes from visit to visit.
@@ -231,7 +294,9 @@ tidy(cell_model, effects = "fixed", conf.int = TRUE) %>%
   select(term, estimate, df, conf.low, conf.high, p.value)
 ```
 
-The model uses all 120 cells, but it knows that there are only 6 mice. It gives p = 0.33, the same as a test on one mean for each mouse. The wrong
+The model uses all 120 cells, but it knows that there are only 6 mice. It gives p = 0.33. Welch's t-test on one mean for
+each mouse gave 0.37 in [Design and Estimates](stats-design.qmd). The two are not exactly the same, because the mixed model assumes that the mice vary equally
+much in both groups, and Welch's test doesn't. They lead to the same conclusion. The wrong
 analysis gave p = 0.003. **A mixed model doesn't give you more animals.**
 
 ## Check the Model
@@ -257,8 +322,8 @@ qq_plot <- ggplot(growth_check, aes(sample = .resid)) +
 fitted_plot + qq_plot
 ```
 
-You look for the same things as in a normal regression. Most points are fine, but a few measurements are far from the line of their child. Look at these rows in the
-data, as you would with any extreme value.
+You look for the same things as in a normal regression. Most points are fine, but a few measurements are far from the line of their
+child. What would you do with them? The same as with any extreme value. Look at these rows in the data, and try to find out what happened.
 
 ### Messages You May See
 
@@ -293,62 +358,81 @@ Say what the fixed effects are, what the random effects are, and how many people
 -   **Writing only the number of measurements.** The reader needs the number of people or animals.
 :::
 
-## Exercise 8
+## Exercise 8B: Fit Your Own Mixed Model
 
-Use `ChickWeight`, which comes with R. It has the weight of chicks on four diets, measured from day 0 to 21.
+In a real study, 18 people were allowed to sleep only three hours each night. Every day their reaction time was measured in
+milliseconds. The data is called `sleepstudy` and comes with the package `lme4`, which R loads together with `lmerTest`. The first two days
+were training, so we leave them out and start counting after them.
 
 ```{r}
-chicks <- ChickWeight %>%
+sleep_data <- sleepstudy %>%
   as_tibble() %>%
-  mutate(chick = as.character(Chick), diet = Diet, day = Time) %>%
-  filter(diet %in% c(1, 3)) %>%
-  select(chick, diet, day, weight)
+  mutate(person = as.character(Subject), days = Days - 2) %>%
+  filter(days >= 0) %>%
+  select(person, days, reaction = Reaction)
+
+head(sleep_data, 3)
 ```
 
-1.  How many chicks are there on each diet, and how many measurements does each chick have? Is anything missing?
-2.  Plot one line for each chick.
-3.  Use way 1. Keep only the chicks that have a weight on day 21, and compare this weight between the two diets.
-4.  Some chicks have no weight on day 21. What could be the reason, and why does it matter?
+1.  How many people are there, and how many measurements? Which of the two is your `n`?
+2.  Plot one line for each person. Do they all react in the same way?
+3.  Fit a mixed model where each person has their own level and their own slope.
+4.  How much longer does the reaction time get for each day? Write one sentence, as in a paper.
+5.  Now use way 1 on the same data, with one slope for each person. Do the two ways agree?
 
-::: {.callout-tip collapse="true" title="Exercise 8, click to see solution"}
+::: {.callout-tip collapse="true" title="Hint for steps 3 and 5"}
+There is only one group here, so you don't need `*`. For step 5, a t-test on one column asks if its mean is different from 0, as in
+`t.test(d$slope)`.
+:::
+
+::: {.callout-tip collapse="true" title="Exercise 8B, click to see solution"}
 ```{r}
 # 1
-chicks %>%
-  count(diet, chick, name = "measurements") %>%
-  count(diet, measurements)
+sleep_data %>%
+  count(person, name = "measurements") %>%
+  count(measurements, name = "people")
 ```
 
-There are 20 chicks on diet 1 and 10 on diet 3. Most have 12 measurements, but four chicks on diet 1 have fewer.
+There are 18 people with 8 measurements each, so 144 measurements. `n` is 18.
 
 ```{r}
-#| fig-width: 7
-#| fig-height: 3.6
-#| fig-alt: "Weight of chicks over 21 days, with one line for each chick, in one plot for diet 1 and one for diet 3. The chicks become more different with time, and those on diet 3 are heavier at the end"
+#| fig-width: 5.5
+#| fig-height: 3.8
+#| fig-alt: "Reaction time against days with little sleep, with one line for each of 18 people. Most lines go up, some of them steeply, and a few stay almost flat"
 # 2
-ggplot(chicks, aes(x = day, y = weight, group = chick)) +
-  geom_line(color = "#009E73") +
-  facet_wrap(~diet, labeller = label_both) +
-  labs(x = "Day", y = "Weight (g)") +
+ggplot(sleep_data, aes(x = days, y = reaction, group = person)) +
+  geom_line(color = "grey60") +
+  geom_point(color = "#0072B2", size = 1) +
+  labs(x = "Days with little sleep", y = "Reaction time (ms)") +
   theme_classic()
 ```
 
+Most people get slower, but not all of them, and some much more than others. This is why each person needs their own slope.
+
 ```{r}
 # 3
-day_21 <- chicks %>%
-  filter(day == 21)
+sleep_model <- lmer(reaction ~ days + (days | person), data = sleep_data)
 
-day_21 %>%
-  group_by(diet) %>%
-  summarise(chicks = n(), mean = mean(weight), sd = sd(weight))
-
-t.test(weight ~ diet, data = day_21)
+tidy(sleep_model, effects = "fixed", conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
 ```
 
-Chicks on diet 3 weighed 92.6 g more on day 21 (95% CI 35.5 to 149.6, p = 0.003, n = 16 and 10 chicks).
+4.  You could write this.
 
-4.  They may have died. Weak chicks weigh less, so the mean of diet 1 on day 21 is probably too high, and the real difference is even larger. This is
-    the problem with missing values from [Dates, Text and Missing Values](dates-text-missing.qmd). Look also at the lines. They bend and spread out, so a
-    straight line for each chick would not fit well.
+> Reaction time increased by 11.4 ms for each day with little sleep (95% CI 7.5 to 15.3, p < 0.001, linear mixed model with a random
+> intercept and slope for each person, 18 people with 144 measurements).
+
+```{r}
+# 5
+sleep_slopes <- sleep_data %>%
+  group_by(person) %>%
+  summarise(slope = coef(lm(reaction ~ days))[2])
+
+t.test(sleep_slopes$slope)
+```
+
+They agree. Nobody misses a measurement here, so way 1 is just as good. If some people had left the study early, you would need the mixed
+model. You will meet that situation in the [Final Project](final-project.qmd).
 :::
 
 ## Summary & Self-Check
@@ -374,5 +458,12 @@ You study if a drug changes how fast blood sugar falls. Which part of `sugar ~ w
 
 True or false? With a mixed model, 100 cells from each of 3 mice give you 300 independent samples.
 `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  The rats are independent of each other. The ten weeks of one rat are not.
+2.  Each patient starts at their own level. The model keeps the differences between patients and takes them into account.
+3.  `drug` is the difference at week 0. How fast the sugar falls is the slope of `week`, and `week:drug` is how much that slope changes with the drug.
+4.  There are 3 mice, however many cells you measure. The model knows this, and that is why you use it.
+:::
 
 **What's next.** Continue to [Many Variables at Once](many-variables.qmd), where you look for patterns in data with many columns.

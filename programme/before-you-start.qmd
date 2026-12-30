@@ -87,6 +87,12 @@ dir.create("data")
 dir.create("results")
 ```
 
-4.  Make a Quarto document for each session and type the code there.
+4.  Make a Quarto document for each session and type the code there. Save it in the main folder of the project, next to the file
+    `r-analysis.Rproj`.
+
+::: callout-important
+**Don't save your documents in a folder inside the project.** When you render, Quarto looks for files from the folder where the document
+is. The course uses paths such as `data/visits.csv`, and they only work from the main folder.
+:::
 
 Now go to [Organising Research Data](../sessions/research-data.qmd).

@@ -52,6 +52,10 @@ library(tidyverse)
 library(patchwork)
 ```
 
+How do you read a paper? Many of us look at the title, perhaps the abstract, and then go straight to the figures. Your
+readers will do the same with your paper. So a figure must make sense on its own, and that is what we
+practise here.
+
 We use `PlantGrowth`, which comes with R. It has the dried weight of plants from
 a control group and two treatments, with 10 plants in each. First give the
 groups names that a reader understands.
@@ -67,8 +71,9 @@ plants <- PlantGrowth %>%
 
 ## Error Bars
 
-An error bar can show three different things. They look the same in a plot, so
-you must always write which one you use.
+You see a point with a line through it. What does the line tell you? Without help you can't
+know. It can be three different things, and they look the same in a plot. So always write
+which one you use.
 
 | Error bar | What it tells the reader | When to use it |
 |---|---|---|
@@ -78,7 +83,9 @@ you must always write which one you use.
 
 The SE is the SD divided by the square root of the number of samples. The 95% CI
 is about two SEs on each side of the mean, and more than that when you have few
-samples. `qt()` gives the exact number.
+samples. `qt()` gives the exact number. For now, read the interval as the range where
+the true mean probably is. You will see what the 95% promises in [Design and
+Estimates](stats-design.qmd).
 
 ```{r}
 plant_summary <- plants %>%
@@ -94,7 +101,7 @@ plant_summary <- plants %>%
 plant_summary
 ```
 
-Here is the same data with each kind of error bar.
+Which of the three makes a result look best? Here is the same data with each of them.
 
 ```{r}
 #| echo: false
@@ -114,8 +121,9 @@ plant_summary %>%
   theme_minimal(base_size = 12)
 ```
 
-The SE bars are the shortest, so they make the result look most certain. This is
-why some people choose them, and why a reader needs to know which one you used.
+The SE bars are the shortest, so this plot looks the most certain. But the plants are the
+same in all three. This is why some people choose the SE, and why a reader needs to know
+which one you used.
 
 ::: callout-important
 **Don't judge a difference by looking at the bars.** If two 95% confidence
@@ -127,8 +135,8 @@ sessions.
 
 ## Show the Data and the Summary
 
-The best plot shows both. The small points are the plants. The large point is
-the mean, and the line is the 95% CI.
+You don't have to choose between the data and the summary. The best plot shows both. The
+small points are the plants. The large point is the mean, and the line is the 95% CI.
 
 ```{r}
 #| fig-width: 5
@@ -156,7 +164,8 @@ write it, for example `Dried weight (g)`.
 
 ### Why Not a Bar Plot?
 
-A bar with an error bar is common in biology, but it hides a lot.
+You have seen many bars with an error bar on top, and perhaps your supervisor wants one too.
+Here is what you can say.
 
 -   You can't see how many samples there are.
 -   You can't see if one sample is very different from the others.
@@ -166,10 +175,65 @@ If you do use bars, for example for counts, the axis must start at 0. The reader
 compares the length of the bars, so cutting the axis is misleading. With points,
 the axis doesn't have to start at 0.
 
+## Exercise 4A: Choose Your Error Bars
+
+`ToothGrowth` comes with R. Sixty guinea pigs got one of three doses of vitamin C, as
+orange juice (`OJ`) or ascorbic acid (`VC`), and the length of their tooth cells was
+measured.
+
+1.  Give `supp` the names `Orange juice` and `Ascorbic acid`.
+2.  Make a summary table with `n`, the mean, the SD and the 95% CI for each
+    combination of `supp` and `dose`.
+3.  Plot the mean and the 95% CI against the dose, with a line for each supplement.
+    Use different colors and shapes.
+4.  A colleague wants to know how much the animals differ from each other. Which
+    error bar do you show them instead?
+
+::: {.callout-tip collapse="true" title="Exercise 4A, click to see solution"}
+```{r}
+#| fig-width: 5
+#| fig-height: 3.6
+#| fig-alt: "Mean length of tooth cells with 95% confidence intervals against the dose of vitamin C, with one line for orange juice and one for ascorbic acid. Length goes up with dose, and the two lines meet at 2 mg"
+# 1
+tooth <- ToothGrowth %>%
+  mutate(supp = factor(supp, levels = c("OJ", "VC"),
+                       labels = c("Orange juice", "Ascorbic acid")))
+
+# 2
+tooth_summary <- tooth %>%
+  group_by(supp, dose) %>%
+  summarise(
+    n = n(),
+    mean = mean(len),
+    sd = sd(len),
+    ci = qt(0.975, df = n - 1) * sd / sqrt(n),
+    .groups = "drop"
+  )
+tooth_summary
+
+# 3
+tooth_plot <- ggplot(tooth_summary,
+                     aes(x = dose, y = mean, color = supp, shape = supp)) +
+  geom_line(position = position_dodge(width = 0.08)) +
+  geom_pointrange(aes(ymin = mean - ci, ymax = mean + ci),
+                  position = position_dodge(width = 0.08), size = 0.4) +
+  labs(x = "Vitamin C (mg per day)", y = "Cell length",
+       color = NULL, shape = NULL)
+
+tooth_plot
+```
+
+`position_dodge()` moves the two groups a little apart, so the error bars don't
+cover each other.
+
+4.  The SD. The confidence interval is about the mean, not about the single animals.
+    Better still, show every animal. You will do that in Exercise 4B.
+:::
+
 ## One Style for All Your Figures
 
-Figures in a paper should look like they belong together. Save your style once
-and add it to every plot.
+Put the figures of your last report next to each other. Do they look like they belong
+together? It is easy to fix. Save your style once and add it to every plot.
 
 ```{r}
 paper_theme <- theme_classic(base_size = 9) +
@@ -187,7 +251,7 @@ and 9 points in the printed figure.
 
 About 1 in 12 men and 1 in 200 women have reduced color vision, and red and
 green are the most common problem. Some of your readers will be among
-them.
+them, and maybe your reviewer too.
 
 -   Don't use red and green to show a contrast.
 -   Use a palette made for this, such as Okabe-Ito.
@@ -205,7 +269,8 @@ each group always gets the same color.
 
 ## Several Plots in One Figure
 
-Give each plot a name.
+Many journals allow only a few figures, so you often need two or three plots in the same one.
+First give each plot a name.
 
 ```{r}
 plot_a <- ggplot(plants, aes(x = group, y = weight, color = group)) +
@@ -251,8 +316,9 @@ figure_1
 
 ## Save It for a Journal
 
-Look at the author guidelines of the journal before you start. They tell you the
-width, the file type and the smallest text. These are common values.
+Do this step first and not last. Look at the author guidelines of the journal before you make
+the figure. They tell you the width, the file type and the smallest text. These are common
+values.
 
 | What | Common value |
 |---|---|
@@ -284,9 +350,9 @@ check.
 
 ## Write the Figure Legend
 
-A reader should understand the figure without reading the rest of the paper. Say
-what is shown, the number of samples, what the points are, and what the error
-bars are.
+Here is a simple test. Cover the rest of the paper with your hand. Can you still understand
+the figure? Then the legend is good. Say what is shown, the number of samples, what the points
+are, and what the error bars are.
 
 > **Figure 1. Dried weight of plants after two treatments.** (A) Each small point
 > is one plant (n = 10 in each group). Large points show the mean and lines show
@@ -308,70 +374,54 @@ still one sample.
 -   **The `results` folder doesn't exist.** Create it before you use `ggsave()`.
 :::
 
-## Exercise 4
+## Exercise 4B: Finish the Figure
 
-Make a figure for a paper from `ToothGrowth`, which comes with R. Sixty guinea pigs got one of three
-doses of vitamin C, as orange juice (`OJ`) or ascorbic acid (`VC`).
+Now make the plot from Exercise 4A ready for a journal.
 
-1.  Give `supp` the names `Orange juice` and `Ascorbic acid`.
-2.  Make a summary table with `n`, the mean and the 95% CI for each combination of
-    `supp` and `dose`.
-3.  Plot the mean and the 95% CI against the dose, with a line for each
-    supplement. Use different colors and shapes.
-4.  Use `paper_theme` and write good axis titles.
-5.  Save the figure as a PDF that fits in one column.
-6.  Write the legend.
+1.  Add `paper_theme` and two colors that everyone can tell apart.
+2.  Make a second plot with one point for each animal, in the same colors and shapes.
+3.  Put the two plots together, with the letters A and B.
+4.  Save the figure as a PDF that fits across two columns.
+5.  Write the legend.
 
-::: {.callout-tip collapse="true" title="Exercise 4, click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 4B, click to see solution"}
 ```{r}
-#| fig-width: 3.5
+#| fig-width: 6.7
 #| fig-height: 3.2
-#| fig-alt: "Mean length of tooth cells with 95% confidence intervals against the dose of vitamin C, with one line for orange juice and one for ascorbic acid. Length goes up with dose, and the two lines meet at 2 mg"
+#| fig-alt: "A figure with two panels. Panel A shows the tooth cell length of each animal at three doses of vitamin C, for orange juice and ascorbic acid. Panel B shows the mean and the 95% confidence interval for the same groups"
 # 1
-tooth <- ToothGrowth %>%
-  mutate(supp = factor(supp, levels = c("OJ", "VC"),
-                       labels = c("Orange juice", "Ascorbic acid")))
+tooth_colors <- c("Orange juice" = "#E69F00", "Ascorbic acid" = "#0072B2")
+
+tooth_plot <- tooth_plot +
+  scale_color_manual(values = tooth_colors) +
+  paper_theme
 
 # 2
-tooth_summary <- tooth %>%
-  group_by(supp, dose) %>%
-  summarise(
-    n = n(),
-    mean = mean(len),
-    ci = qt(0.975, df = n - 1) * sd(len) / sqrt(n),
-    .groups = "drop"
-  )
-tooth_summary
-
-# 3 and 4
-tooth_plot <- ggplot(tooth_summary,
-                     aes(x = dose, y = mean, color = supp, shape = supp)) +
-  geom_line(position = position_dodge(width = 0.08)) +
-  geom_pointrange(aes(ymin = mean - ci, ymax = mean + ci),
-                  position = position_dodge(width = 0.08), size = 0.4) +
-  scale_color_manual(values = c("Orange juice" = "#E69F00",
-                                "Ascorbic acid" = "#0072B2")) +
+animal_plot <- ggplot(tooth, aes(x = dose, y = len, color = supp, shape = supp)) +
+  geom_point(position = position_dodge(width = 0.15), alpha = 0.6) +
+  scale_color_manual(values = tooth_colors) +
   labs(x = "Vitamin C (mg per day)", y = "Cell length",
        color = NULL, shape = NULL) +
   paper_theme
 
-tooth_plot
+# 3
+figure_2 <- animal_plot + tooth_plot +
+  plot_annotation(tag_levels = "A")
+
+figure_2
 ```
 
 ```{r}
 #| eval: false
-# 5
-ggsave("results/figure_2.pdf", tooth_plot,
-       width = 85, height = 80, units = "mm")
+# 4
+ggsave("results/figure_2.pdf", figure_2,
+       width = 170, height = 80, units = "mm")
 ```
 
-6.  **Figure 2. Vitamin C and the length of tooth cells in guinea pigs.** Animals
-    got vitamin C as orange juice or as ascorbic acid. Points show the mean and
-    lines show the 95% confidence interval (n = 10 animals in each group, 60 in
-    total).
-
-`position_dodge()` moves the two groups a little apart, so the error bars don't
-cover each other.
+5.  **Figure 2. Vitamin C and the length of tooth cells in guinea pigs.** Animals
+    got vitamin C as orange juice or as ascorbic acid. (A) Each point is one animal.
+    (B) Points show the mean and lines show the 95% confidence interval (n = 10
+    animals in each group, 60 in total).
 :::
 
 ## Checklist for a Figure
@@ -409,6 +459,16 @@ Which file type stays sharp at any size?
 
 True or false? If two 95% confidence intervals overlap a little, there is no
 difference between the groups. `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  The SD is about the single patients. The SE and the CI are about the mean, and they
+    get smaller when you add patients.
+2.  The mice are the samples. Three measurements of the same mouse are still one mouse.
+3.  A PDF stores lines and text. The others store dots, and you see the dots when you
+    make the picture larger.
+4.  Two intervals can overlap a little when the difference is real. Look at the
+    confidence interval for the difference.
+:::
 
 **What's next.** Continue to [Statistics 1, Design and
 Estimates](stats-design.qmd), where you learn to plan an experiment and

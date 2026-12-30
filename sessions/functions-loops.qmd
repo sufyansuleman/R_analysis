@@ -55,7 +55,8 @@ library(tidyverse)
 ## Why Write a Function?
 
 You measured cells on two plates. For each plate you want the values as a percentage of
-the control. The quick way is to copy the code and change it.
+the control, which is the first value. The quick way is to copy the code and change it. Read
+these lines slowly before you run them. One of them is wrong.
 
 ```{r}
 plate_1 <- c(1.10, 1.02, 0.71)
@@ -67,8 +68,9 @@ plate_2_percent <- 100 * plate_2 / plate_1[1]
 plate_2_percent
 ```
 
-Did you see the mistake? The last line divides plate 2 by the control from **plate 1**. The
-control of plate 2 should be 100, but it is 82. R gives no error.
+Did you find it? The line for plate 2 divides by the control from **plate 1**. The control of
+plate 2 should be 100, but it is 82. R gives no error, and in a long script you would probably
+never see it.
 
 With a function you write the calculation once. If you have copied the same code **more than
 twice**, write a function.
@@ -129,14 +131,15 @@ Check the answer by hand. The control is 1.1 - 0.1 = 1.0 above the blank, and th
 
 ## Stop When Something Is Wrong
 
-What if there is a spelling mistake in the group name?
+What happens if somebody writes `Control` with a capital letter?
 
 ```{r}
 get_viability(value, group = c("blank", "Control", "drug"))
 ```
 
-You get `NaN`, which means "not a number", but no explanation. It is better if the function
-stops and tells you what is wrong. Use `if` and `stop()`.
+You get `NaN` three times, which means "not a number". Would you know what to do if you saw this
+in the middle of a long report? It is better if the function stops and tells you what is wrong.
+Use `if` and `stop()`.
 
 ```{r}
 get_viability <- function(value, group, control = "control", blank = "blank") {
@@ -161,6 +164,62 @@ get_viability(value, group = c("blank", "Control", "drug"))
 
 The code inside `if ( ) { }` runs only when the condition is `TRUE`. `!` means "not", so this
 reads "if the control is not in the groups, stop".
+
+## Exercise 10A: Write and Repair a Function
+
+1.  The **coefficient of variation** (CV) is the SD divided by the mean, times 100. Write a function
+    `get_cv()` that calculates it. Missing values should be removed by default.
+2.  Test it with `c(10, 12, 14)`. The mean is 12 and the SD is 2, so you can check the answer by hand.
+3.  Make the function stop with a clear message if the input isn't numeric. `is.numeric()` helps you.
+4.  This function prints nothing. Why? Correct it.
+
+```{r}
+#| eval: false
+scale_to_max <- function(x) {
+  scaled <- x / max(x)
+}
+
+scale_to_max(c(1, 2, 4))
+```
+
+::: {.callout-tip collapse="true" title="Exercise 10A, click to see solution"}
+```{r}
+# 1
+get_cv <- function(x, na.rm = TRUE) {
+  100 * sd(x, na.rm = na.rm) / mean(x, na.rm = na.rm)
+}
+
+# 2
+get_cv(c(10, 12, 14))
+```
+
+2 / 12 is 0.167, so 16.7% is correct.
+
+```{r}
+#| error: true
+# 3
+get_cv <- function(x, na.rm = TRUE) {
+  if (!is.numeric(x)) {
+    stop("x must be numbers")
+  }
+  100 * sd(x, na.rm = na.rm) / mean(x, na.rm = na.rm)
+}
+
+get_cv(c("10", "12", "14"))
+```
+
+```{r}
+# 4
+scale_to_max <- function(x) {
+  x / max(x)
+}
+
+scale_to_max(c(1, 2, 4))
+```
+
+The last line saved the result in `scaled`, so R didn't print it. Now the last line is the result
+itself.
+:::
 
 ## A Function for a Data Frame
 
@@ -306,8 +365,9 @@ daily %>%
 
 `scale_x_date()` controls the dates on the axis. `unique()` removes dates that are there more than once, and `"%d %b"` writes them as day and month.
 
-The absorbance changes a lot from day to day, in all the treatments. When you compare each plate
-with its own control, most of this disappears.
+Compare the two plots. On the left, the absorbance changes a lot from day to day, in all the
+treatments. On the right, each plate is compared with its own control, and most of this
+disappears.
 
 Now use your second function. The days are the real replicates, so we use one mean for each day
 and `n` is 4.
@@ -320,8 +380,8 @@ daily %>%
 
 The control is always 100% because we divided by it, so we leave it out.
 
-Next week you add a fifth file to the folder and run the code again. You don't need to change
-anything.
+Now comes the best part. Next week you do the experiment again and put a fifth file in the
+folder. You run the code, and everything is updated. You don't need to change anything.
 
 ## Do the Same Thing with `map()`
 
@@ -421,53 +481,18 @@ get_viability <- function(value, group, control = "control", blank = "blank") {
 -   **Making one function do everything.** Several small functions are easier to test.
 :::
 
-## Exercise 10
+## Exercise 10B: A Whole Folder
 
-1.  The **coefficient of variation** (CV) is the SD divided by the mean, times 100. Write a function
-    `get_cv()` that calculates it. Missing values should be removed by default.
-2.  Test it with `c(10, 12, 14)`. The mean is 12 and the SD is 2.
-3.  Make the function stop with a clear message if the input isn't numeric. `is.numeric()` helps you.
-4.  Write a function that reads **one** plate file and gives the CV of the control wells. Use `map()`
-    to run it on all four files.
-5.  This function prints nothing. Why? Correct it.
+You need `get_cv()` from Exercise 10A.
 
-```{r}
-#| eval: false
-scale_to_max <- function(x) {
-  scaled <- x / max(x)
-}
+1.  Write a function that reads **one** plate file and gives the CV of the control wells. Test it on the first
+    file. Then use `map()` to run it on all four.
+2.  On which day did the control wells vary the most?
+3.  Use `summarise_groups()` from this session to compare the tooth length `len` for each `dose` in `ToothGrowth`.
 
-scale_to_max(c(1, 2, 4))
-```
-
-::: {.callout-tip collapse="true" title="Exercise 10, click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 10B, click to see solution"}
 ```{r}
 # 1
-get_cv <- function(x, na.rm = TRUE) {
-  100 * sd(x, na.rm = na.rm) / mean(x, na.rm = na.rm)
-}
-
-# 2
-get_cv(c(10, 12, 14))
-```
-
-2 / 12 is 0.167, so 16.7% is correct.
-
-```{r}
-#| error: true
-# 3
-get_cv <- function(x, na.rm = TRUE) {
-  if (!is.numeric(x)) {
-    stop("x must be numbers")
-  }
-  100 * sd(x, na.rm = na.rm) / mean(x, na.rm = na.rm)
-}
-
-get_cv(c("10", "12", "14"))
-```
-
-```{r}
-# 4
 control_cv <- function(file) {
   read_csv(file, show_col_types = FALSE) %>%
     filter(treatment == "control") %>%
@@ -479,17 +504,14 @@ map(files, control_cv) %>%
   list_rbind()
 ```
 
-```{r}
-# 5
-scale_to_max <- function(x) {
-  x / max(x)
-}
+2.  On the first day, March 2. The CV is 2.9%, and it is about 2% on the other days.
 
-scale_to_max(c(1, 2, 4))
+```{r}
+# 3
+summarise_groups(ToothGrowth, group = dose, value = len)
 ```
 
-The last line saved the result in `scaled`, so R didn't print it. Now the last line is the result
-itself.
+You wrote the function once, and it works for a table it has never seen.
 :::
 
 ## Summary & Self-Check
@@ -523,6 +545,13 @@ Which function finds the names of all files in a folder?
 
 True or false? An object that you create inside a function appears in your Environment pane.
 `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  `by` has the default value 1, so 4 + 1 is 5.
+2.  You gave `by` another value, so R doesn't use the default.
+3.  `list.files()` only gives you the names. You still need `read_csv()` or `map()` to read the files.
+4.  What happens inside a function stays inside. You get back only the result of the last line.
+:::
 
 **What's next.** Continue to [Reproducible Research](reproducible.qmd), where you make sure
 that others can run your analysis and get the same result.

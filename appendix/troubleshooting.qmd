@@ -6,7 +6,8 @@ issues that beginners run into most often, with tips for fixing them
 yourself.
 
 ::: {.callout-tip title="General advice"}
-Read error messages from the top down, and look for the **last** line first. It usually summarises the problem. Then check whether you can
+Start with the **last** line of the error message. It usually says what
+went wrong. Then read upwards, and check whether you can
 find the line of code mentioned in the error. If you're stuck, search
 for the exact error message online (e.g. on Stack Overflow), or check
 the [Glossary](glossary.qmd) for unfamiliar terms.
@@ -94,6 +95,52 @@ error like `cannot open file` or `No such file or directory`.
 -   **Avoid OneDrive/cloud-synced folders if possible.** These can
     occasionally cause file-locking issues that produce confusing
     errors.
+
+## `cannot open destfile` or `zip file ... cannot be opened`
+
+**What it means.** A download failed, or the file was damaged on the
+way.
+
+**Common causes and fixes**
+
+-   **The folder doesn't exist.** `download.file()` can't make a folder.
+    Run `dir.create("data")` in the console and try again.
+-   **You are in another folder than you think.** Check with `getwd()`,
+    and open your project first.
+-   **An Excel file was downloaded without `mode = "wb"`.** On Windows
+    this damages the file. Delete it and download it again with
+    `mode = "wb"`. See [Organising Research
+    Data](../sessions/research-data.qmd#clean-the-file-with-code).
+
+## A join gives too many rows, or a `many-to-many` warning
+
+**What it means.** An ID is in one of the tables more than once, so R
+makes a row for each combination. If the ID is repeated in only one of
+the tables, you get extra rows and **no** warning.
+
+**Fix.** Find the repeated IDs, for example with
+`plants %>% count(plant_id) %>% filter(n > 1)`. Correct them, or find out
+why they are there. Then add `relationship = "many-to-one"` or
+`"one-to-one"` to the join, so R stops if it happens again. See [Check
+Every Join](../sessions/reshape-join.qmd#check-every-join).
+
+## `boundary (singular) fit`
+
+**What it means.** You see this from `lmer()`. The mixed model is too
+complicated for your data. It is a message and not an error, so you still
+get a result, but don't trust it yet.
+
+**Common causes and fixes**
+
+-   **You have too few groups,** such as three mice. Use one number for
+    each mouse and a simple test.
+-   **The random part asks for too much.** Try `(1 | mouse)` in place of
+    `(day | mouse)`. The confidence interval can then become too narrow if
+    the mice change at different speeds, so compare with one slope for
+    each mouse.
+
+See [Repeated
+Measurements](../sessions/repeated-measurements.qmd#messages-you-may-see).
 
 ## Still stuck?
 

@@ -30,11 +30,12 @@ on a small project first.
 
 ## What Does Reproducible Mean?
 
-Your analysis is reproducible if another person can take your data and your code, run it, and
-get the same numbers and figures.
+It is eight months since you sent the paper. Now a reviewer asks you to make figure 2 again
+without sample 12. You open the folder. Which file made the figure? Which version of the data did
+you use?
 
-That other person is often you. A reviewer asks for a change eight months after you sent the
-paper, and you have to make figure 2 again. Which file was it? Which version of the data?
+Your analysis is reproducible if another person can take your data and your code, run it, and
+get the same numbers and figures. As you see, that other person is often you.
 
 | Question from a reviewer | What you need |
 |---|---|
@@ -46,8 +47,8 @@ paper, and you have to make figure 2 again. Which file was it? Which version of 
 
 ## Does It Run from the Beginning?
 
-Your code may work only because of an object that you made last week and forgot. Test it like
-this.
+Your code works today. But does it work because it is complete, or because of an object that you
+made last week and forgot? There is an easy way to find out.
 
 1.  Save your document.
 2.  In the menu, choose **Session** and then **Restart R**.
@@ -95,6 +96,56 @@ sample(1:100, 3)
 
 **3. Steps you did by hand.** If you delete a row in Excel, nobody can see it. Do it in code and
 write the reason in a comment.
+
+## Exercise 11A: Find Five Problems
+
+A colleague sends you this script. Find five problems. Four of them are in the section above, and one is new.
+
+```{r}
+#| eval: false
+install.packages("tidyverse")
+library(tidyverse)
+setwd("C:/Users/mark/Documents/project")
+
+# I deleted three bad rows in Excel first
+plate <- read_csv("plate_new_final.csv")
+
+chosen <- sample(plate$well, 5)
+
+plate %>%
+  filter(well %in% chosen) %>%
+  mutate(percent = 100 * absorbance / control_mean)
+```
+
+::: {.callout-tip collapse="true" title="Exercise 11A, click to see solution"}
+1.  `install.packages()` runs each time. It should not be in the script.
+2.  `setwd()` uses a folder that exists only on Mark's computer.
+3.  Three rows were deleted by hand. We don't know which ones or why.
+4.  `sample()` has no `set.seed()`, so each run chooses other wells.
+5.  `control_mean` is never created. It was probably still in Mark's Environment.
+
+The file name `plate_new_final.csv` is not good either. A better version looks like this.
+
+```{r}
+#| eval: false
+library(tidyverse)
+
+plate <- read_csv("data/plates/plate_2026-03-02.csv") %>%
+  filter(!well %in% c("A2", "B3", "C1"))  # air bubbles, see lab book page 12
+
+control_mean <- plate %>%
+  filter(treatment == "control") %>%
+  pull(absorbance) %>%
+  mean()
+
+set.seed(2026)
+chosen <- sample(plate$well, 5)
+
+plate %>%
+  filter(well %in% chosen) %>%
+  mutate(percent = 100 * absorbance / control_mean)
+```
+:::
 
 ## Save the Versions of Your Packages
 
@@ -188,8 +239,9 @@ analysis_final2.qmd
 analysis_final2_REALLY_final.qmd
 ```
 
-**Git** solves this. You keep one file, and Git remembers the older versions. You decide when to save
-a version and write a short message about what you changed. This is called a **commit**.
+Which one did you send to the journal? With **Git** you don't have to ask. You keep one file, and
+Git remembers the older versions. You decide when to save a version and write a short message about
+what you changed. This is called a **commit**.
 
 | Word | Meaning |
 |---|---|
@@ -323,65 +375,15 @@ In the paper you could write this.
 -   **Making a GitHub project public without looking at the history.** Old versions become public too.
 :::
 
-## Exercise 11
+## Exercise 11B: Your Own Project
 
-**Part A.** A colleague sends you this script. Find five problems.
-
-```{r}
-#| eval: false
-install.packages("tidyverse")
-library(tidyverse)
-setwd("C:/Users/mark/Documents/project")
-
-# I deleted three bad rows in Excel first
-plate <- read_csv("plate_new_final.csv")
-
-chosen <- sample(plate$well, 5)
-
-plate %>%
-  filter(well %in% chosen) %>%
-  mutate(percent = 100 * absorbance / control_mean)
-```
-
-**Part B.** Use your own project from this course.
+Use your own project from this course.
 
 1.  Restart R and render one of your documents. Does it still work?
 2.  Write a `README.md` with the four parts from this session.
 3.  Start Git, make one commit, change something and make a second commit. Find both in the history.
 
-::: {.callout-tip collapse="true" title="Exercise 11, click to see solution"}
-**Part A**
-
-1.  `install.packages()` runs each time. It should not be in the script.
-2.  `setwd()` uses a folder that exists only on Mark's computer.
-3.  Three rows were deleted by hand. We don't know which ones or why.
-4.  `sample()` has no `set.seed()`, so each run chooses other wells.
-5.  `control_mean` is never created. It was probably still in Mark's Environment.
-
-The file name `plate_new_final.csv` is not good either. A better version looks like this.
-
-```{r}
-#| eval: false
-library(tidyverse)
-
-plate <- read_csv("data/plates/plate_2026-03-02.csv") %>%
-  filter(!well %in% c("A2", "B3", "C1"))  # air bubbles, see lab book page 12
-
-control_mean <- plate %>%
-  filter(treatment == "control") %>%
-  pull(absorbance) %>%
-  mean()
-
-set.seed(2026)
-chosen <- sample(plate$well, 5)
-
-plate %>%
-  filter(well %in% chosen) %>%
-  mutate(percent = 100 * absorbance / control_mean)
-```
-
-**Part B**
-
+::: {.callout-tip collapse="true" title="Exercise 11B, click for help"}
 If your document doesn't render after the restart, read the first error. It is often a missing
 `library()` or an object that you made in the console. Add the missing line to the document and try again.
 :::
@@ -421,6 +423,13 @@ What is a saved version in Git called? `r fitb(c("commit", "a commit"), ignore_c
 
 True or false? If you delete a file with patient data and commit again, it is gone from the history.
 `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  A restart empties the Environment. If the document still renders, everything it needs is in the document.
+2.  `init()` starts `renv`, `snapshot()` writes the versions down, and `restore()` installs them again.
+3.  You decide when to make a commit, and you write a message about what changed.
+4.  Git keeps all the old versions, also of files you deleted. That is why you check the list before the first commit.
+:::
 
 **What's next.** Continue to the [Final Project](final-project.qmd), where you do a whole study on your own, from the messy file to the
 finished report.

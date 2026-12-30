@@ -36,15 +36,18 @@ Read it twice.
 | `separate_wider_delim()` | Splits one column into several |
 | `str_detect()` | Asks if a text contains a word |
 | `case_when()` | Makes groups from several conditions |
+| `unique()` and `sort()` | Show the different values, in order |
 | `na_if()` | Changes a value, such as -99, to missing |
 | `replace_na()` | Changes missing values to another value |
 | `across()` | Does the same thing to several columns |
+| `t.test()` | Gives a mean with its 95% confidence interval |
 
 : {tbl-colwidths="[40,60]"}
 :::
 
-Dates, text and missing values cause many of the problems in real data. In this session you
-clean a file from a clinic that has all three.
+Sooner or later somebody sends you a file from a clinic. It has dates that R doesn't see as dates, text that was typed in a
+hurry, and empty cells where a number should be. Our file has all three. We take them one at a time and leave the hardest one,
+the empty cells, for last.
 
 ## Get the File
 
@@ -67,8 +70,8 @@ visits <- read_csv("data/visits.csv", show_col_types = FALSE)
 glimpse(visits)
 ```
 
-Look at the type of each column. `start_date` is already a date (`<date>`), but `birth_date` is text
-(`<chr>`). So are `blood_pressure` and `crp`, although they look like numbers.
+Read down the types before you do anything else. `start_date` is already a date (`<date>`). But `birth_date` is text (`<chr>`), and
+so are `blood_pressure` and `crp`, although they look like numbers. Each of them has its own reason, and you will find all three.
 
 ## Dates
 
@@ -101,11 +104,15 @@ visits %>%
             shortest = min(days, na.rm = TRUE), longest = max(days, na.rm = TRUE))
 ```
 
-A year has 365.25 days on average, because of leap years. The ages go from 25 to 77 years and the visits were 79 to
-93 days apart. Both make sense. **Always look at the smallest and the largest value.** A negative number of days or an
-age of 124 shows you a typing mistake.
+We divide by 365.25 because of the leap years. Do the answers make sense? The ages go from 25 to 77 years. The visits were 79 to 93
+days apart, and the plan was 12 weeks, which is 84 days. So yes, both are fine.
+
+**Always look at the smallest and the largest value.** It takes a few seconds. If somebody is 124 years old, or the second visit came
+before the first, you have found a typing mistake.
 
 ### Parts of a Date
+
+In which month did most of the patients start? You can take the month out of the date and count.
 
 ```{r}
 visits %>%
@@ -133,7 +140,8 @@ The functions for text come from the `stringr` package, which is a part of the t
 
 ### Split One Column into Several
 
-The ID `AAR-001-M` has three parts, the clinic, a number and the sex. The blood pressure `142/86` has two.
+Look at the ID `AAR-001-M`. What can you read from it? The clinic, a number and the sex. That is three things in one column, and you
+can't group by any of them yet. The blood pressure `142/86` has two.
 
 ```{r}
 visits <- visits %>%
@@ -163,8 +171,9 @@ visits %>%
   count(smoking)
 ```
 
-`str_detect()` asks if a text contains a word. Use it inside `case_when()`, which takes the first condition that is true. Make
-all letters small first, so `Yes` and `yes` are the same. `|` means "or".
+Nine ways to say three things. You could correct them one by one, but it is easier to look for the words. `str_detect()` asks if a
+text contains a word. Use it inside `case_when()`, which takes the first condition that is true. Make all letters small first, so
+`Yes` and `yes` are the same. `|` means "or".
 
 ```{r}
 visits <- visits %>%
@@ -200,23 +209,67 @@ all the answers.
 | `str_sub(x, 1, 3)` | Takes the first three signs | `"CPH-001"` becomes `"CPH"` |
 | `str_pad(x, 3, pad = "0")` | Adds zeros in front | `"7"` becomes `"007"` |
 
-## Find the Hidden Missing Values
+## Exercise 3A: Dates and Text
 
-CRP is a blood test for inflammation. It should be a number, so why is it text? Show the values that are not
-numbers, and the lowest ones.
+Continue with `visits`.
 
+1.  On which day of the week did most patients start? Use `wday(start_date, label = TRUE)`. Would you expect that in a clinic?
+2.  How old were the patients at the last visit? Show the youngest and the oldest, and compare them with the ages at the start.
+3.  Make a column `clinic_name` with `Copenhagen` for `CPH` and `Aarhus` for `AAR`.
+4.  Blood pressure is high if the systolic value is 140 or more **or** the diastolic is 90 or more. Make a column `high_bp` with
+    `Yes` and `No`. How many patients have it, and for how many don't you know?
+
+::: {.callout-tip collapse="true" title="Exercise 3A, click to see solution"}
 ```{r}
+# 1
 visits %>%
-  filter(is.na(suppressWarnings(as.numeric(crp))) | crp == "-99") %>%
-  count(crp)
+  count(day = wday(start_date, label = TRUE)) %>%
+  arrange(desc(n))
 ```
 
-`as.numeric()` turns text into numbers. If it can't, it gives `NA` and a warning. Here we are looking for those values, so
-`suppressWarnings()` hides the warning.
+Saturday comes first and Sunday third. Did you stop at that? Most clinics are closed at the weekend. Here the reason is simple, because we
+made up the dates on the computer. In real data, ask the clinic before you go on. Strange weekdays can be the first sign that the day and the
+month were switched.
 
-There are two problems.
+```{r}
+# 2
+visits %>%
+  mutate(age_end = as.numeric(end_date - birth_date) / 365.25) %>%
+  summarise(youngest = min(age_end, na.rm = TRUE), oldest = max(age_end, na.rm = TRUE))
+```
 
--   **`-99` means missing.** If you don't change it, R uses it as a real number and your mean will be too low.
+The youngest is now 32 and not 25. Nobody got seven years older in 12 weeks. The youngest patients didn't come back, so they have no date for
+the last visit. Keep this in mind for the rest of the session.
+
+```{r}
+# 3 and 4
+visits <- visits %>%
+  mutate(
+    clinic_name = if_else(clinic == "CPH", "Copenhagen", "Aarhus"),
+    high_bp = if_else(systolic >= 140 | diastolic >= 90, "Yes", "No")
+  )
+
+visits %>%
+  count(high_bp)
+```
+
+Two patients have no blood pressure, so we don't know. `if_else()` gives `NA` for them, which is right.
+:::
+
+## Find the Hidden Missing Values
+
+CRP is a blood test for inflammation. It should be a number, so why is it text? Look at all the different values. `unique()`
+shows each value once, and `sort()` puts them in order.
+
+```{r}
+sort(unique(visits$crp))
+```
+
+They are sorted as text and not as numbers, so the order looks odd. Read through them slowly. Which two don't belong there?
+
+Did you find `-99` and `<0.8`? They have nothing to do with each other.
+
+-   **`-99` means missing.** Nobody can have a negative CRP. If you don't change it, R uses it as a real number and your mean will be too low.
 -   **`<0.8` is not missing.** The value is lower than the machine can measure. This is called the **limit of detection**.
 
 Use `na_if()` for the first one. For the second, a common and simple choice is to use half of the limit.
@@ -238,10 +291,13 @@ visits %>%
   )
 ```
 
-Never remove the values below the limit. They are the lowest ones, so the rest would look too high. Write in your paper how many there
-were and what you did. If more than about 1 in 5 is below the limit, ask a statistician for a better method.
+You may want to throw the values below the limit away, because they are not real numbers. Don't do it. They are the lowest ones, so the
+rest would look too high. Write in your paper how many there were and what you did. If more than about 1 in 5 is below the limit, ask a
+statistician for a better method.
 
 ## Count What Is Missing
+
+Now count the empty cells in the columns that matter.
 
 ```{r}
 visits %>%
@@ -251,11 +307,13 @@ visits %>%
 `across()` does the same thing to several columns. `~ sum(is.na(.x))` is a short way to write a function, and `.x` is the
 column.
 
-24 of the 60 patients have no weight at the end. That is 40%.
+Look at the last number. 24 of the 60 patients have no weight at the end. That is 40%, and the weight is what the whole study is
+about.
 
 ## Why Is It Missing?
 
-This is the most important question. There are three kinds of reasons.
+Stop here for a moment and think about those 24 people. They joined a programme to lose weight. Why would they not come to the last
+visit? There are three kinds of reasons.
 
 | Why | Example | Can you ignore it? |
 |---|---|---|
@@ -263,7 +321,8 @@ This is the most important question. There are three kinds of reasons.
 | **Because of something you know** | Older patients come back less often, and you have their age | Often, if you adjust for it |
 | **Because of the value itself** | People who didn't lose weight stay at home | No, the result can be wrong |
 
-The third kind is the dangerous one, and you can't see it in the data. You must think about how the data was collected.
+The third kind is the dangerous one. If you haven't lost any weight, you may not feel like standing on the scale in front of a nurse.
+And you can't see this in the data. You must think about how the data was collected.
 
 ### What Happens to the Result
 
@@ -276,11 +335,15 @@ visits <- visits %>%
 t.test(visits$loss)
 ```
 
-The mean loss is 4.3 kg (95% CI 3.3 to 5.3). This is a narrow interval, and it looks like a good result. But it is about the 36 patients who came
+`t.test()` gives the mean and a **95% confidence interval**, which is a range for the true mean that fits well with the data. A narrow
+range means a precise answer. You will learn where it comes from in [Design and Estimates](stats-design.qmd).
+
+The mean loss is 4.3 kg (95% CI 3.4 to 5.3). This is a narrow interval, and it looks like a good result. But it is about the 36 patients who came
 back.
 
-We made this data on the computer, so we know the truth. The mean loss of **all 60** patients was 3.0 kg. The true answer is outside the
-interval, because those who lost less came back less often. A confidence interval doesn't tell you about this problem.
+We made this data on the computer, so this time we can look up the truth. The mean loss of **all 60** patients was 3.0 kg. It isn't even
+inside the interval. Those who lost less came back less often, and a confidence interval knows nothing about the people who stayed at
+home.
 
 ### What Can You Do?
 
@@ -310,7 +373,7 @@ It is not the worst case, because some patients may have gained weight. You can 
 
 4.  **Say it.** Write how many values are missing, in which group, and why you think they are.
 
-> Of 60 patients, 36 (60%) came to the visit after 12 weeks. They had lost 4.3 kg on average (95% CI 3.3 to 5.3). If all the
+> Of 60 patients, 36 (60%) came to the visit after 12 weeks. They had lost 4.3 kg on average (95% CI 3.4 to 5.3). If all the
 > others had lost nothing, the mean would be 2.6 kg.
 
 ::: callout-note
@@ -327,43 +390,30 @@ reason is something you know. The package is called `mice`. Read about it or ask
 -   **Reading 03/04/2024 without knowing the country.** Ask the person who typed it.
 :::
 
-## Exercise 3
+## Exercise 3B: What Is Missing?
 
-Continue with `visits`.
+1.  What percentage of the patients came back in each clinic? Use `clinic_name` from Exercise 3A.
+2.  Do a sensitivity analysis that is harder than the one above. What is the mean loss if everyone who stayed away **gained** 1 kg? Does your
+    conclusion change?
+3.  Someone suggests to replace the missing weights with the mean of the others. What is wrong with this?
 
-1.  On which day of the week did most patients start? Use `wday(start_date, label = TRUE)`.
-2.  Make a column `clinic_name` with `Copenhagen` for `CPH` and `Aarhus` for `AAR`.
-3.  Blood pressure is high if the systolic value is 140 or more **or** the diastolic is 90 or more. Make a column `high_bp` with
-    `Yes` and `No`. How many patients have it, and for how many don't you know?
-4.  What percentage of the patients came back in each clinic?
-5.  Someone suggests to replace the missing weights with the mean of the others. What is wrong with this?
-
-::: {.callout-tip collapse="true" title="Exercise 3, click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 3B, click to see solution"}
 ```{r}
 # 1
 visits %>%
-  count(day = wday(start_date, label = TRUE)) %>%
-  arrange(desc(n))
-
-# 2 and 3
-visits <- visits %>%
-  mutate(
-    clinic_name = if_else(clinic == "CPH", "Copenhagen", "Aarhus"),
-    high_bp = if_else(systolic >= 140 | diastolic >= 90, "Yes", "No")
-  )
-
-visits %>%
-  count(high_bp)
-
-# 4
-visits %>%
   group_by(clinic_name) %>%
   summarise(patients = n(), came_back = 100 * mean(!is.na(weight_end)))
+
+# 2
+visits %>%
+  mutate(loss_hard = replace_na(loss, -1)) %>%
+  summarise(mean_loss = mean(loss_hard))
 ```
 
-Two patients have no blood pressure, so we don't know. `if_else()` gives `NA` for them, which is right.
+A gain of 1 kg is a loss of -1. Now the mean loss is 2.2 kg, about half of the 4.3 kg we started with. The patients still lost weight on
+average, so that part of the conclusion holds. The size of the loss depends a lot on the people we never saw, and the reader should know that.
 
-5.  All the patients who stayed away would get a loss close to 4.3 kg, but we think they lost less. The mean would still be too high. The data
+3.  All the patients who stayed away would get a loss close to 4.3 kg, but we think they lost less. The mean would still be too high. The data
     would also look as if we had 60 measurements, so the confidence interval would be too narrow.
 :::
 
@@ -391,5 +441,12 @@ In a study of a new pain medicine, patients with strong side effects stop coming
 
 True or false? A narrow confidence interval shows that missing values are not a problem.
 `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  The day comes first, then the month and the year. 21 can't be a month.
+2.  The machine could not measure so little. The value is low, but it is there, so it is neither missing nor 0.
+3.  The patients with the worst experience are gone. Those who are left had fewer problems, so the medicine looks better than it is.
+4.  The interval only describes the people you measured. In this session it was narrow and still missed the true answer.
+:::
 
 **What's next.** Continue to [Plots for Papers](paper-plots.qmd), where you make figures that are ready for a journal.

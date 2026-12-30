@@ -25,8 +25,9 @@ knitr::opts_knit$set(root.dir = here::here())
 
 **Before you start.** Complete [Plots for Papers](paper-plots.qmd).
 
-**Self-paced tip.** There is little code here and a lot to think about. Read it
-before you plan your next experiment, not after.
+**Self-paced tip.** There is little code here and a lot to think about. When the text
+asks you something, stop and answer before you read on. It works best if you do this
+before your next experiment, not after.
 :::
 
 ::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
@@ -49,14 +50,20 @@ before you plan your next experiment, not after.
 library(tidyverse)
 ```
 
-Statistics can't repair a badly planned experiment. If the control is missing or
-the groups are different from the start, no test will help. So we begin with the
-plan, and do the tests in the next session.
+Before we do any statistics, think about this. You give a drug to five mice, and five
+other mice get nothing. A month later you weigh them, and the treated mice are lighter.
+Did the drug do it?
+
+Perhaps. But what if the cage with the treated mice stood next to a cold door? Or what if
+you gave the drug to the calm mice, because they were easier to catch? No test in R can
+tell you. The numbers would look exactly the same.
+
+That is why we start with the plan, and leave the tests for the next session.
 
 ## Start with the Question
 
-Write your question in one sentence before you collect any data. A good question
-has four parts.
+Try to say your question in one sentence. It is harder than it sounds, and it is better
+to find that out now than after three months in the lab. A good question has four parts.
 
 | Part | Example |
 |---|---|
@@ -65,29 +72,36 @@ has four parts.
 | What you measure | Fasting blood glucose after 4 weeks |
 | What size of effect matters | A difference of 1 mmol/L or more |
 
-The last part is the one people forget. It decides how many samples you need, and
-it tells you if your result is important.
+The first three are usually easy to fill in. Then comes the fourth. How large must the
+difference be before anyone should care? You need that number twice. Now it decides how
+many samples you collect, and at the end it tells you if your result matters.
 
-Choose **one** main measurement. If you measure twenty things and report the one
-that looks best, you will often find an effect that isn't there.
+Then choose **one** main measurement. You can still measure nineteen other things, but
+decide beforehand which one counts. If you wait and report the one that looks best, you
+will often find an effect that isn't there.
 
 ## Three Rules for a Fair Comparison
 
-**1. Have a control.** The control group gets everything except the thing you
-test. If the drug is dissolved in a solvent, the control gets the solvent.
+Keep the cold door in mind. Each of these rules is there to remove an explanation of that
+kind.
 
-**2. Randomise.** Let chance decide which group each sample goes to. If you
-choose yourself, the groups may be different before you start. The first mice you
-catch may be the slowest ones.
+**Have a control.** The control group gets everything except the thing you test. If the
+drug is dissolved in a solvent, the controls get the solvent too. Otherwise, how would
+you know that it wasn't the solvent?
 
-**3. Blind.** The person who measures should not know which group a sample is
-from. This matters most when you have to judge something by eye.
+**Randomise.** Let chance decide which group each sample goes to. Picking mice "at
+random" by hand is not random, because the first ones you catch may be the slowest ones.
+
+**Blind.** The person who measures should not know which group a sample is from. This is
+not about honesty. If you hope for a result and have to judge something by eye, you will
+see a little more of it than there is.
 
 ### Randomise in R
 
-`sample()` puts values in random order. Here are 12 mice, 6 of each sex. We
-randomise within each sex, so both groups get the same number of males and
-females.
+Here are 12 mice, 6 of each sex. We could put them all in one hat and draw, but then one
+group could end up with five males. So we use two hats, one for the females and one for
+the males. In R, `group_by(sex)` makes the two hats, and `sample()` puts the values in
+random order.
 
 ```{r}
 set.seed(42)
@@ -106,35 +120,41 @@ mice %>%
   count(sex, group)
 ```
 
-`ungroup()` removes the groups again, so that the next steps use the whole table. `set.seed()` makes R give the same random result each time you run the code. Any
-number works. Choose it once, and don't try several until you like the result.
+Three in every group, as we wanted.
 
-Dividing the samples by something that affects the result, such as sex, cage or
-day, and then randomising inside each part, is called **blocking**. Do the same in
-the lab. Never run all the controls on Monday and all the treated samples on
-Tuesday, because then you can't tell the treatment from the day.
+`set.seed()` makes R give the same random result each time you run the code. Any number
+works. Choose one and leave it. If you try several until you like the groups, you are back
+to picking by hand. `ungroup()` removes the groups again, so that the next steps use the
+whole table.
+
+The method with the hats is called **blocking**. You divide the samples by something that
+affects the result, such as sex, cage or day, and randomise inside each part. Do the same
+in the lab. If you run all the controls on Monday and all the treated samples on Tuesday,
+you can never tell the treatment from the day.
 
 ## What Is a Replicate?
 
-This is where many studies in biology go wrong.
+If you take only one thing with you from this session, take this one.
 
 -   A **biological replicate** is a separate, independent sample, such as another
     mouse, patient or plant.
 -   A **technical replicate** is the same sample measured again, such as three
     wells with the same blood sample.
 
-Technical replicates tell you how precise your method is. They don't tell you if
-the result is true for other mice.
+Technical replicates tell you how precise your method is. They can't tell you if the
+result is true for the next mouse.
 
-To find your `n`, ask one question. **What did I assign to the treatment,
-independently of the others?** This is called the experimental unit. If you give
-the drug to a mouse, the unit is the mouse, no matter how many cells you measure
-in it.
+So what is your `n`? Ask yourself what you assigned to the treatment, independently of the
+others. That is called the **experimental unit**. If you give the drug to a mouse, the unit
+is the mouse. You can measure ten cells in it or ten thousand, and it is still one mouse.
 
 ### What Happens If You Get It Wrong
 
-Three control mice and three mice with a drug were studied. In each mouse the
-area of 20 cells was measured. This gives 120 cells, but only 6 mice.
+Let's make the mistake on purpose and see what it costs.
+
+Three control mice and three mice with a drug were studied. In each mouse the area of 20
+cells was measured, so there are 120 cells. Before you go on, write down what `n` is in
+each group.
 
 To follow along, download the file. Type this in the console.
 
@@ -163,19 +183,23 @@ ggplot(cells, aes(x = mouse, y = area_um2, color = treatment)) +
   theme_classic()
 ```
 
-Cells from the same mouse are more like each other than cells from different
-mice. They are not independent.
+Look at the plot for a moment. The cells of each mouse gather around their own line. If you
+measured one more cell from M4, would you expect a large one or a small one? You can guess,
+because cells from the same mouse are like each other. They are **not independent**.
 
-**The wrong way** is to use all 120 cells as if they were 120 samples.
-`t.test()` compares two means. You will learn more about it in a moment.
+Now we do it the wrong way and use all 120 cells as if they were 120 samples. `t.test()`
+compares two means. You will learn more about it in a moment, so look only at the p-value.
 
 ```{r}
 t.test(area_um2 ~ treatment, data = cells)$p.value
 ```
 
-The p-value is very small, so it looks as if the drug has an effect.
+About 0.003. Tempting, isn't it? You could start writing the paper. But go back to the plot.
+M4 is high and M6 is low, and both got the drug. How many animals are really telling you
+something here?
 
-**The right way** is to calculate one mean for each mouse and compare the mice.
+Six, with three in each group. So let each mouse speak once. Take the mean of its cells, and
+compare the mice.
 
 ```{r}
 mouse_means <- cells %>%
@@ -187,8 +211,12 @@ mouse_means
 t.test(area_um2 ~ treatment, data = mouse_means)$p.value
 ```
 
-Now there is no clear sign of an effect. Which one is right? We made this data on
-the computer, and **the drug has no effect in it**. The first analysis is wrong.
+Now p is 0.37, and there is no clear sign of an effect. It is the same data, and the two
+answers don't agree. Which one do you believe?
+
+With real mice you could only argue about it. Here we can look up the answer, because we
+made this data on the computer. **The drug has no effect in it.** The first analysis is
+wrong.
 
 ```{r}
 #| include: false
@@ -204,16 +232,17 @@ rates <- round(100 * rowMeans(wrong_right))
 stopifnot(rates[1] > 45, rates[1] < 58, rates[2] < 7)
 ```
 
-This was not just bad luck. We repeated the experiment 1500 times on the
-computer, always with no effect of the drug.
+Maybe we were just unlucky with these six mice? We repeated the experiment 1500 times on
+the computer, always with no effect of the drug.
 
 | Analysis | How often it found an effect that isn't there |
 |---|---:|
 | All the cells as samples | `r rates[1]`% |
 | One mean for each mouse | `r rates[2]`% |
 
-The usual limit is 5%. The wrong analysis is wrong about half of the time. This
-mistake is called **pseudoreplication**.
+With the usual limit of 5%, you accept to be fooled 5 times in 100. When you count the cells,
+you are fooled about half of the time. You could toss a coin and save the mice. This mistake
+is called **pseudoreplication**. Now that you know it, look for it in the papers you read.
 
 ::: callout-tip
 Taking the mean for each mouse is simple and safe. If you want to use all the cells
@@ -221,12 +250,33 @@ in one analysis, you need a **mixed model**. You will learn it in [Repeated
 Measurements](repeated-measurements.qmd).
 :::
 
+## Exercise 5A: What Is Your `n`?
+
+Decide what `n` is in each study before you open the solution. Take your time with the
+third one.
+
+1.  Blood from 4 patients is measured in three wells for each patient.
+2.  Cells from one flask are put into 12 wells. Six wells get a drug.
+3.  There are 10 fish in each of 6 tanks. The drug is put in the water of 3 tanks.
+4.  Blood pressure is measured in 20 patients before and after a treatment.
+
+::: {.callout-tip collapse="true" title="Exercise 5A, click to see solution"}
+1.  `n` is 4 patients. The three wells are technical replicates.
+2.  It is one experiment, so `n` is 1. All the cells come from the same flask. Do the
+    whole experiment again on other days with new cells to get more replicates.
+3.  `n` is 3 tanks in each group. You didn't give the drug to a fish. You gave it to a tank,
+    and all ten fish in it share the same water.
+4.  `n` is 20 patients. The two measurements belong together as a pair. You will
+    learn how to analyse pairs in the next session.
+:::
+
 ## Your Sample Is Not the Whole Truth
 
-You measure some mice to learn about all mice of that kind. If you repeat the
-experiment with other mice, you get a slightly different result. Let R show you.
-Suppose the true mean height in a population is 170 cm, with an SD of 7. Five
-researchers each measure 10 people.
+You measure a few mice because you want to know something about all mice of that kind. Would
+you get the same answer with other mice? Not quite, and R can show you how much it moves.
+
+Suppose the true mean height in a population is 170 cm, with an SD of 7. Five researchers
+each measure 10 people, and all of them do it correctly. What will they report?
 
 ```{r}
 set.seed(10)
@@ -235,16 +285,18 @@ replicate(5, mean(rnorm(10, mean = 170, sd = 7))) %>%
   round(1)
 ```
 
-`rnorm()` draws random numbers from a normal distribution, and `replicate()` does
-the same thing several times. Nobody made a mistake, but the five means are
-different and none of them is exactly 170.
+Not one of them gets 170, and the third one is more than 6 cm too low. Yet nobody made a
+mistake. If you only read the third paper, you would have no way to know.
 
-This is why a mean alone is not enough. You must also say how uncertain it is.
+(`rnorm()` draws random numbers from a normal distribution, and `replicate()` does the same
+thing several times.)
+
+So a mean alone is not enough. You must also say how uncertain it is.
 
 ### What a Confidence Interval Means
 
-Here 100 researchers do the same study and each calculates a 95% confidence
-interval.
+Now 100 researchers do the same study, and each calculates a 95% confidence interval. Each
+line below is the interval from one study. The horizontal line is the truth, 170 cm.
 
 ```{r}
 #| echo: false
@@ -264,17 +316,20 @@ ggplot(ci100, aes(x = study, ymin = low, ymax = high, color = hit)) +
   theme_classic() + theme(legend.position = "top")
 ```
 
-In this example `r n_hit` of the 100 intervals contain the true mean. In the long
-run it is 95 of 100. In real life you have only one study, and you don't know if
-yours is one of those that miss.
+Count the orange ones. They miss the truth. In this example `r n_hit` of the 100 intervals
+contain the true mean, and in the long run it is 95 of 100. That is what the 95% promises,
+and nothing more.
 
-A narrow interval means that your estimate is precise. A wide one means that you
-need more data.
+In real life you do one study, so you get one of these lines, and it has no color. You don't
+know if yours is one of those that miss.
+
+What you can see is how long the line is. A narrow interval means that your estimate is
+precise. A wide one means that you need more data.
 
 ## Estimate a Difference
 
-Now compare two groups from `PlantGrowth`. The question is how much treatment 2
-changes the weight of the plants.
+Let's use this on real plants. How much does treatment 2 change the weight in
+`PlantGrowth`?
 
 ```{r}
 two_groups <- PlantGrowth %>%
@@ -284,51 +339,57 @@ result <- t.test(weight ~ group, data = two_groups)
 result
 ```
 
-Read `weight ~ group` as "weight by group". Look at the result in this order.
+Read `weight ~ group` as "weight by group". R prints a lot here, and it is easy to go
+straight to the p-value. Read it in this order instead.
 
 1.  **The means.** The control plants had a mean of 5.03 and the treated plants
     5.53. The difference is 0.49.
-2.  **The confidence interval.** It goes from -0.98 to -0.01. It has minus signs
-    because R takes the first group minus the second, which is control minus
+2.  **The confidence interval.** It goes from -0.98 to -0.01. Don't let the minus signs
+    confuse you. R takes the first group minus the second, which is control minus
     treatment. So treated plants weighed between 0.01 and 0.98 more.
 3.  **The p-value.** It is 0.048.
 
-In a paper you could write this.
+In a paper you could write this. Welch's t-test is the t-test that R uses unless you ask
+for another one.
 
 > Plants with treatment 2 weighed 0.49 more than the controls (95% CI 0.01 to 0.98,
 > p = 0.048, Welch's t-test, n = 10 plants in each group).
 
-The interval tells you more than the p-value. The true difference may be almost
-nothing, or it may be nearly 1, which is about 20% of the weight of a control
-plant. To find out, you need more plants.
+If you could keep only one of these numbers next to the difference, which one would it be?
+Keep the interval. It says that the true difference may be almost nothing, or nearly 1,
+which is about 20% of the weight of a control plant. Those are two very different stories,
+and this experiment can't tell you which one is true. To find out, you need more plants.
 
 ## What a P-value Tells You
 
-The p-value answers one question. **If there was no real difference, how often
-would we see a difference at least this large by chance?**
+The p-value answers one question. **If there was no real difference, how often would we see
+a difference at least this large by chance?**
 
-A small p-value means that the data would be unusual if there was no effect.
+You have already been in a world with no real difference. In the 1500 experiments above the
+drug did nothing, and small p-values still turned up. A small p-value only means that your
+data would be unusual if there was no effect.
 
-It does **not** tell you these things.
+You will hear people say more than that. What would you answer?
 
--   **The chance that your idea is right.** p = 0.03 does not mean 97% sure.
--   **How large the effect is.** With enough samples, a tiny and unimportant
-    difference gets a small p-value.
--   **That there is no effect when p is above 0.05.** Your study may be too small to
-    see it.
+| Someone says | You can answer |
+|---|---|
+| "p = 0.03, so we are 97% sure." | No. The p-value is not the chance that your idea is right. |
+| "The p-value is tiny, so the effect is large." | No. With enough samples, a tiny and unimportant difference gets a small p-value. |
+| "p is above 0.05, so there is no effect." | No. The study may be too small to see it. |
 
-There is also nothing special about 0.05. A p-value of 0.049 and one of 0.051 tell
-you almost the same. Always give the size of the effect, the confidence interval
-and the number of samples too.
+: {tbl-colwidths="[45,55]"}
+
+There is also nothing special about 0.05. A p-value of 0.049 and one of 0.051 tell you almost
+the same. So always give the size of the effect, the confidence interval and the number of
+samples too.
 
 ## How Many Samples Do You Need?
 
-Too few samples and you will probably miss a real effect. Too many and you waste
-money, time and animals. You can calculate the number before you start. You need
-four things.
+With too few samples you will probably miss a real effect. With too many you waste money,
+time and animals. R can calculate the number for you, but you must bring four things.
 
--   **The smallest difference that matters.** You decide this from your knowledge
-    of the field.
+-   **The smallest difference that matters.** This is the fourth part of your question. R
+    can't choose it for you. You decide it from your knowledge of the field.
 -   **The SD.** Take it from earlier studies or a small pilot study.
 -   **The significance level.** It is usually 0.05.
 -   **The power.** This is the chance of finding the effect if it is real. 80% or
@@ -340,17 +401,17 @@ Suppose a difference of 0.5 in plant weight matters, and the SD is 0.6.
 power.t.test(delta = 0.5, sd = 0.6, sig.level = 0.05, power = 0.8)
 ```
 
-You need 23.6, so round up to 24 plants **in each group**.
+The answer is 23.6. You can't grow 0.6 of a plant, so round up to 24 plants **in each group**.
 
-What if you only use 5 plants in each group?
+That is a lot of pots. What do you lose if you use only 5 plants in each group?
 
 ```{r}
 power.t.test(n = 5, delta = 0.5, sd = 0.6)$power
 ```
 
-You would find the effect in only about 1 of 5 studies. Small studies have one
-more problem. When they do find something, the effect often looks larger than it
-really is.
+You would find the effect in only about 1 of 5 studies. In the other four the treatment works,
+and you go home and think that it doesn't. Small studies have one more problem. When they do
+find something, the effect often looks larger than it really is.
 
 ::: callout-important
 Do this **before** you collect data. Many ethics committees ask for it when you
@@ -371,53 +432,41 @@ because this gives many false results.
     while you plan.
 :::
 
-## Exercise 5
+## Exercise 5B: Plan a Study and Read a Result
 
-**Part A.** What is `n` in each study?
+You plan a study of a drug for high blood pressure. A difference of 10 mmHg matters, and the
+SD between patients is 15 mmHg.
 
-1.  Blood from 4 patients is measured in three wells for each patient.
-2.  Cells from one flask are put into 12 wells. Six wells get a drug.
-3.  There are 10 fish in each of 6 tanks. The drug is put in the water of 3 tanks.
-4.  Blood pressure is measured in 20 patients before and after a treatment.
-
-**Part B.** You plan a study of a drug for high blood pressure. A difference of 10
-mmHg matters, and the SD between patients is 15 mmHg.
-
-5.  How many patients do you need in each group for a power of 90%?
-6.  You expect that 20% of the patients will leave the study. How many should you
+1.  How many patients do you need in each group for a power of 90%?
+2.  You expect that 20% of the patients will leave the study. How many should you
     invite to each group?
-7.  Randomise 20 patients, 10 women and 10 men, to `drug` or `placebo`, with the
+3.  Randomise 20 patients, 10 women and 10 men, to `drug` or `placebo`, with the
     same number of each sex in both groups.
 
-::: {.callout-tip collapse="true" title="Exercise 5, click to see solution"}
-**Part A**
+Now go back to `PlantGrowth`.
 
-1.  `n` is 4 patients. The three wells are technical replicates.
-2.  It is one experiment, so `n` is 1. All the cells come from the same flask. Do the
-    whole experiment again on other days with new cells to get more replicates.
-3.  `n` is 3 tanks in each group, because the tank got the drug and not the single
-    fish.
-4.  `n` is 20 patients. The two measurements belong together as a pair. You will
-    learn how to analyse pairs in the next session.
+4.  Compare treatment 1 (`trt1`) with the control (`ctrl`). How large is the difference, and
+    what is its 95% confidence interval?
+5.  Write the result in one or two sentences. Be careful with the words.
 
-**Part B**
-
+::: {.callout-tip collapse="true" title="Exercise 5B, click to see solution"}
 ```{r}
-# 5
+# 1
 power.t.test(delta = 10, sd = 15, power = 0.9)$n
 ```
 
 Round up to 49 patients in each group.
 
 ```{r}
-# 6
+# 2
 49 / 0.8
 ```
 
-Round up again and invite 62 patients to each group.
+Round up again and invite 62 patients to each group. Did you multiply 49 by 1.2? That gives
+59, and when 20% of them leave you have only 47.
 
 ```{r}
-# 7
+# 3
 set.seed(7)
 
 patients <- tibble(
@@ -431,6 +480,25 @@ patients <- tibble(
 patients %>%
   count(sex, group)
 ```
+
+```{r}
+# 4
+control_trt1 <- PlantGrowth %>%
+  filter(group %in% c("ctrl", "trt1"))
+
+t.test(weight ~ group, data = control_trt1)
+```
+
+The control plants weighed 5.03 and the treated plants 4.66, so the difference is 0.37. The
+interval for control minus treatment goes from -0.29 to 1.03.
+
+5.  You could write this.
+
+> Plants with treatment 1 weighed 0.37 less than the controls, but the result is uncertain (95% CI
+> from 1.03 less to 0.29 more, p = 0.25, Welch's t-test, n = 10 plants in each group).
+
+Did you write "no effect"? Look at the interval again. The treatment could still take away 1 of
+the 5 that a control plant weighs.
 :::
 
 ## Checklist before You Start an Experiment
@@ -471,6 +539,13 @@ Which one makes a confidence interval narrower?
 
 True or false? p = 0.01 means that there is a 1% chance that the result is wrong.
 `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  You gave the drug to a mouse. The 100 cells only tell you more about each of the five mice.
+2.  A high p-value is not proof of no effect. The study may have been too small to see it. Look at the interval to see which effects are still possible.
+3.  More independent samples give a more precise mean. Measuring the same samples again only makes the method more precise.
+4.  The p-value is calculated **as if** there was no real difference. So it can't also be the chance that this is true.
+:::
 
 **What's next.** Continue to [Statistics 2, Choosing and Running
 Tests](stats-tests.qmd), where you learn which test fits your data.

@@ -46,14 +46,16 @@ the end, use the checklist on it.
 : {tbl-colwidths="[40,60]"}
 :::
 
-Most of the time in a data analysis is spent on getting the data ready. A few
-good habits when you collect the data will save you many hours later.
+Where does the time go in a data analysis? Rarely into the statistics. Most of it goes
+into getting the data ready. A lot of that work disappears if the file is good from the
+start, so that is where we begin.
 
 ## What Can Go Wrong?
 
 Here is a sheet from a made-up experiment. Seedlings grew under normal
-conditions, in the shade or with too little water, and their height was
-measured. It looks fine to a person. How many problems can you find?
+conditions, in the shade or with too little water, and somebody measured their
+height. A person can read it without trouble. R can't. Take a piece of paper and
+write down every problem you see before you open the answer.
 
 ```{=html}
 <style>.xl td,.xl th{border:1px solid #ccc;padding:2px 10px;text-align:left}.xl th{background:#eee;font-weight:normal;text-align:center}</style>
@@ -94,8 +96,9 @@ measured. It looks fine to a person. How many problems can you find?
 
 ## Ten Rules for a Good Spreadsheet
 
-You can use Excel to type in data. Follow these rules and R will read it
-without trouble.
+How many did you find? Nobody was careless here. This is what happens when a busy
+person makes a sheet for other people to read. You can keep typing your data in
+Excel. Just follow these ten rules, and R can read it too.
 
 1.  **One row for each observation, one column for each variable.**
 2.  **Column names in the first row.** Nothing above them.
@@ -127,8 +130,9 @@ mistake.
 
 ## Describe Your Data
 
-In two years, will you remember what `trt2` means? Write a **data
-dictionary**, which is a small table that explains every column.
+In two years, will you remember what `trt2` means? And what about the student who
+takes over your project? Write a **data dictionary**, which is a small table that
+explains every column.
 
 | variable | description | unit or values |
 |---|---|---|
@@ -142,10 +146,27 @@ Also write down who collected the data, when, where and how. This is called
 **metadata**, which means data about the data. Many journals and funders ask
 for it when you share your data.
 
+## Exercise 1A: Your Own Data Dictionary
+
+Open a data file from your own work and choose three of its columns. If you
+don't have a file yet, use the first three columns of the seedling sheet. Make a
+table like the one above, and answer these questions for each column.
+
+1.  What does the column mean, in words that a new student in your group would
+    understand?
+2.  What is the unit, or which values are allowed?
+3.  How is a missing value written?
+
+Now show the table to someone who doesn't know the project. If they have to ask
+you a question, the answer belongs in the table.
+
 ## Clean the File with Code
 
-Now read the messy file and fix it. First download it into your `data` folder.
-Type this in the console.
+Back to the messy sheet. You could fix it by hand in Excel in five minutes, and it would
+look fine. But then nobody could see what you changed, not even you. So we do it in code,
+one step at a time.
+
+First download the file into your `data` folder. Type this in the console.
 
 ```{r}
 #| eval: false
@@ -156,7 +177,7 @@ download.file(url, "data/seedlings.xlsx", mode = "wb")
 `mode = "wb"` is needed for Excel files on Windows. Without it the file can't
 be opened.
 
-### Step 1, Read It
+### Step 1: Read It
 
 A workbook can have several sheets. `excel_sheets()` shows their names.
 
@@ -181,10 +202,11 @@ heights_raw <- read_excel("data/seedlings.xlsx",
 heights_raw
 ```
 
-`Height (cm)` is text (`<chr>`), because one cell has "13.1 cm" in it. One
-such cell is enough to change the whole column.
+Look at the line under the column names. `Height (cm)` says `<chr>`, so R thinks that it
+is text. Why? One cell has "13.1 cm" in it, and one such cell is enough to change the
+whole column.
 
-### Step 2, Fix the Column Names
+### Step 2: Fix the Column Names
 
 `clean_names()` from `janitor` gives all columns simple names.
 
@@ -195,7 +217,7 @@ heights <- heights_raw %>%
 names(heights)
 ```
 
-### Step 3, Remove Rows That Are There Twice
+### Step 3: Remove Rows That Are There Twice
 
 `get_dupes()` finds rows with the same ID.
 
@@ -204,7 +226,7 @@ heights %>%
   get_dupes(plant_id)
 ```
 
-Everything in the two rows is the same, so this plant was typed in twice.
+Compare the two rows. Everything is the same, so somebody typed this plant in twice.
 `distinct()` keeps one of them.
 
 ```{r}
@@ -220,16 +242,17 @@ one. It could be a second measurement or a wrong ID. Go back to the lab
 notebook and find out.
 :::
 
-### Step 4, Fix the Values
+### Step 4: Fix the Values
 
-Look at how the treatments are written.
+How many treatments were there in the experiment? Three. Let's see how many R finds.
 
 ```{r}
 heights %>%
   count(treatment)
 ```
 
-There should be three groups, but R finds seven. Three functions help here.
+Seven. For R, `Shade`, `shade` and `Shaded` are three different treatments. Three
+functions help here.
 
 -   `str_to_lower()` changes all text to small letters.
 -   `dmy()` reads a date written as day, month, year. There is also `mdy()` and
@@ -249,16 +272,19 @@ heights <- heights %>%
 heights
 ```
 
-Check the groups again.
+Did it work? Count again.
 
 ```{r}
 heights %>%
   count(treatment)
 ```
 
-### Step 5, Look for Values That Can't Be Right
+Three groups, as it should be.
 
-A plot shows strange values quickly.
+### Step 5: Look for Values That Can't Be Right
+
+With ten rows you can read through the numbers and look for strange ones. With ten
+thousand you can't, but a plot still works.
 
 ```{r}
 #| fig-height: 3.5
@@ -270,9 +296,12 @@ ggplot(heights, aes(x = treatment, y = height_cm)) +
   theme_minimal()
 ```
 
-One drought plant is 82 cm tall. The person who typed it had marked it in
-yellow. In our story, the lab notebook says 8.2, so the decimal point was
-forgotten. Correct it in the code and write the reason.
+There it is. One drought plant seems to be 82 cm tall, and the person who typed it had
+marked it in yellow. What would you do with it? Delete it?
+
+Not yet. First go to the lab notebook. In our story it says 8.2, so somebody forgot the
+decimal point. Now you have a reason to change the number. Correct it in the code, and
+write the reason next to it.
 
 ```{r}
 heights <- heights %>%
@@ -289,10 +318,11 @@ typing mistake you can confirm or a broken instrument. If you can't find one,
 keep the value and say so in your report.
 :::
 
-### Step 6, Test Your Data
+### Step 6: Test Your Data
 
-Write down what must be true for your data, and let R check it.
-`stopifnot()` does nothing when all the tests are `TRUE`. If one of them is
+Today you checked everything by eye. Next month somebody adds 50 plants to the file, and
+you won't want to do it all again. So write down what must be true for your data, and let
+R check it. `stopifnot()` does nothing when all the tests are `TRUE`. If one of them is
 `FALSE`, the code stops with an error.
 
 ```{r}
@@ -305,10 +335,10 @@ stopifnot(
 
 `n_distinct()` counts how many different values there are, and `between()` checks that a number is inside a range.
 
-Nothing happened, so all the tests passed. This is useful when you add new
-data later. If something is wrong, you will know at once.
+Nothing happened, and that is good news. All the tests passed. When new data comes in and
+something is wrong, the code stops and tells you which test failed.
 
-### Step 7, Save the Clean Data
+### Step 7: Save the Clean Data
 
 ```{r}
 write_csv(heights, "data/seedlings_clean.csv")
@@ -326,8 +356,8 @@ heights %>%
 
 ## Organise Your Project
 
-Use the same folders in every project. Then you, and others, always know where
-to look. This is one good way.
+Which file made figure 2? If all your projects have the same folders, you know where to
+look, and so does everybody else. This is one good way.
 
 ``` plaintext
 seedling_project/
@@ -370,7 +400,7 @@ Ask the data protection office at your institution if you are not sure.
     lost any data.
 :::
 
-## Exercise 1
+## Exercise 1B: Clean the Leaf Counts
 
 The same file has a sheet called `Leaves`, with the number of leaves on each
 plant. Clean it.
@@ -386,7 +416,7 @@ plant. Clean it.
     of leaves.
 7.  Save the result as `data/leaves_clean.csv`.
 
-::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
+::: {.callout-tip collapse="true" title="Exercise 1B, click to see solution"}
 ```{r}
 # 1
 read_excel("data/seedlings.xlsx", sheet = "Leaves", col_names = FALSE,
@@ -471,6 +501,16 @@ A date is written as 14/05/2024. Which function reads it?
 
 True or false? If a value looks strange, you should remove it.
 `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  An empty cell or `NA` can't be confused with a real value. R would read 0 and
+    -99 as measurements, and `?` turns the whole column into text.
+2.  `parse_number()` finds the number inside the text. `as.numeric()` gives `NA`,
+    because "13.1 cm" as a whole is not a number.
+3.  There is no month 14, so 14 must be the day. The order is day, month, year.
+4.  A strange value can be real. Remove or change it only when you have a reason
+    that has nothing to do with the result.
+:::
 
 **What's next.** Continue to [Reshaping and Joining Data](reshape-join.qmd),
 where you put the heights, the leaf counts and the plant information together
